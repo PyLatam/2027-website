@@ -6,7 +6,7 @@
 # This is the test deploy on fly.dev: it is marked noindex and the real domain
 # (2027.pylatam.org) still points at the React site on GitHub Pages.
 
-app = "pyconlat-2027-test"
+app = "pyconlat-2027"
 primary_region = "iad"
 
 [build]
@@ -14,7 +14,7 @@ primary_region = "iad"
 
 [env]
   DJANGO_DEBUG = "0"
-  DJANGO_ALLOWED_HOSTS = "pyconlat-2027-test.fly.dev"
+  DJANGO_ALLOWED_HOSTS = "pyconlat-2027.fly.dev"
   DJANGO_NOINDEX = "1"
   # DJANGO_SECRET_KEY is a secret: `flyctl secrets set DJANGO_SECRET_KEY=...`
 
@@ -34,7 +34,7 @@ primary_region = "iad"
     grace_period = "10s"
     # The check comes from inside Fly, without the proxy's scheme header.
     [http_service.checks.headers]
-      Host = "pyconlat-2027-test.fly.dev"
+      Host = "pyconlat-2027.fly.dev"
       X-Forwarded-Proto = "https"
 
 [[vm]]
