@@ -1,0 +1,106 @@
+/*
+ * Mobile first. The header is exactly `--header-height` tall at every width,
+ * because the hero subtracts that same token to fill the rest of the first
+ * screen. One row everywhere: on phones the lockup is the mark alone.
+ */
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  height: var(--header-height);
+  padding-inline: var(--gutter);
+  color: var(--color-text-on-deep);
+  background-color: var(--color-bg-deepest);
+  border-bottom: 1px solid var(--color-line-on-deep);
+  font-family: var(--font-ui);
+}
+
+/* The brand manual's yellow rule, running in from the left edge. */
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 62%;
+  height: var(--rule-width);
+  background-color: var(--color-rule);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  height: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-block-start: var(--rule-width);
+}
+
+/* --- lockup ------------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline-end: auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.mark {
+  width: 2.25rem;
+  height: auto;
+}
+
+.wordmark {
+  display: none;
+  line-height: 1.05;
+  font-family: var(--font-script);
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 0.95rem;
+  color: var(--c-ocean-400);
+}
+
+.place {
+  font-size: 1.2rem;
+  color: var(--c-coral-400);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+/* --- wider phones and up: the full horizontal lockup --------------------- */
+
+@media (min-width: 30rem) {
+  .wordmark {
+    display: grid;
+  }
+}
+
+@media (min-width: 52rem) {
+  .inner {
+    gap: var(--space-md);
+  }
+
+  .mark {
+    width: 2.6rem;
+  }
+
+  .name {
+    font-size: 1.05rem;
+  }
+
+  .place {
+    font-size: 1.35rem;
+  }
+}

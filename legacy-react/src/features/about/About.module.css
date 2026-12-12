@@ -1,0 +1,123 @@
+.about {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-2xl) var(--gutter);
+  color: var(--color-text-on-deep);
+  background:
+    radial-gradient(90% 120% at 100% 0%, var(--c-ocean-800) 0%, transparent 60%),
+    var(--color-bg-deep);
+}
+
+/* --- texture ------------------------------------------------------------ */
+
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.veins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c-ocean-500);
+  opacity: 0.16;
+}
+
+.shape {
+  position: absolute;
+  height: auto;
+  opacity: 0.22;
+}
+
+.leaf {
+  top: -2rem;
+  right: -2rem;
+  width: clamp(9rem, 18vw, 17rem);
+  transform: rotate(120deg);
+}
+
+.coral {
+  bottom: 0;
+  left: -1.5rem;
+  width: clamp(6rem, 12vw, 11rem);
+}
+
+/* --- content ------------------------------------------------------------ */
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(var(--space-lg), 5vw, 5rem);
+  align-items: start;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.title {
+  font-family: var(--font-script);
+  font-size: var(--step-title);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-title-on-deep);
+}
+
+.lead {
+  margin-block-start: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--step-md);
+  line-height: 1.25;
+  color: var(--color-text-on-deep);
+  text-wrap: balance;
+}
+
+.text {
+  max-width: var(--prose-max);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text-on-deep-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-md);
+  margin-block-start: var(--space-xl);
+}
+
+.fact {
+  padding-block-start: var(--space-sm);
+  border-top: 2px solid var(--color-line-on-deep);
+}
+
+.fact:first-child {
+  border-top-color: var(--c-ocean-500);
+}
+
+.fact:last-child {
+  border-top-color: var(--c-coral-500);
+}
+
+.factLabel {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-on-deep-muted);
+}
+
+.factValue {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-text-on-deep);
+}
+
+@media (min-width: 52rem) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}

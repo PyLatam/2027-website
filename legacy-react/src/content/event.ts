@@ -27,6 +27,12 @@ export interface EventInfo {
   readonly venue: EventVenue;
   readonly dates: EventDates;
   readonly canonicalUrl: string;
+  readonly conduct: {
+    /** Where code-of-conduct reports go. */
+    readonly email: string;
+    /** The PSF code the event's own code is based on. */
+    readonly psfUrl: string;
+  };
   readonly social: {
     readonly x: string;
     readonly instagram: string;
@@ -49,6 +55,10 @@ export const EVENT: EventInfo = {
     timeZone: 'America/Santo_Domingo',
   },
   canonicalUrl: 'https://2027.pylatam.org/',
+  conduct: {
+    email: 'conducta@pylatam.org',
+    psfUrl: 'https://policies.python.org/python.org/code-of-conduct/',
+  },
   social: {
     x: 'https://x.com/PyLatam',
     instagram: 'https://www.instagram.com/pyconlatam/',

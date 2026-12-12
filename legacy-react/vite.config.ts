@@ -25,5 +25,12 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     sourcemap: false,
+    // One HTML entry per page: GitHub Pages has no client-side routing.
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        conduct: fileURLToPath(new URL('./conducta/index.html', import.meta.url)),
+      },
+    },
   },
 });
