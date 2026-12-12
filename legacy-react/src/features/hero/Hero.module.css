@@ -2,10 +2,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  /* The shell hands the hero the height the footer leaves over; the minimum is
-     a floor for very short viewports, not the usual size. */
-  flex: 1 1 auto;
-  min-height: 26rem;
+  /* The hero fills the first screen under the sticky header; 26rem is a floor
+     for very short viewports, not the usual size. */
+  flex: 0 0 auto;
+  min-height: max(26rem, calc(100vh - var(--header-height)));
+  min-height: max(26rem, calc(100svh - var(--header-height)));
   padding-block: clamp(3rem, 10vh, 6.5rem) clamp(4rem, 12vh, 7rem);
   padding-inline: var(--gutter);
   overflow: hidden;
@@ -184,7 +185,7 @@
 @media (max-height: 34rem) {
   .hero {
     align-items: center;
-    min-height: 0;
+    min-height: calc(100svh - var(--header-height));
     padding-block: 1rem 3rem;
   }
 

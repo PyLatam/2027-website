@@ -36,8 +36,35 @@
   background-color: var(--color-brand);
 }
 
+/* --- on the header's dark ground --------------------------------------- */
+
+.dark {
+  background-color: color-mix(in srgb, var(--c-ocean-950) 60%, transparent);
+  border-color: var(--color-line-on-deep);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.dark .option {
+  color: var(--color-text-on-deep-muted);
+}
+
+.dark .option:hover {
+  color: var(--color-text-on-deep);
+  background-color: var(--color-line-on-deep);
+}
+
+.dark .option[aria-pressed='true'] {
+  color: var(--c-ocean-950);
+  background-color: var(--c-sun-300);
+}
+
+.dark .option:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
 @media (max-width: 40rem) {
-  .switcher {
+  .switcher:not(.dark) {
     background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
   }
 

@@ -12,18 +12,20 @@ const SHORT_LABEL_KEY: Record<Locale, MessageKey> = {
 
 interface LanguageSwitcherProps {
   readonly className?: string | undefined;
+  /** `dark` restyles the toggle for the header's deep-ocean ground. */
+  readonly tone?: 'light' | 'dark' | undefined;
 }
 
 /**
  * A two-state toggle rather than a select: with exactly two languages, both
  * options stay visible and reachable in a single tap.
  */
-export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ className, tone = 'light' }: LanguageSwitcherProps) {
   const { locale, setLocale, t } = useTranslation();
 
   return (
     <div
-      className={cx(styles.switcher, className)}
+      className={cx(styles.switcher, tone === 'dark' && styles.dark, className)}
       role="group"
       aria-label={t('lang.legend')}
     >

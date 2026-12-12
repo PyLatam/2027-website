@@ -7,6 +7,9 @@ import { LOCALE_TAGS, type Locale } from './locales';
 
 interface LocaleProviderProps {
   readonly children: ReactNode;
+  /** The page's own `<title>` and description. Default: the home page's. */
+  readonly titleKey?: MessageKey | undefined;
+  readonly descriptionKey?: MessageKey | undefined;
 }
 
 /**
@@ -14,7 +17,11 @@ interface LocaleProviderProps {
  * choice, and keeps the document metadata (`lang`, title, description) in sync
  * so screen readers and crawlers see the same language as the page.
  */
-export function LocaleProvider({ children }: LocaleProviderProps) {
+export function LocaleProvider({
+  children,
+  titleKey = 'meta.title',
+  descriptionKey = 'meta.description',
+}: LocaleProviderProps) {
   const [locale, setLocaleState] = useState<Locale>(detectLocale);
 
   const setLocale = useCallback((next: Locale) => {
@@ -31,15 +38,15 @@ export function LocaleProvider({ children }: LocaleProviderProps) {
   useEffect(() => {
     const { documentElement } = document;
     documentElement.lang = LOCALE_TAGS[locale];
-    document.title = DICTIONARIES[locale]['meta.title'];
+    document.title = DICTIONARIES[locale][titleKey];
 
     const description = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',
     );
     if (description) {
-      description.content = DICTIONARIES[locale]['meta.description'];
+      description.content = DICTIONARIES[locale][descriptionKey];
     }
-  }, [locale]);
+  }, [locale, titleKey, descriptionKey]);
 
   const value = useMemo<LocaleContextValue>(
     () => ({ locale, setLocale, t }),

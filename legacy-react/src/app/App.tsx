@@ -1,23 +1,15 @@
-import { Footer } from '@/components/ui/Footer';
-import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { About } from '@/features/about/About';
 import { Hero } from '@/features/hero/Hero';
-import { useTranslation } from '@/i18n/useTranslation';
 
-import styles from './App.module.css';
+import { HOME_SECTION } from './routes';
+import { SiteLayout } from './SiteLayout';
 
+/** The home page: the announcement, then what PyCon Latam is. */
 export function App() {
-  const { t } = useTranslation();
-
   return (
-    <div className={styles.shell}>
-      <a className={styles.skipLink} href="#content">
-        {t('skip.toContent')}
-      </a>
-      <LanguageSwitcher className={styles.toolbar} />
-      <main className={styles.main}>
-        <Hero />
-      </main>
-      <Footer />
-    </div>
+    <SiteLayout page="home">
+      <Hero />
+      <About id={HOME_SECTION.about} />
+    </SiteLayout>
   );
 }

@@ -48,8 +48,10 @@ wsl -d Ubuntu -- bash -lc "cd ~/2027-website/web && uv run python manage.py runs
 
 1. **Scope is intentionally tiny.** This landing page says only what the
    official key art says: "PyCon Latam 2027 / Nos vemos en Punta Cana,
-   República Dominicana", plus the confirmed dates (26 – 29 August 2027). Do
-   not helpfully add an agenda, speakers, a countdown or a registration form —
+   República Dominicana", plus the confirmed dates (26 – 29 August 2027), an
+   "About" section and the code of conduct (both carried over from the 2019
+   site; see AGENTS.md §1). Do not helpfully add an agenda, speakers, a
+   countdown or a registration form —
    inventing details about a real conference is a defect, not a feature. The
    migration ports the page as it is; it adds nothing.
 

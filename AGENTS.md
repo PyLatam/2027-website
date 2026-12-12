@@ -34,15 +34,24 @@ dates, in two languages:
 | República Dominicana         | Dominican Republic         |
 | 26 – 29 de agosto, 2027      | August 26 – 29, 2027       |
 
-**Do not add sections** (agenda, speakers, tickets, sponsors, CFP, countdown)
-until the committee provides the content. Placeholder or invented information
-about a real conference is worse than an empty page.
+Beyond the announcement, the site carries exactly what the committee has
+supplied:
+
+- **About** (home page, `#about`): what PyCon Latam is, worded as on the 2019
+  site, plus the two confirmed facts.
+- **Code of conduct** (its own page, `conducta/`, under the "About" menu as on
+  the 2019 site): the 2019 text, with `conducta@pylatam.org` for reports.
+
+**Do not add other sections** (agenda, speakers, tickets, sponsors, CFP,
+countdown) until the committee provides the content. Placeholder or invented
+information about a real conference is worse than an empty page.
 
 ### Brand sources
 
 | File                                          | What it is                                             |
 | --------------------------------------------- | ------------------------------------------------------ |
 | `assets/pcw.jpeg`                             | The announcement key art the whole scene derives from  |
+| `assets/LogoPythonRDPuntaCana_BrandManual_F.pdf` | Brand manual: palette, type, logo variants and misuse |
 | `assets/Logo Pycon Punta Cana.svg`            | The official mark, as delivered                        |
 | `assets/LOGO_Pycon Punta Cana y elementos.ai` | Full lockups (mark + wordmark), 4 artboards            |
 | `assets/Recurso 1.zip`                        | The loose decorative elements, as delivered            |
@@ -257,6 +266,11 @@ fixed `px` font size.
   silently reshuffles the reef.
 - **Client-side routing is not available.** GitHub Pages serves the built
   `dist/` as-is; the language is a `?lang=` query parameter, not a path segment.
+  A new page is a new HTML entry (`conducta/index.html` + `src/conduct.tsx`,
+  registered in `vite.config.ts`), and links between pages go through
+  `pageHref()` in `src/app/routes.ts` so they keep the language.
+- **Mobile first.** New CSS starts from the phone layout and grows with
+  `min-width` queries.
 
 ---
 
