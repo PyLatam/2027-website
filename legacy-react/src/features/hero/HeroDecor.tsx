@@ -2,6 +2,7 @@ import {
   BrandShape,
   CircuitTraces,
   PalmTree,
+  Particle,
   SandCove,
   SeaRock,
   Shoreline,
@@ -11,10 +12,24 @@ import { cx } from '@/lib/cx';
 
 import styles from './HeroDecor.module.css';
 
+/** Tone of each drifting particle; its position is `.particleN` in the CSS. */
+const PARTICLES = [
+  'sun',
+  'water',
+  'water',
+  'sun',
+  'water',
+  'water',
+  'sun',
+  'water',
+  'water',
+  'sun',
+] as const;
+
 /**
  * The scene the headline sits in, painted strictly back to front:
  *
- *   circuit traces → canopy → water → beach → reef → foreground planting
+ *   circuit traces → particles → canopy → water → beach → reef → foreground
  *
  * Composition and placement live here; the shapes themselves know nothing
  * about where they end up. Everything is `aria-hidden` and non-interactive —
@@ -28,6 +43,16 @@ export function HeroDecor() {
       <CircuitTraces className={cx(styles.traces, styles.tracesLowerLeft)} />
       <CircuitTraces className={cx(styles.traces, styles.tracesTopLeft)} />
       <CircuitTraces className={cx(styles.traces, styles.tracesRight)} />
+
+      {/* --- sun-dust and glints drifting over the scene --- */}
+      <div className={styles.particles}>
+        {PARTICLES.map((tone, i) => (
+          <Particle
+            key={i}
+            className={cx(styles.particle, styles[tone], styles[`particle${i}`])}
+          />
+        ))}
+      </div>
 
       {/*
         Canopy: fronds hanging from the top edge, all pointing down and clearly

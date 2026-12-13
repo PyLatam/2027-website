@@ -12,6 +12,7 @@ hands out one per instance and page.
 from core.decor.brand import brand_mark, brand_shape
 from core.decor.circuit_traces import circuit_traces
 from core.decor.palm_tree import palm_tree
+from core.decor.particle import particle
 from core.decor.sand_cove import sand_cove
 from core.decor.sea_rock import sea_rock
 from core.decor.shapes import DECOR_SHAPES, DecorShapeName
@@ -24,6 +25,7 @@ __all__ = [
     "brand_shape",
     "circuit_traces",
     "palm_tree",
+    "particle",
     "sand_cove",
     "sea_rock",
     "shoreline",

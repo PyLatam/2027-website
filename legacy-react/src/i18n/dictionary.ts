@@ -15,12 +15,11 @@ const es = {
     'El código de conducta de PyCon Latam 2027: cómo esperamos que nos tratemos y a quién escribir si necesitas ayuda.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
-  'hero.lead': 'Nos vemos en',
-  'hero.city': 'Punta Cana,',
+  'hero.city': 'Punta Cana',
   'hero.country': 'República Dominicana',
   'hero.dates': '26 – 29 de agosto, 2027',
   'hero.aria':
-    'PyCon Latam 2027. Nos vemos en Punta Cana, República Dominicana del 26 al 29 de agosto de 2027.',
+    'PyCon Latam 2027. Punta Cana, República Dominicana del 26 al 29 de agosto de 2027.',
 
   'venue.country': 'República Dominicana',
 
@@ -45,8 +44,6 @@ const es = {
   'about.lead': 'La conferencia de la comunidad Python de Latinoamérica.',
   'about.body':
     'PyCon Latam es una conferencia organizada por la comunidad Py Latam. Entre sus objetivos está el fomentar y mejorar la comunicación, colaboración e integración entre los desarrolladores de Latinoamérica.',
-  'about.where': 'Dónde',
-  'about.when': 'Cuándo',
 
   'coc.title': 'Código de conducta',
   'coc.intro':
@@ -101,12 +98,11 @@ const en: Messages = {
     'The PyCon Latam 2027 code of conduct: how we expect to treat each other, and who to write to if you need help.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
-  'hero.lead': 'See you in',
-  'hero.city': 'Punta Cana,',
+  'hero.city': 'Punta Cana',
   'hero.country': 'Dominican Republic',
   'hero.dates': 'August 26 – 29, 2027',
   'hero.aria':
-    'PyCon Latam 2027. See you in Punta Cana, Dominican Republic from August 26 to 29, 2027.',
+    'PyCon Latam 2027. Punta Cana, Dominican Republic from August 26 to 29, 2027.',
 
   'venue.country': 'Dominican Republic',
 
@@ -131,8 +127,6 @@ const en: Messages = {
   'about.lead': 'The conference of the Latin American Python community.',
   'about.body':
     'PyCon Latam is a conference organised by the Py Latam community. Among its goals is to encourage and improve communication, collaboration and integration among developers across Latin America.',
-  'about.where': 'Where',
-  'about.when': 'When',
 
   'coc.title': 'Code of conduct',
   'coc.intro':

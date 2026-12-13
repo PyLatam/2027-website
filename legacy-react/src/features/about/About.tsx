@@ -1,5 +1,4 @@
 import { BrandShape, LarimarVeins } from '@/components/decor';
-import { EVENT } from '@/content/event';
 import { cx } from '@/lib/cx';
 import { useTranslation } from '@/i18n/useTranslation';
 
@@ -10,9 +9,7 @@ interface AboutProps {
 }
 
 /**
- * What PyCon Latam is, on the deep-ocean band. The facts are the two the
- * committee has confirmed, read from `EVENT` and the dictionary, never
- * restated here.
+ * What PyCon Latam is, on the deep-ocean band.
  */
 export function About({ id }: AboutProps) {
   const { t } = useTranslation();
@@ -44,18 +41,7 @@ export function About({ id }: AboutProps) {
         <div className={styles.body}>
           <p className={styles.text}>{t('about.body')}</p>
 
-          <dl className={styles.facts}>
-            <div className={styles.fact}>
-              <dt className={styles.factLabel}>{t('about.where')}</dt>
-              <dd className={styles.factValue}>
-                {EVENT.venue.city}, {t(EVENT.venue.countryKey)}
-              </dd>
-            </div>
-            <div className={styles.fact}>
-              <dt className={styles.factLabel}>{t('about.when')}</dt>
-              <dd className={styles.factValue}>{t('hero.dates')}</dd>
-            </div>
-          </dl>
+          {/* Date and location are shown in the Hero and Footer */}
         </div>
       </div>
     </section>

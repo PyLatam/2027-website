@@ -72,6 +72,11 @@ def palm_tree(
     )
 
 
+@register.simple_tag
+def particle(class_name: str | None = None) -> str:
+    return _safe(decor.particle(class_name=class_name))
+
+
 @register.simple_tag(takes_context=True)
 def sand_cove(context: template.Context, seed: int = 21, class_name: str | None = None) -> str:
     return _safe(decor.sand_cove(uid=_next_uid(context), seed=seed, class_name=class_name))

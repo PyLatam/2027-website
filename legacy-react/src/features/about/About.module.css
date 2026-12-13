@@ -1,7 +1,7 @@
 .about {
   position: relative;
   overflow: hidden;
-  padding: var(--space-2xl) var(--gutter);
+  padding: clamp(2rem, 6vh, 3.5rem) var(--gutter);
   color: var(--color-text-on-deep);
   background:
     radial-gradient(90% 120% at 100% 0%, var(--c-ocean-800) 0%, transparent 60%),
@@ -48,12 +48,16 @@
 
 .inner {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(var(--space-lg), 5vw, 5rem);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
   max-width: var(--content-max);
   margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+}
+
+.heading {
+  width: minmax(0, clamp(14rem, 45ch, 20rem));
 }
 
 .title {
@@ -66,11 +70,16 @@
 
 .lead {
   margin-block-start: var(--space-sm);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-style: italic;
   font-size: var(--step-md);
   line-height: 1.25;
   color: var(--color-text-on-deep);
   text-wrap: balance;
+}
+
+.body {
+  margin-block-start: var(--space-md);
 }
 
 .text {
@@ -80,44 +89,12 @@
   color: var(--color-text-on-deep-muted);
 }
 
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-md);
-  margin-block-start: var(--space-xl);
-}
-
-.fact {
-  padding-block-start: var(--space-sm);
-  border-top: 2px solid var(--color-line-on-deep);
-}
-
-.fact:first-child {
-  border-top-color: var(--c-ocean-500);
-}
-
-.fact:last-child {
-  border-top-color: var(--c-coral-500);
-}
-
-.factLabel {
-  font-size: var(--step-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-on-deep-muted);
-}
-
-.factValue {
-  margin: var(--space-2xs) 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  line-height: 1.3;
-  color: var(--color-text-on-deep);
-}
-
-@media (min-width: 52rem) {
-  .inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
+.body::after {
+  content: '';
+  display: block;
+  width: clamp(3rem, 12vw, 6rem);
+  height: 2px;
+  margin-block-start: var(--space-lg);
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--c-ocean-500), var(--c-coral-500));
 }

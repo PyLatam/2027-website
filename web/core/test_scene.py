@@ -239,6 +239,10 @@ class ComponentMarkupTests(IdIntegrityMixin):
                     decor.palm_tree(trunk_color="red", crown_color="blue", fronds=fronds),
                 )
 
+    def test_particle(self) -> None:
+        self.assert_same("Particle", decor.particle())
+        self.assert_same("Particle/class", decor.particle(class_name="particle sun"))
+
     def test_sand_cove(self) -> None:
         self.assert_same("SandCove", decor.sand_cove(uid=TEST_UID))
         self.assert_same("SandCove/seed7", decor.sand_cove(uid=TEST_UID, seed=7, class_name="sand"))

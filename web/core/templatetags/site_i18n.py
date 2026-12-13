@@ -1,6 +1,6 @@
 """`{% t "key" %}`: look up a message for the current request's locale.
 
-Usage: `{% load site_i18n %}` then `{% t "hero.lead" %}`, or with
+Usage: `{% load site_i18n %}` then `{% t "hero.city" %}`, or with
 placeholders `{% t "lang.switchTo" language="English" %}`. The locale comes
 from the `locale` context variable that every view sets.
 """

@@ -208,6 +208,8 @@ try {
         h(decor.PalmTree, { trunkColor: 'red', crownColor: 'blue', fronds }),
       ]),
     ),
+    Particle: h(decor.Particle, {}),
+    'Particle/class': h(decor.Particle, { className: 'particle sun' }),
     SandCove: h(decor.SandCove, {}),
     'SandCove/seed7': h(decor.SandCove, { seed: 7, className: 'sand' }),
     SeaRock: h(decor.SeaRock, { className: 'rock' }),
