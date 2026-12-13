@@ -2,15 +2,29 @@ import {
   BrandShape,
   CircuitTraces,
   PalmTree,
+  Particle,
   SandCove,
   SeaRock,
   Shoreline,
 } from '@/components/decor';
-import { FloatingParticles } from './FloatingParticles';
 
 import { cx } from '@/lib/cx';
 
 import styles from './HeroDecor.module.css';
+
+/** Tone of each drifting particle; its position is `.particleN` in the CSS. */
+const PARTICLES = [
+  'sun',
+  'water',
+  'water',
+  'sun',
+  'water',
+  'water',
+  'sun',
+  'water',
+  'water',
+  'sun',
+] as const;
 
 /**
  * The scene the headline sits in, painted strictly back to front:
@@ -30,8 +44,15 @@ export function HeroDecor() {
       <CircuitTraces className={cx(styles.traces, styles.tracesTopLeft)} />
       <CircuitTraces className={cx(styles.traces, styles.tracesRight)} />
 
-      {/* --- ambient warm particles (sun-dust over the water) --- */}
-      <FloatingParticles />
+      {/* --- sun-dust and glints drifting over the scene --- */}
+      <div className={styles.particles}>
+        {PARTICLES.map((tone, i) => (
+          <Particle
+            key={i}
+            className={cx(styles.particle, styles[tone], styles[`particle${i}`])}
+          />
+        ))}
+      </div>
 
       {/*
         Canopy: fronds hanging from the top edge, all pointing down and clearly

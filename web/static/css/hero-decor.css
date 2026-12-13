@@ -180,6 +180,95 @@
   transform: scaleX(-1);
 }
 
+/* --- particles ------------------------------------------------------------
+ * Sun-dust and glints near the edges, clear of the headline. Each one fades
+ * in, drifts a few pixels and fades out, then runs the same path back.
+ */
+
+.hero-decor-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-decor-particle {
+  position: absolute;
+  width: 0.5rem;
+  height: auto;
+  opacity: 0;
+  animation: hero-decor-drift var(--duration-particle-drift) var(--ease-out) infinite alternate;
+}
+
+.hero-decor-sun {
+  color: var(--c-sun-400);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c-sun-400) 40%, transparent));
+  animation-duration: calc(var(--duration-particle-drift) * 1.2);
+}
+
+.hero-decor-water {
+  color: var(--c-ocean-300);
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c-ocean-300) 30%, transparent));
+  animation-duration: calc(var(--duration-particle-drift) * 1.8);
+}
+
+.hero-decor-particle0 {
+  top: 5%;
+  left: 3%;
+}
+
+.hero-decor-particle1 {
+  top: 12%;
+  left: 15%;
+  animation-delay: -1s;
+}
+
+.hero-decor-particle2 {
+  top: 8%;
+  right: 6%;
+  animation-delay: -3s;
+}
+
+.hero-decor-particle3 {
+  top: 20%;
+  left: 8%;
+  animation-delay: -5s;
+}
+
+.hero-decor-particle4 {
+  top: 25%;
+  right: 10%;
+  animation-delay: -7s;
+}
+
+.hero-decor-particle5 {
+  top: 35%;
+  left: 4%;
+  animation-delay: -9s;
+}
+
+.hero-decor-particle6 {
+  top: 40%;
+  right: 3%;
+  animation-delay: -2s;
+}
+
+.hero-decor-particle7 {
+  top: 50%;
+  left: 12%;
+  animation-delay: -4s;
+}
+
+.hero-decor-particle8 {
+  top: 55%;
+  right: 8%;
+  animation-delay: -6s;
+}
+
+.hero-decor-particle9 {
+  top: 65%;
+  left: 6%;
+  animation-delay: -8s;
+}
+
 /* --- canopy -------------------------------------------------------------
  * Every frond hangs from the top edge with its stem off canvas.
  *
@@ -273,6 +362,23 @@
   animation: hero-decor-sway 13s var(--ease-out) infinite alternate-reverse;
 }
 
+@keyframes hero-decor-drift {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 0.3;
+  }
+
+  to {
+    translate: -0.75rem 0.5rem;
+    opacity: 0;
+  }
+}
+
 @keyframes hero-decor-sway {
   from {
     translate: 0 0;
@@ -356,9 +462,23 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-decor-particle {
+    animation: none;
+    opacity: 0.1;
+  }
+}
+
 /* --- density per breakpoint --------------------------------------------- */
 
 @media (max-width: 64rem) {
+  .hero-decor-particle5,
+  .hero-decor-particle6,
+  .hero-decor-particle7,
+  .hero-decor-particle8 {
+    display: none;
+  }
+
   .hero-decor-traces-top-left {
     left: 12%;
     opacity: 0.8;
@@ -402,6 +522,11 @@
 
 /* Phones: keep only the pieces that frame the corners. */
 @media (max-width: 40rem) {
+  .hero-decor-particle1,
+  .hero-decor-particle2 {
+    display: none;
+  }
+
   .hero-decor-shoreline {
     height: clamp(8rem, 24vh, 14rem);
   }
@@ -476,6 +601,10 @@
 /* Landscape phones and other very short viewports: shrink the frame so the
    headline keeps the stage. */
 @media (max-height: 34rem) {
+  .hero-decor-particles {
+    display: none;
+  }
+
   .hero-decor-shoreline {
     height: 5.5rem;
   }

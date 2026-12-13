@@ -25,7 +25,7 @@ ES: dict[str, str] = {
     "hero.country": "República Dominicana",
     "hero.dates": "26 – 29 de agosto, 2027",
     "hero.aria": (
-        "PyCon Latam 2027. Punta Cana, República Dominicana del 26 al 29 de agosto de 2027.",
+        "PyCon Latam 2027. Punta Cana, República Dominicana del 26 al 29 de agosto de 2027."
     ),
     "venue.country": "República Dominicana",
     "logo.alt": "Logotipo de PyCon Latam RD, Punta Cana",

@@ -10,11 +10,12 @@
   position: relative;
   display: grid;
   place-items: center;
-  /* The shell hands the hero the height the footer leaves over; the minimum is
-     a floor for very short viewports, not the usual size. */
-  flex: 1 1 auto;
-  min-height: 26rem;
-  padding-block: clamp(3rem, 10vh, 6.5rem) clamp(4rem, 12vh, 7rem);
+  /* The hero fills the first screen under the sticky header; 26rem is a floor
+     for very short viewports, not the usual size. */
+  flex: 0 0 auto;
+  min-height: max(26rem, calc(100vh - var(--header-height)));
+  min-height: max(26rem, calc(100svh - var(--header-height)));
+  padding-block: clamp(3rem, 8vh, 5.5rem) var(--gutter);
   padding-inline: var(--gutter);
   overflow: hidden;
   background:
@@ -25,10 +26,11 @@
 .hero-inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, auto);
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-height: 100%;
   gap: clamp(1.25rem, 4vw, 4.5rem);
   width: 100%;
   max-width: var(--content-max);
@@ -44,7 +46,7 @@
 .hero-copy {
   display: grid;
   gap: clamp(0.1rem, 0.55vw, 0.45rem);
-  text-align: start;
+  text-align: center;
   text-wrap: balance;
 }
 
@@ -64,7 +66,6 @@
   line-height: 1.3;
   letter-spacing: 0.015em;
   color: var(--color-brand);
-  margin-inline-start: 0.12em;
 }
 
 .hero-city {
@@ -144,12 +145,10 @@
    */
   .hero {
     align-items: end;
-    padding-block: clamp(2rem, 7vh, 4rem) clamp(5.5rem, 20vh, 11rem);
+    padding-block: clamp(2rem, 6vh, 3.5rem) var(--gutter);
   }
 
   .hero-inner {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
     gap: clamp(0.75rem, 3.5vw, 1.75rem);
   }
 
@@ -179,7 +178,7 @@
 @media (max-height: 34rem) {
   .hero {
     align-items: center;
-    min-height: 0;
+    min-height: calc(100svh - var(--header-height));
     padding-block: 1rem 3rem;
   }
 

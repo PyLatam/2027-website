@@ -171,6 +171,95 @@
   transform: scaleX(-1);
 }
 
+/* --- particles ------------------------------------------------------------
+ * Sun-dust and glints near the edges, clear of the headline. Each one fades
+ * in, drifts a few pixels and fades out, then runs the same path back.
+ */
+
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 0.5rem;
+  height: auto;
+  opacity: 0;
+  animation: drift var(--duration-particle-drift) var(--ease-out) infinite alternate;
+}
+
+.sun {
+  color: var(--c-sun-400);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c-sun-400) 40%, transparent));
+  animation-duration: calc(var(--duration-particle-drift) * 1.2);
+}
+
+.water {
+  color: var(--c-ocean-300);
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--c-ocean-300) 30%, transparent));
+  animation-duration: calc(var(--duration-particle-drift) * 1.8);
+}
+
+.particle0 {
+  top: 5%;
+  left: 3%;
+}
+
+.particle1 {
+  top: 12%;
+  left: 15%;
+  animation-delay: -1s;
+}
+
+.particle2 {
+  top: 8%;
+  right: 6%;
+  animation-delay: -3s;
+}
+
+.particle3 {
+  top: 20%;
+  left: 8%;
+  animation-delay: -5s;
+}
+
+.particle4 {
+  top: 25%;
+  right: 10%;
+  animation-delay: -7s;
+}
+
+.particle5 {
+  top: 35%;
+  left: 4%;
+  animation-delay: -9s;
+}
+
+.particle6 {
+  top: 40%;
+  right: 3%;
+  animation-delay: -2s;
+}
+
+.particle7 {
+  top: 50%;
+  left: 12%;
+  animation-delay: -4s;
+}
+
+.particle8 {
+  top: 55%;
+  right: 8%;
+  animation-delay: -6s;
+}
+
+.particle9 {
+  top: 65%;
+  left: 6%;
+  animation-delay: -8s;
+}
+
 /* --- canopy -------------------------------------------------------------
  * Every frond hangs from the top edge with its stem off canvas.
  *
@@ -264,6 +353,23 @@
   animation: sway 13s var(--ease-out) infinite alternate-reverse;
 }
 
+@keyframes drift {
+  from {
+    translate: 0 0;
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 0.3;
+  }
+
+  to {
+    translate: -0.75rem 0.5rem;
+    opacity: 0;
+  }
+}
+
 @keyframes sway {
   from {
     translate: 0 0;
@@ -347,9 +453,23 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none;
+    opacity: 0.1;
+  }
+}
+
 /* --- density per breakpoint --------------------------------------------- */
 
 @media (max-width: 64rem) {
+  .particle5,
+  .particle6,
+  .particle7,
+  .particle8 {
+    display: none;
+  }
+
   .tracesTopLeft {
     left: 12%;
     opacity: 0.8;
@@ -393,6 +513,11 @@
 
 /* Phones: keep only the pieces that frame the corners. */
 @media (max-width: 40rem) {
+  .particle1,
+  .particle2 {
+    display: none;
+  }
+
   .shoreline {
     height: clamp(8rem, 24vh, 14rem);
   }
@@ -467,6 +592,10 @@
 /* Landscape phones and other very short viewports: shrink the frame so the
    headline keeps the stage. */
 @media (max-height: 34rem) {
+  .particles {
+    display: none;
+  }
+
   .shoreline {
     height: 5.5rem;
   }

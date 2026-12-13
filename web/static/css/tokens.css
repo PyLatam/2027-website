@@ -20,6 +20,11 @@
  *     foam          near-white washes: page ground, the far water planes
  *     ink           the only text colours, both drawn from the ocean hue
  *
+ *   DEEP OCEAN — `ocean-800…950` take the brand blue's own hue down to a
+ *   strong, sober blue for the header, footer and dark bands. The brand
+ *   manual allows the full-colour mark on dark grounds (its mugs and shirts),
+ *   and these are shades of #31add0, not a sixth colour.
+ *
  *   Each hue below is a ramp from light to dark. `500` is always the brand
  *   colour itself, so a ramp can be retuned without the mark drifting.
  *
@@ -60,6 +65,9 @@
   --c-ocean-500: var(--c-brand-blue);
   --c-ocean-600: #2790ae;
   --c-ocean-700: #1f7189;
+  --c-ocean-800: #12536b;
+  --c-ocean-900: #0b3a4e;
+  --c-ocean-950: #072837;
 
   /* Aqua teal — palms, canopy fronds, the reef. */
   --c-aqua-300: #8ad8d3;
@@ -119,11 +127,24 @@
   --color-text-muted: var(--c-ink-700);
 
   /* Emphasis */
-  --color-accent: var(--c-coral-500); /* the headline */
+  --color-accent: var(--c-coral-500); /* the headline, section titles */
   --color-accent-strong: var(--c-coral-600);
   --color-brand: var(--c-ocean-500); /* script lines, the active locale */
-  --color-brand-strong: var(--c-ocean-600); /* links and icons */
+  --color-brand-strong: var(--c-ocean-700); /* links and icons */
   --color-focus: var(--c-ocean-600);
+
+  /* Dark grounds: the header, the footer and the "about" band. */
+  --color-bg-deep: var(--c-ocean-900);
+  --color-bg-deepest: var(--c-ocean-950);
+  --color-text-on-deep: var(--c-foam-100);
+  --color-text-on-deep-muted: var(--c-ocean-200);
+  --color-title-on-deep: var(--c-sun-300);
+  --color-line-on-deep: color-mix(in srgb, var(--c-ocean-300) 22%, transparent);
+  --color-focus-on-deep: var(--c-sun-300);
+
+  /* The manual's signature: a yellow bar across the top of every page. */
+  --color-rule: var(--c-sun-400);
+  --rule-width: 0.3rem;
 
   /* ==================================================================== */
   /* 4. TYPOGRAPHY                                                        */
@@ -151,6 +172,9 @@
   /* The script lines blend `vw` and `vh` so they hold their share of the
      poster on tall phones as well as on wide desktops. */
   --step-script: clamp(1.15rem, 1.8vw + 0.9vh, 3rem);
+  /* Section titles, set in the script face like the manual's headings. */
+  --step-title: clamp(2.4rem, 1.4rem + 3.6vw, 4.5rem);
+  --step-body: clamp(1rem, 0.94rem + 0.28vw, 1.15rem);
 
   /* ==================================================================== */
   /* 5. SPACE                                                             */
@@ -185,11 +209,15 @@
   --duration-tide-cycle: 9s; /* the water planes */
   --duration-surf-wash: 6.5s; /* the surf running up the sand */
   --duration-rock-bob: 7s; /* the rock in the shallows */
+  --duration-particle-drift: 6s; /* sun-dust over the hero */
 
   /* ==================================================================== */
   /* 8. LAYOUT                                                            */
   /* ==================================================================== */
 
   --content-max: 78rem;
+  --prose-max: 42rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
+  /* The sticky header is one row at every width; the hero subtracts this. */
+  --header-height: 4.25rem;
 }
