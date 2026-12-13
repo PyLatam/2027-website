@@ -38,7 +38,8 @@
 .pos1  { top: 12%; left: 15%; animation-delay: -1s; }
 .pos2  { top: 8%;  right: 6%; animation-delay: -3s; }
 .pos3  { top: 20%; left: 8%;  animation-delay: -5s; }
-.pos4  { top: 25%; right: 10%;animation-delay: -7s; }
+.pos4  { top: 25%; right: 10%; animation-delay: -7s; }
+.pos5  { top: 35%; left: 4%;  animation-delay: -9s; }
 .pos5  { top: 35%; left: 4%;  animation-delay: -9s; }
 .pos6  { top: 40%; right: 3%; animation-delay: -2s; }
 .pos7  { top: 50%; left: 12%; animation-delay: -4s; }
