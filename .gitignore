@@ -224,6 +224,10 @@ dist/
 *.local
 .DS_Store
 *:Zone.Identifier
+.npmrc
+
+# Temp / stray files (= prefixed, usually from failed extractions or typos)
+=*
 
 # ---------------------------------------------------------------- django
 web/staticfiles/

@@ -27,9 +27,6 @@ export function Hero() {
           <span className={cx(styles.eyebrow, styles.reveal)} aria-hidden="true">
             {t('hero.eyebrow')}
           </span>
-          <span className={cx(styles.lead, styles.reveal)} aria-hidden="true">
-            {t('hero.lead')}
-          </span>
           <span className={cx(styles.city, styles.reveal)} aria-hidden="true">
             {t('hero.city')}
           </span>

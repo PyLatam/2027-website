@@ -21,12 +21,11 @@ ES: dict[str, str] = {
         "PyCon Latam 2027 en Punta Cana, República Dominicana. 26 – 29 de agosto de 2027."
     ),
     "hero.eyebrow": "PyCon Latam 2027",
-    "hero.lead": "Nos vemos en",
-    "hero.city": "Punta Cana,",
+    "hero.city": "Punta Cana",
     "hero.country": "República Dominicana",
     "hero.dates": "26 – 29 de agosto, 2027",
     "hero.aria": (
-        "PyCon Latam 2027. Nos vemos en Punta Cana, República Dominicana del 26 al 29 de "
+        "PyCon Latam 2027. Punta Cana, República Dominicana del 26 al 29 de "
         "agosto de 2027."
     ),
     "venue.country": "República Dominicana",
@@ -55,12 +54,11 @@ EN: dict[str, str] = {
         "PyCon Latam 2027 in Punta Cana, Dominican Republic. August 26 – 29, 2027."
     ),
     "hero.eyebrow": "PyCon Latam 2027",
-    "hero.lead": "See you in",
-    "hero.city": "Punta Cana,",
+    "hero.city": "Punta Cana",
     "hero.country": "Dominican Republic",
     "hero.dates": "August 26 – 29, 2027",
     "hero.aria": (
-        "PyCon Latam 2027. See you in Punta Cana, Dominican Republic from August 26 to 29, 2027."
+        "PyCon Latam 2027. Punta Cana, Dominican Republic from August 26 to 29, 2027."
     ),
     "venue.country": "Dominican Republic",
     "logo.alt": "PyCon Latam RD logo, Punta Cana",

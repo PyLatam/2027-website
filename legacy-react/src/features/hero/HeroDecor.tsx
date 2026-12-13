@@ -6,6 +6,7 @@ import {
   SeaRock,
   Shoreline,
 } from '@/components/decor';
+import { FloatingParticles } from './FloatingParticles';
 
 import { cx } from '@/lib/cx';
 
@@ -14,7 +15,7 @@ import styles from './HeroDecor.module.css';
 /**
  * The scene the headline sits in, painted strictly back to front:
  *
- *   circuit traces → canopy → water → beach → reef → foreground planting
+ *   circuit traces → particles → canopy → water → beach → reef → foreground
  *
  * Composition and placement live here; the shapes themselves know nothing
  * about where they end up. Everything is `aria-hidden` and non-interactive —
@@ -28,6 +29,9 @@ export function HeroDecor() {
       <CircuitTraces className={cx(styles.traces, styles.tracesLowerLeft)} />
       <CircuitTraces className={cx(styles.traces, styles.tracesTopLeft)} />
       <CircuitTraces className={cx(styles.traces, styles.tracesRight)} />
+
+      {/* --- ambient warm particles (sun-dust over the water) --- */}
+      <FloatingParticles />
 
       {/*
         Canopy: fronds hanging from the top edge, all pointing down and clearly

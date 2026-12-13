@@ -67,7 +67,6 @@
   margin-inline-start: 0.12em;
 }
 
-.hero-lead,
 .hero-city {
   font-family: var(--font-display);
   font-weight: 400;
@@ -83,10 +82,6 @@
  * screens as convincingly as it fills wide desktops, instead of shrinking to a
  * label with a dead band beneath it.
  */
-.hero-lead {
-  font-size: clamp(2.5rem, 4.4vw + 1.7vh, 5.8rem);
-}
-
 .hero-city {
   font-size: clamp(3.4rem, 6.2vw + 2.4vh, 8rem);
 }
@@ -114,10 +109,6 @@
 
 .hero-eyebrow {
   animation-delay: 80ms;
-}
-
-.hero-lead {
-  animation-delay: 180ms;
 }
 
 .hero-city {
@@ -171,10 +162,6 @@
     width: clamp(8.5rem, 40vw, 16rem);
   }
 
-  .hero-lead {
-    font-size: clamp(2.1rem, 11.5vw, 3.8rem);
-  }
-
   .hero-city {
     font-size: clamp(2.75rem, 15vw, 5rem);
   }
@@ -198,10 +185,6 @@
 
   .hero-emblem {
     width: clamp(5rem, 14vw, 9rem);
-  }
-
-  .hero-lead {
-    font-size: clamp(1.9rem, 5vw, 3rem);
   }
 
   .hero-city {
@@ -230,10 +213,6 @@
 
   .hero-emblem {
     width: clamp(5rem, min(40vw, calc(30vh - 4rem)), 8.5rem);
-  }
-
-  .hero-lead {
-    font-size: clamp(1.9rem, min(11.5vw, calc(4.4vh + 0.6rem)), 2.7rem);
   }
 
   .hero-city {
