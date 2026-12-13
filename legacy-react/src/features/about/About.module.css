@@ -1,7 +1,7 @@
 .about {
   position: relative;
   overflow: hidden;
-  padding: clamp(4rem, 12vh, 7rem) var(--gutter);
+  padding: clamp(2rem, 6vh, 3.5rem) var(--gutter);
   color: var(--color-text-on-deep);
   background:
     radial-gradient(90% 120% at 100% 0%, var(--c-ocean-800) 0%, transparent 60%),
