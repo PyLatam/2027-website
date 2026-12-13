@@ -34,6 +34,7 @@ const es = {
   'lang.short.en': 'EN',
 
   'skip.toContent': 'Saltar al contenido',
+  'link.newTab': '(se abre en una pestaña nueva)',
 
   'brand.name': 'PyCon Latam 2027',
   'brand.place': 'Punta Cana',
@@ -52,23 +53,22 @@ const es = {
     'PyCon Latam es una conferencia organizada por la comunidad Py Latam. Entre sus objetivos está el fomentar y mejorar la comunicación, colaboración e integración entre los desarrolladores de Latinoamérica.',
 
   'venue.title': 'Sede',
-  'venue.lead': 'Nos vemos en el hotel.',
   'venue.body':
     'La conferencia se celebrará dentro del hotel, un resort todo incluido frente a la playa. Ahí serán las charlas, los talleres y los reencuentros.',
   'venue.hotelLink': 'Conoce el hotel',
   'venue.directions': 'Cómo llegar',
-  'venue.newTab': '(se abre en una pestaña nueva)',
 
   'hotel.title': 'Hotel',
   'hotel.intro':
     'La conferencia tendrá lugar en el {venue}, un resort todo incluido frente a la playa en {city}, {country}.',
   'hotel.body':
     'Las charlas, los talleres y los pasillos estarán dentro del hotel: hospedarte en la sede te permite pasar de una charla a la playa sin salir del resort.',
+  'hotel.photoAlt':
+    'Vista aérea de los jardines y las piscinas del hotel, rodeados de palmeras y edificios del resort.',
   'hotel.highlights.title': 'Lo esencial',
   'hotel.highlight.1': 'Resort todo incluido',
   'hotel.highlight.2': 'Frente a la playa',
   'hotel.highlight.3': 'La conferencia, dentro del hotel',
-  'hotel.highlight.4': '26 – 29 de agosto, 2027',
   'hotel.directions.title': 'Cómo llegar',
   'hotel.directions.body':
     'El aeropuerto más cercano es el Aeropuerto Internacional de Punta Cana (PUJ).',
@@ -146,6 +146,7 @@ const en: Messages = {
   'lang.short.en': 'EN',
 
   'skip.toContent': 'Skip to content',
+  'link.newTab': '(opens in a new tab)',
 
   'brand.name': 'PyCon Latam 2027',
   'brand.place': 'Punta Cana',
@@ -164,23 +165,22 @@ const en: Messages = {
     'PyCon Latam is a conference organised by the Py Latam community. Among its goals is to encourage and improve communication, collaboration and integration among developers across Latin America.',
 
   'venue.title': 'Venue',
-  'venue.lead': 'See you at the hotel.',
   'venue.body':
     'The conference takes place inside the hotel, an all-inclusive beachfront resort. That is where the talks, the workshops and the reunions will be.',
   'venue.hotelLink': 'About the hotel',
   'venue.directions': 'Getting there',
-  'venue.newTab': '(opens in a new tab)',
 
   'hotel.title': 'Hotel',
   'hotel.intro':
     'The conference takes place at the {venue}, an all-inclusive beachfront resort in {city}, {country}.',
   'hotel.body':
     'Talks, workshops and hallway chats all happen inside the hotel: staying at the venue lets you go from a talk to the beach without leaving the resort.',
+  'hotel.photoAlt':
+    'Aerial view of the hotel gardens and pools, ringed by palm trees and the resort buildings.',
   'hotel.highlights.title': 'The essentials',
   'hotel.highlight.1': 'All-inclusive resort',
   'hotel.highlight.2': 'On the beach',
   'hotel.highlight.3': 'The conference, inside the hotel',
-  'hotel.highlight.4': 'August 26 – 29, 2027',
   'hotel.directions.title': 'Getting there',
   'hotel.directions.body':
     'The nearest airport is Punta Cana International Airport (PUJ).',

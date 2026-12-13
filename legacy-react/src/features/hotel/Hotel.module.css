@@ -53,6 +53,7 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'heading'
+    'photo'
     'directions'
     'highlights';
   column-gap: clamp(var(--space-lg), 5vw, 5rem);
@@ -68,6 +69,17 @@
 
 .highlights {
   grid-area: highlights;
+}
+
+.photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
 }
 
 .directions {
@@ -114,7 +126,7 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: var(--space-sm);
   padding: 0;
   list-style: none;
@@ -138,16 +150,12 @@
   box-shadow: var(--shadow-sm);
 }
 
-.item:nth-child(4n + 2) {
+.item:nth-child(3n + 2) {
   --rule-color: var(--c-brand-teal);
 }
 
-.item:nth-child(4n + 3) {
+.item:nth-child(3n + 3) {
   --rule-color: var(--c-brand-coral);
-}
-
-.item:nth-child(4n + 4) {
-  --rule-color: var(--c-brand-orange);
 }
 
 /* --- directions card ---------------------------------------------------- */
@@ -177,19 +185,7 @@
 }
 
 .mapLink {
-  display: inline-block;
   margin-block-start: var(--space-md);
-  padding: var(--space-xs) var(--space-md);
-  font-weight: 600;
-  color: var(--c-ocean-950);
-  background-color: var(--c-sun-300);
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.mapLink:hover {
-  background-color: var(--c-sun-400);
 }
 
 .mapLink:focus-visible {
@@ -203,6 +199,11 @@
     grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
     grid-template-areas:
       'heading directions'
+      'photo photo'
       'highlights highlights';
+  }
+
+  .photo {
+    aspect-ratio: 21 / 9;
   }
 }

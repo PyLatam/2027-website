@@ -1,4 +1,6 @@
+import hotelBeach from '@/assets/venue/hotel-beach.jpg';
 import { BrandShape, LarimarVeins } from '@/components/decor';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { EVENT } from '@/content/event';
 import { cx } from '@/lib/cx';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -12,9 +14,10 @@ interface VenueProps {
 }
 
 /**
- * Where the conference happens: the hotel, a line about it, and two ways on —
- * the hotel page and directions. Directions are a link to the map, not an
- * embed, so the page still makes no third-party requests.
+ * Where the conference happens: a photo of the hotel beside a card with its
+ * name, a line about it, and two ways on — the hotel page and directions.
+ * Directions are a link to the map, not an embed, so the page still makes no
+ * third-party requests.
  */
 export function Venue({ id, hotelHref }: VenueProps) {
   const { t } = useTranslation();
@@ -36,12 +39,24 @@ export function Venue({ id, hotelHref }: VenueProps) {
       </div>
 
       <div className={styles.inner}>
-        <header className={styles.heading}>
-          <h2 className={styles.title} id={`${id}-title`}>
-            {t('venue.title')}
-          </h2>
-          <p className={styles.lead}>{t('venue.lead')}</p>
-        </header>
+        <h2 className={styles.title} id={`${id}-title`}>
+          {t('venue.title')}
+        </h2>
+
+        {/* The photo leads to the hotel page too, as visitors expect. It is a
+            duplicate of the links in the card, so it stays out of the tab
+            order and the accessibility tree. */}
+        <a className={styles.figure} href={hotelHref} tabIndex={-1} aria-hidden="true">
+          <img
+            className={styles.photo}
+            src={hotelBeach}
+            alt=""
+            width={1024}
+            height={683}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
 
         <article className={styles.card}>
           <h3 className={styles.name}>
@@ -49,28 +64,13 @@ export function Venue({ id, hotelHref }: VenueProps) {
               {EVENT.venue.name}
             </a>
           </h3>
-          <p className={styles.place}>
-            {EVENT.venue.city}, {t(EVENT.venue.countryKey)}
-            <span className={styles.dot} aria-hidden="true">
-              ·
-            </span>
-            {t('hero.dates')}
-          </p>
           <p className={styles.text}>{t('venue.body')}</p>
 
           <div className={styles.actions}>
-            <a className={cx(styles.button, styles.primary)} href={hotelHref}>
-              {t('venue.hotelLink')}
-            </a>
-            <a
-              className={cx(styles.button, styles.secondary)}
-              href={EVENT.venue.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <ButtonLink href={hotelHref}>{t('venue.hotelLink')}</ButtonLink>
+            <ButtonLink href={EVENT.venue.mapsUrl} variant="outline" external>
               {t('venue.directions')}
-              <span className="visually-hidden"> {t('venue.newTab')}</span>
-            </a>
+            </ButtonLink>
           </div>
         </article>
       </div>

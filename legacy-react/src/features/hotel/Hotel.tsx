@@ -1,4 +1,6 @@
+import hotelGardens from '@/assets/venue/hotel-gardens.jpg';
 import { BrandShape, LarimarVeins } from '@/components/decor';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { EVENT } from '@/content/event';
 import { cx } from '@/lib/cx';
 import type { MessageKey } from '@/i18n/dictionary';
@@ -10,7 +12,6 @@ const HIGHLIGHTS: readonly MessageKey[] = [
   'hotel.highlight.1',
   'hotel.highlight.2',
   'hotel.highlight.3',
-  'hotel.highlight.4',
 ];
 
 interface HotelProps {
@@ -56,6 +57,15 @@ export function Hotel({ id }: HotelProps) {
           <p className={styles.intro}>{t('hotel.body')}</p>
         </header>
 
+        <img
+          className={styles.photo}
+          src={hotelGardens}
+          alt={t('hotel.photoAlt')}
+          width={1024}
+          height={683}
+          decoding="async"
+        />
+
         <div className={styles.highlights}>
           <h2 className={styles.subtitle}>{t('hotel.highlights.title')}</h2>
           <ul className={styles.list}>
@@ -77,15 +87,9 @@ export function Hotel({ id }: HotelProps) {
             {EVENT.venue.city}, {place.country}
           </p>
           <p className={styles.directionsText}>{t('hotel.directions.body')}</p>
-          <a
-            className={styles.mapLink}
-            href={EVENT.venue.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <ButtonLink href={EVENT.venue.mapsUrl} external className={styles.mapLink}>
             {t('hotel.directions.link')}
-            <span className="visually-hidden"> {t('venue.newTab')}</span>
-          </a>
+          </ButtonLink>
         </aside>
       </div>
     </section>

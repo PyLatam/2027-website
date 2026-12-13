@@ -1,11 +1,22 @@
-/* A light band between the deep "about" band and the footer. */
+/*
+ * Shallow water: the band picks up the hero's water where the surf ends
+ * (ocean-300), clears to foam behind the photo and the card, and deepens again
+ * towards the deep "about" band, so the page reads shore → shallows → deep.
+ */
 .venue {
   position: relative;
   overflow: hidden;
+  /* The hero's tide animation lifts its water a few pixels off the bottom
+     edge; tuck this band under it so no light seam flickers between them. */
+  margin-block-start: -0.25rem;
   padding: var(--space-2xl) var(--gutter);
-  background:
-    radial-gradient(80% 70% at 100% 100%, var(--c-foam-200) 0%, transparent 70%),
-    var(--color-bg);
+  background: linear-gradient(
+    180deg,
+    var(--c-ocean-300) 0%,
+    var(--c-ocean-100) clamp(6rem, 14vw, 12rem),
+    var(--c-foam-100) 55%,
+    var(--c-ocean-200) 100%
+  );
 }
 
 /* --- texture: pale tints of the official elements, as in the manual ----- */
@@ -44,22 +55,26 @@
   width: clamp(6rem, 11vw, 10rem);
 }
 
-/* --- layout ------------------------------------------------------------- */
+/* --- layout: title on top, then photo and card (stacked on phones) ------ */
 
 .inner {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'title'
+    'photo'
+    'card';
   gap: var(--space-lg);
-  align-items: center;
   max-width: var(--content-max);
   margin-inline: auto;
   padding-inline: clamp(0.75rem, 3vw, 2rem);
 }
 
-/* --- heading ------------------------------------------------------------ */
+/* --- title, with the ocean → coral line the "about" band closes on ----- */
 
 .title {
+  grid-area: title;
   font-family: var(--font-script);
   font-size: var(--step-title);
   font-weight: 400;
@@ -67,18 +82,67 @@
   color: var(--color-accent);
 }
 
-.lead {
+.title::after {
+  content: '';
+  display: block;
+  width: clamp(3rem, 12vw, 6rem);
+  height: 2px;
   margin-block-start: var(--space-sm);
-  font-style: italic;
-  font-size: var(--step-md);
-  line-height: 1.25;
-  color: var(--color-brand-strong);
-  text-wrap: balance;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--c-ocean-500), var(--c-coral-500));
+  transform-origin: left center;
+}
+
+/* --- photo -------------------------------------------------------------- */
+
+/* The photo's sky is near white, so it sits on an offset ocean block and
+   carries the card's yellow top rule; it never melts into the page ground. */
+.figure {
+  position: relative;
+  grid-area: photo;
+  display: block;
+  margin: 0 var(--space-sm) var(--space-sm) 0;
+}
+
+.figure::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-sm) calc(-1 * var(--space-sm)) calc(-1 * var(--space-sm))
+    var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--c-ocean-500);
+  transition: translate var(--duration-slow) var(--ease-out);
+}
+
+.photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-top: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: translate var(--duration-slow) var(--ease-out);
+}
+
+/* Hover: the photo lifts off its block a little, as a hint it is a link. */
+.figure:hover .photo {
+  translate: -3px -3px;
+}
+
+.figure:hover::before {
+  translate: 3px 3px;
 }
 
 /* --- card --------------------------------------------------------------- */
 
 .card {
+  grid-area: card;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(var(--space-md), 4vw, var(--space-xl));
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -99,24 +163,14 @@
   text-decoration-color: var(--c-ocean-300);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
 }
 
 .nameLink:hover {
   color: var(--color-brand-strong);
-}
-
-.place {
-  margin-block-start: var(--space-xs);
-  font-size: var(--step-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent-strong);
-}
-
-.dot {
-  margin-inline: var(--space-xs);
+  text-decoration-color: var(--color-rule);
 }
 
 .text {
@@ -134,44 +188,52 @@
   margin-block-start: var(--space-lg);
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2.75rem;
-  padding-inline: var(--space-md);
-  font-size: var(--step-sm);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: var(--radius-pill);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+/* --- entrance: once, as the band scrolls in ----------------------------- */
+
+/* Scroll-driven, so no JavaScript; browsers without it simply show the band
+   as it is. The rule draws itself, then the photo and the card rise. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .title::after {
+      animation: drawRule linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+
+    .figure,
+    .card {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .card {
+      animation-range: entry 10% cover 30%;
+    }
+  }
 }
 
-.primary {
-  color: var(--c-ocean-950);
-  background-color: var(--c-sun-300);
+@keyframes drawRule {
+  from {
+    transform: scaleX(0);
+  }
 }
 
-.primary:hover {
-  background-color: var(--c-sun-400);
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
 }
 
-.secondary {
-  color: var(--color-brand-strong);
-  border: 2px solid currentColor;
-}
-
-.secondary:hover {
-  color: var(--c-ocean-800);
-  background-color: var(--c-foam-200);
-}
-
-/* --- wider screens: heading beside the card ------------------------------ */
+/* --- wider screens: photo and card side by side, equal height ----------- */
 
 @media (min-width: 52rem) {
   .inner {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(var(--space-lg), 5vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title title'
+      'photo card';
+    column-gap: clamp(var(--space-lg), 5vw, 5rem);
   }
 }
