@@ -12,7 +12,7 @@ import styles from './FloatingParticles.module.css';
 export function FloatingParticles() {
   return (
     <div className={styles.layer} aria-hidden="true">
-      {[...Array(12)].map((_, i) => {
+      {Array.from({ length: 12 }).map((_, i) => {
         /* Alternate between warm "sun-dust" and cool "water-reflection" palettes. */
         const palette = i % 3 === 0 ? styles.sun : styles.water;
         /* Stagger positions across the horizontal space. */
