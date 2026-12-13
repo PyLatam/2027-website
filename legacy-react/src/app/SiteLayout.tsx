@@ -19,6 +19,21 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
   // The code of conduct lives under "About", as it did on the 2019 site.
   const groups: readonly NavGroup[] = [
     {
+      label: t('nav.venue'),
+      href: pageHref('home', { from: page, locale, hash: HOME_SECTION.venue }),
+      items: [
+        {
+          href: pageHref('home', { from: page, locale, hash: HOME_SECTION.venue }),
+          label: t('nav.venueOverview'),
+        },
+        {
+          href: pageHref('hotel', { from: page, locale }),
+          label: t('nav.hotel'),
+          current: page === 'hotel',
+        },
+      ],
+    },
+    {
       label: t('nav.about'),
       items: [
         {

@@ -3,9 +3,11 @@
   overflow: hidden;
   padding: clamp(2rem, 6vh, 3.5rem) var(--gutter);
   color: var(--color-text-on-deep);
+  /* Deep water: lighter where it meets the shallows above, darkening into the
+     footer's deepest blue below. */
   background:
-    radial-gradient(90% 120% at 100% 0%, var(--c-ocean-800) 0%, transparent 60%),
-    var(--color-bg-deep);
+    radial-gradient(90% 120% at 100% 0%, var(--c-ocean-700) 0%, transparent 60%),
+    linear-gradient(180deg, var(--c-ocean-800) 0%, var(--color-bg-deep) 100%);
 }
 
 /* --- texture ------------------------------------------------------------ */

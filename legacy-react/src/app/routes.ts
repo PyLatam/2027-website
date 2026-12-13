@@ -4,17 +4,19 @@ import type { Locale } from '@/i18n/locales';
  * The site's pages. Each is its own static HTML entry (see `vite.config.ts`):
  * GitHub Pages has no client-side routing, so a page is a folder.
  */
-export type Page = 'home' | 'conduct';
+export type Page = 'home' | 'conduct' | 'hotel';
 
 const PAGE_PATH: Record<Page, string> = {
   home: '',
   conduct: 'conducta/',
+  hotel: 'hotel/',
 };
 
 /** Section anchors on the home page. */
 export const HOME_SECTION = {
   hero: 'content',
   about: 'about',
+  venue: 'venue',
 } as const;
 
 /**

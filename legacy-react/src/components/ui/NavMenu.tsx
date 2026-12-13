@@ -90,3 +90,18 @@ export function NavMenu({ label, items, className }: NavMenuProps) {
     </div>
   );
 }
+
+interface NavLinkProps {
+  readonly label: string;
+  readonly href: string;
+  readonly className?: string | undefined;
+}
+
+/** A top-level link that sits in the bar beside the menus and looks like them. */
+export function NavLink({ label, href, className }: NavLinkProps) {
+  return (
+    <a className={cx(styles.button, styles.buttonLink, className)} href={href}>
+      {label}
+    </a>
+  );
+}

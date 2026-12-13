@@ -30,6 +30,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         conduct: fileURLToPath(new URL('./conducta/index.html', import.meta.url)),
+        hotel: fileURLToPath(new URL('./hotel/index.html', import.meta.url)),
       },
     },
   },

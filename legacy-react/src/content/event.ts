@@ -7,7 +7,11 @@
  */
 
 export interface EventVenue {
+  /** The hotel that hosts the conference, as the hotel itself writes it. */
+  readonly name: string;
   readonly city: string;
+  /** Directions: the venue's place page on Google Maps. A link, never an embed. */
+  readonly mapsUrl: string;
   /** Country name keyed by locale, resolved by the dictionary layer. */
   readonly countryKey: 'venue.country';
 }
@@ -46,7 +50,10 @@ export const EVENT: EventInfo = {
   edition: 2027,
   year: 2027,
   venue: {
+    name: 'Hard Rock Hotel & Casino Punta Cana',
     city: 'Punta Cana',
+    mapsUrl:
+      'https://www.google.com/maps/place/Hard+Rock+Hotel+%26+Casino+Punta+Cana/@18.7333654,-68.482749,17z',
     countryKey: 'venue.country',
   },
   dates: {

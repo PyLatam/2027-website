@@ -41,6 +41,12 @@ supplied:
   site, plus the two confirmed facts.
 - **Code of conduct** (its own page, `conducta/`, under the "About" menu as on
   the 2019 site): the 2019 text, with `conducta@pylatam.org` for reports.
+- **Venue** (home page, `#venue`, linked straight from the header): the
+  conference hotel, the Hard Rock Hotel & Casino Punta Cana, with a link to
+  Google Maps for directions (a link, never an embed).
+- **Hotel** (its own page, `hotel/`, as on the 2019 site): what the hotel is
+  and how to get there. Only facts the committee confirmed; no rates,
+  booking codes or distances until they are supplied.
 
 **Do not add other sections** (agenda, speakers, tickets, sponsors, CFP,
 countdown) until the committee provides the content. Placeholder or invented

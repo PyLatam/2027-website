@@ -13,6 +13,9 @@ const es = {
   'meta.conduct.title': 'Código de conducta — PyCon Latam 2027',
   'meta.conduct.description':
     'El código de conducta de PyCon Latam 2027: cómo esperamos que nos tratemos y a quién escribir si necesitas ayuda.',
+  'meta.hotel.title': 'Hotel — PyCon Latam 2027',
+  'meta.hotel.description':
+    'PyCon Latam 2027 se celebra en el Hard Rock Hotel & Casino Punta Cana, República Dominicana, del 26 al 29 de agosto de 2027.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -31,6 +34,7 @@ const es = {
   'lang.short.en': 'EN',
 
   'skip.toContent': 'Saltar al contenido',
+  'link.newTab': '(se abre en una pestaña nueva)',
 
   'brand.name': 'PyCon Latam 2027',
   'brand.place': 'Punta Cana',
@@ -39,11 +43,36 @@ const es = {
   'nav.about': 'Acerca de',
   'nav.overview': '¿Qué es PyCon Latam?',
   'nav.conduct': 'Código de conducta',
+  'nav.venue': 'Sede',
+  'nav.venueOverview': 'La sede',
+  'nav.hotel': 'Hotel',
 
   'about.title': 'Acerca de',
   'about.lead': 'La conferencia de la comunidad Python de Latinoamérica.',
   'about.body':
     'PyCon Latam es una conferencia organizada por la comunidad Py Latam. Entre sus objetivos está el fomentar y mejorar la comunicación, colaboración e integración entre los desarrolladores de Latinoamérica.',
+
+  'venue.title': 'Sede',
+  'venue.body':
+    'La conferencia se celebrará dentro del hotel, un resort todo incluido frente a la playa. Ahí serán las charlas, los talleres y los reencuentros.',
+  'venue.hotelLink': 'Conoce el hotel',
+  'venue.directions': 'Cómo llegar',
+
+  'hotel.title': 'Hotel',
+  'hotel.intro':
+    'La conferencia tendrá lugar en el {venue}, un resort todo incluido frente a la playa en {city}, {country}.',
+  'hotel.body':
+    'Las charlas, los talleres y los pasillos estarán dentro del hotel: hospedarte en la sede te permite pasar de una charla a la playa sin salir del resort.',
+  'hotel.photoAlt':
+    'Vista aérea de los jardines y las piscinas del hotel, rodeados de palmeras y edificios del resort.',
+  'hotel.highlights.title': 'Lo esencial',
+  'hotel.highlight.1': 'Resort todo incluido',
+  'hotel.highlight.2': 'Frente a la playa',
+  'hotel.highlight.3': 'La conferencia, dentro del hotel',
+  'hotel.directions.title': 'Cómo llegar',
+  'hotel.directions.body':
+    'El aeropuerto más cercano es el Aeropuerto Internacional de Punta Cana (PUJ).',
+  'hotel.directions.link': 'Ver en Google Maps',
 
   'coc.title': 'Código de conducta',
   'coc.intro':
@@ -96,6 +125,9 @@ const en: Messages = {
   'meta.conduct.title': 'Code of conduct — PyCon Latam 2027',
   'meta.conduct.description':
     'The PyCon Latam 2027 code of conduct: how we expect to treat each other, and who to write to if you need help.',
+  'meta.hotel.title': 'Hotel — PyCon Latam 2027',
+  'meta.hotel.description':
+    'PyCon Latam 2027 takes place at the Hard Rock Hotel & Casino Punta Cana, Dominican Republic, from August 26 to 29, 2027.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -114,6 +146,7 @@ const en: Messages = {
   'lang.short.en': 'EN',
 
   'skip.toContent': 'Skip to content',
+  'link.newTab': '(opens in a new tab)',
 
   'brand.name': 'PyCon Latam 2027',
   'brand.place': 'Punta Cana',
@@ -122,11 +155,36 @@ const en: Messages = {
   'nav.about': 'About',
   'nav.overview': 'What is PyCon Latam?',
   'nav.conduct': 'Code of conduct',
+  'nav.venue': 'Venue',
+  'nav.venueOverview': 'The venue',
+  'nav.hotel': 'Hotel',
 
   'about.title': 'About',
   'about.lead': 'The conference of the Latin American Python community.',
   'about.body':
     'PyCon Latam is a conference organised by the Py Latam community. Among its goals is to encourage and improve communication, collaboration and integration among developers across Latin America.',
+
+  'venue.title': 'Venue',
+  'venue.body':
+    'The conference takes place inside the hotel, an all-inclusive beachfront resort. That is where the talks, the workshops and the reunions will be.',
+  'venue.hotelLink': 'About the hotel',
+  'venue.directions': 'Getting there',
+
+  'hotel.title': 'Hotel',
+  'hotel.intro':
+    'The conference takes place at the {venue}, an all-inclusive beachfront resort in {city}, {country}.',
+  'hotel.body':
+    'Talks, workshops and hallway chats all happen inside the hotel: staying at the venue lets you go from a talk to the beach without leaving the resort.',
+  'hotel.photoAlt':
+    'Aerial view of the hotel gardens and pools, ringed by palm trees and the resort buildings.',
+  'hotel.highlights.title': 'The essentials',
+  'hotel.highlight.1': 'All-inclusive resort',
+  'hotel.highlight.2': 'On the beach',
+  'hotel.highlight.3': 'The conference, inside the hotel',
+  'hotel.directions.title': 'Getting there',
+  'hotel.directions.body':
+    'The nearest airport is Punta Cana International Airport (PUJ).',
+  'hotel.directions.link': 'View on Google Maps',
 
   'coc.title': 'Code of conduct',
   'coc.intro':
