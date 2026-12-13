@@ -38,12 +38,21 @@
 
 /* --- lockup ------------------------------------------------------------- */
 
+/* The logo and the edition chip beside it; pushes the menus to the right. */
+.start {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline-end: auto;
+}
+
 .brand {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   gap: var(--space-sm);
-  margin-inline-end: auto;
   color: inherit;
   text-decoration: none;
 }

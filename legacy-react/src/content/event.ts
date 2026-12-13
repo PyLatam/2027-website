@@ -24,6 +24,12 @@ export interface EventDates {
   readonly timeZone: string;
 }
 
+/** An earlier PyCon Latam and the address of its own site. */
+export interface PastEdition {
+  readonly year: number;
+  readonly url: string;
+}
+
 export interface EventInfo {
   readonly name: string;
   readonly edition: number;
@@ -37,6 +43,12 @@ export interface EventInfo {
     /** The PSF code the event's own code is based on. */
     readonly psfUrl: string;
   };
+  /**
+   * Earlier editions, newest first, each at `YYYY.pylatam.org`. Listed by the
+   * committee's choice even where the site is gone: as of December 2026 only
+   * 2019, 2024 and 2025 answer, and 2020 was suspended (COVID-19).
+   */
+  readonly pastEditions: readonly PastEdition[];
   readonly social: {
     readonly x: string;
     readonly instagram: string;
@@ -66,6 +78,10 @@ export const EVENT: EventInfo = {
     email: 'conducta@pylatam.org',
     psfUrl: 'https://policies.python.org/python.org/code-of-conduct/',
   },
+  pastEditions: [2025, 2024, 2023, 2022, 2021, 2020, 2019].map((year) => ({
+    year,
+    url: `https://${year}.pylatam.org/`,
+  })),
   social: {
     x: 'https://x.com/PyLatam',
     instagram: 'https://www.instagram.com/pyconlatam/',

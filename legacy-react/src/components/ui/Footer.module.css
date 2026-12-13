@@ -173,7 +173,9 @@
     gap: var(--space-xl);
   }
 
+  /* The brand runs down the first column; the link columns pair up beside it. */
   .brand {
     grid-column: auto;
+    grid-row: span 2;
   }
 }

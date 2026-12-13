@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId } from 'react';
 
 import { cx } from '@/lib/cx';
 
 import styles from './NavMenu.module.css';
+import { useDisclosure } from './useDisclosure';
 
 export interface NavItem {
   readonly href: string;
@@ -23,32 +24,9 @@ interface NavMenuProps {
  * as links. Closes on Escape, on a click outside, and when a link is followed.
  */
 export function NavMenu({ label, items, className }: NavMenuProps) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const { open, setOpen, rootRef, buttonRef } = useDisclosure<HTMLDivElement>();
   const panelId = useId();
   const isCurrent = items.some((item) => item.current);
-
-  useEffect(() => {
-    if (!open) return undefined;
-
-    const onPointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
 
   return (
     <div className={cx(styles.menu, className)} ref={rootRef}>
