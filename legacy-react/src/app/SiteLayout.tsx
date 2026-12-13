@@ -32,6 +32,21 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
         },
       ],
     },
+    {
+      label: t('nav.venue'),
+      href: pageHref('home', { from: page, locale, hash: HOME_SECTION.venue }),
+      items: [
+        {
+          href: pageHref('home', { from: page, locale, hash: HOME_SECTION.venue }),
+          label: t('nav.venueOverview'),
+        },
+        {
+          href: pageHref('hotel', { from: page, locale }),
+          label: t('nav.hotel'),
+          current: page === 'hotel',
+        },
+      ],
+    },
   ];
 
   return (

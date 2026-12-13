@@ -22,6 +22,10 @@
     background-color var(--duration-fast) var(--ease-out);
 }
 
+.buttonLink {
+  text-decoration: none;
+}
+
 .button:hover,
 .button[aria-expanded='true'],
 .buttonCurrent {

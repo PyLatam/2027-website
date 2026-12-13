@@ -3,12 +3,17 @@ import { cx } from '@/lib/cx';
 import { useTranslation } from '@/i18n/useTranslation';
 
 import { LanguageSwitcher } from './LanguageSwitcher';
-import { NavMenu, type NavItem } from './NavMenu';
+import { NavLink, NavMenu, type NavItem } from './NavMenu';
 import styles from './SiteHeader.module.css';
 
 export interface NavGroup {
   readonly label: string;
   readonly items: readonly NavItem[];
+  /**
+   * When set, the header shows the group as one direct link to this address
+   * instead of a menu. The footer still lists every item in a column.
+   */
+  readonly href?: string | undefined;
 }
 
 interface SiteHeaderProps {
@@ -38,9 +43,13 @@ export function SiteHeader({ groups, homeHref, className }: SiteHeaderProps) {
         </a>
 
         <nav className={styles.nav} aria-label={t('nav.label')}>
-          {groups.map(({ label, items }) => (
-            <NavMenu key={label} label={label} items={items} />
-          ))}
+          {groups.map(({ label, items, href }) =>
+            href ? (
+              <NavLink key={label} label={label} href={href} />
+            ) : (
+              <NavMenu key={label} label={label} items={items} />
+            ),
+          )}
         </nav>
 
         <LanguageSwitcher tone="dark" />
