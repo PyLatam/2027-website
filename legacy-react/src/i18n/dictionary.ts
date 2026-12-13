@@ -46,6 +46,9 @@ const es = {
   'nav.venue': 'Sede',
   'nav.venueOverview': 'La sede',
   'nav.hotel': 'Hotel',
+  'nav.pastEditions': 'Ediciones anteriores',
+  'nav.pastEdition': 'PyCon Latam {year}',
+  'editions.label': 'Ediciones de PyCon Latam',
 
   'about.title': 'Acerca de',
   'about.lead': 'La conferencia de la comunidad Python de Latinoamérica.',
@@ -158,6 +161,9 @@ const en: Messages = {
   'nav.venue': 'Venue',
   'nav.venueOverview': 'The venue',
   'nav.hotel': 'Hotel',
+  'nav.pastEditions': 'Past editions',
+  'nav.pastEdition': 'PyCon Latam {year}',
+  'editions.label': 'PyCon Latam editions',
 
   'about.title': 'About',
   'about.lead': 'The conference of the Latin American Python community.',

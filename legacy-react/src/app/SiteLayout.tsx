@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
 
+import { EditionSwitcher } from '@/components/ui/EditionSwitcher';
 import { Footer } from '@/components/ui/Footer';
 import { SiteHeader, type NavGroup } from '@/components/ui/SiteHeader';
+import { EVENT } from '@/content/event';
+import { interpolate } from '@/i18n/dictionary';
 import { useTranslation } from '@/i18n/useTranslation';
 
 import { HOME_SECTION, pageHref, type Page } from './routes';
@@ -49,6 +52,20 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
     },
   ];
 
+  const pastEditions = EVENT.pastEditions.map(({ year, url }) => ({ year, href: url }));
+
+  // The footer lists the past editions as one more column.
+  const footerGroups: readonly NavGroup[] = [
+    ...groups,
+    {
+      label: t('nav.pastEditions'),
+      items: pastEditions.map(({ year, href }) => ({
+        href,
+        label: interpolate(t('nav.pastEdition'), { year: String(year) }),
+      })),
+    },
+  ];
+
   return (
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main">
@@ -57,11 +74,18 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
       <SiteHeader
         groups={groups}
         homeHref={pageHref('home', { from: page, locale, hash: HOME_SECTION.hero })}
+        besideBrand={
+          <EditionSwitcher
+            currentYear={EVENT.year}
+            editions={pastEditions}
+            label={t('editions.label')}
+          />
+        }
       />
       <main className={styles.main} id="main">
         {children}
       </main>
-      <Footer groups={groups} />
+      <Footer groups={footerGroups} />
     </div>
   );
 }
