@@ -62,7 +62,13 @@ export function Footer({ groups, className }: FooterProps) {
 
         <div className={styles.column}>
           <h2 className={styles.columnTitle}>{t('footer.contact')}</h2>
-          <p className={styles.contactLabel}>{t('footer.conductContact')}</p>
+          <p className={styles.contactLabel}>{t('footer.generalContact')}</p>
+          <a className={styles.link} href={`mailto:${EVENT.contact.email}`}>
+            {EVENT.contact.email}
+          </a>
+          <p className={cx(styles.contactLabel, styles.contactLabelNext)}>
+            {t('footer.conductContact')}
+          </p>
           <a className={styles.link} href={`mailto:${EVENT.conduct.email}`}>
             {EVENT.conduct.email}
           </a>

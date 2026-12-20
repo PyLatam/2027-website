@@ -37,8 +37,12 @@ dates, in two languages:
 Beyond the announcement, the site carries exactly what the committee has
 supplied:
 
-- **About** (home page, `#about`): what PyCon Latam is, worded as on the 2019
-  site, plus the two confirmed facts.
+- **About** (home page, `#about`): the committee's "About" document
+  (December 2026): what PyCon Latam is, what happens there (programme, the
+  three tracks, the children's workshop with Nuevo Foundation), the dates by
+  day, who attends, who makes it possible, and the general contact
+  (`pyconlatam@gmail.com`). Its call to sponsor is plain text until the
+  sponsor section exists.
 - **Code of conduct** (its own page, `conducta/`, under the "About" menu as on
   the 2019 site): the 2019 text, with `conducta@pylatam.org` for reports.
 - **Venue** (home page, `#venue`, linked straight from the header): the

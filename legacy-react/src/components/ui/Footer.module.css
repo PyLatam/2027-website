@@ -105,6 +105,10 @@
   color: var(--color-text-on-deep-muted);
 }
 
+.contactLabelNext {
+  margin-block-start: var(--space-sm);
+}
+
 .socialList {
   display: flex;
   align-items: center;

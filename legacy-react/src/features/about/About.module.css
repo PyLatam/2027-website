@@ -46,21 +46,31 @@
   width: clamp(6rem, 12vw, 11rem);
 }
 
-/* --- content ------------------------------------------------------------ */
+/* --- layout: one block per section of the document --------------------- */
 
 .inner {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-xl);
   max-width: var(--content-max);
   margin-inline: auto;
   padding-inline: clamp(0.75rem, 3vw, 2rem);
 }
 
-.heading {
-  width: minmax(0, clamp(14rem, 45ch, 20rem));
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding-block-start: var(--space-lg);
+  border-top: 1px solid var(--color-line-on-deep);
 }
+
+.blockBody {
+  max-width: var(--prose-max);
+}
+
+/* --- type --------------------------------------------------------------- */
 
 .title {
   font-family: var(--font-script);
@@ -80,23 +90,151 @@
   text-wrap: balance;
 }
 
-.body {
-  margin-block-start: var(--space-md);
+.blockTitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-title-on-deep);
+  text-wrap: balance;
 }
 
 .text {
-  max-width: var(--prose-max);
   font-size: var(--step-body);
   line-height: 1.75;
   color: var(--color-text-on-deep-muted);
 }
 
-.body::after {
-  content: '';
-  display: block;
-  width: clamp(3rem, 12vw, 6rem);
-  height: 2px;
-  margin-block-start: var(--space-lg);
-  border-radius: 9999px;
-  background: linear-gradient(90deg, var(--c-ocean-500), var(--c-coral-500));
+/* Every paragraph, card list and date list in a block sits one step apart. */
+.blockBody > * + * {
+  margin-block-start: var(--space-md);
+}
+
+.link,
+.email {
+  color: var(--color-text-on-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--color-title-on-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover,
+.email:hover {
+  color: var(--color-title-on-deep);
+}
+
+.link:focus-visible,
+.email:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.email {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.callout {
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-title-on-deep);
+}
+
+.signoff {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-text-on-deep);
+}
+
+/* --- tracks: one card each, accents cycling the brand colours ----------- */
+
+.cards {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  --rule-color: var(--c-brand-blue);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  background-color: var(--color-bg-deepest);
+  border-inline-start: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-sm);
+}
+
+.card:nth-child(2) {
+  --rule-color: var(--c-brand-teal);
+}
+
+.card:nth-child(3) {
+  --rule-color: var(--c-brand-coral);
+}
+
+.cardTitle {
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-on-deep);
+}
+
+.cardText {
+  font-size: var(--step-sm);
+  line-height: 1.6;
+  color: var(--color-text-on-deep-muted);
+}
+
+/* --- dates -------------------------------------------------------------- */
+
+.dates {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.date {
+  padding-inline-start: var(--space-md);
+  border-inline-start: var(--rule-width) solid var(--color-rule);
+}
+
+.dateLabel {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-title-on-deep);
+}
+
+.dateWhen {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-text-on-deep);
+}
+
+.dateNote {
+  margin-block-start: var(--space-2xs);
+  font-size: var(--step-sm);
+  line-height: 1.6;
+  color: var(--color-text-on-deep-muted);
+}
+
+/* --- wider screens: each heading in a column beside its text ------------ */
+
+@media (min-width: 52rem) {
+  .block {
+    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+    column-gap: clamp(var(--space-lg), 5vw, 5rem);
+  }
+
+  .blockTitle {
+    max-width: 18ch;
+  }
 }

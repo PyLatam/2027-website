@@ -52,8 +52,89 @@ const es = {
 
   'about.title': 'Acerca de',
   'about.lead': 'La conferencia de la comunidad Python de Latinoamérica.',
-  'about.body':
-    'PyCon Latam es una conferencia organizada por la comunidad Py Latam. Entre sus objetivos está el fomentar y mejorar la comunicación, colaboración e integración entre los desarrolladores de Latinoamérica.',
+
+  'about.what.title': '¿Qué es PyCon Latam?',
+  'about.what.intro.lead':
+    '¡Nos emociona dar la bienvenida a la comunidad Python mundial al ',
+  'about.what.intro.rest': ', en República Dominicana, para celebrar PyCon Latam 2027!',
+  'about.what.1':
+    'PyCon Latam es una conferencia internacional impulsada y organizada por la comunidad Py Latam, que reúne a personas que utilizan, desarrollan y comparten la pasión por el lenguaje de programación Python.',
+  'about.what.2':
+    'Desde su primera edición en 2019, PyCon Latam se ha dedicado a fomentar la comunicación, la colaboración y la integración entre desarrolladores y comunidades tecnológicas de toda Latinoamérica, fortaleciendo al mismo tiempo los vínculos con el ecosistema Python mundial.',
+  'about.what.3':
+    'Nuestra conferencia celebra la tecnología, el código abierto, la diversidad y el poder de la comunidad, creando oportunidades para que personas de diferentes países, culturas y trayectorias puedan aprender, conectar y crecer juntas.',
+
+  'about.happens.title': '¿Qué sucede en PyCon Latam?',
+  'about.happens.1':
+    'Del 26 al 29 de agosto de 2027, PyCon Latam reunirá a la comunidad Python mundial en el corazón del Caribe para vivir una emocionante experiencia llena de aprendizaje, innovación, colaboración y networking.',
+  'about.happens.2':
+    'El programa de este año contará con dos inspiradoras charlas magistrales (keynotes), charlas técnicas, talleres prácticos, charlas relámpago (lightning talks), interesantes paneles de discusión y un área de exposición donde nuestros patrocinadores presentarán sus tecnologías, productos y servicios innovadores.',
+  'about.tracks.intro':
+    'Como parte de nuestro compromiso de conectar a la comunidad Python latinoamericana con la comunidad internacional, PyCon Latam 2027 contará con tres tracks de conferencias:',
+  'about.track.es.title': 'Track en español',
+  'about.track.es.text': 'Charlas técnicas y presentaciones impartidas en español.',
+  'about.track.en.title': 'Track en inglés',
+  'about.track.en.text':
+    'Charlas técnicas y presentaciones impartidas en inglés, dando la bienvenida a entusiastas de Python de todo el mundo.',
+  'about.track.ai.title': 'Track de Inteligencia Artificial y Ciberseguridad',
+  'about.track.ai.text':
+    'Un nuevo espacio especializado y multilingüe dedicado a la inteligencia artificial, la ciberseguridad, las tecnologías emergentes y sus aplicaciones dentro del ecosistema Python.',
+  'about.happens.3':
+    'Más allá del programa técnico, los asistentes tendrán la oportunidad de participar en actividades comunitarias, paneles de PyLadies y de profesionales del sector tecnológico, eventos de networking y nuestra tradicional recepción de bienvenida.',
+  'about.kids.lead':
+    'También nos entusiasma continuar con nuestro taller anual de Python para niños y niñas, en colaboración con ',
+  'about.kids.link': 'Nuevo Foundation',
+  'about.kids.rest':
+    ', inspirando a las nuevas generaciones a explorar la programación, la tecnología y el pensamiento computacional en un ambiente divertido, inclusivo y acogedor.',
+  'about.happens.4':
+    'Algunas de las experiencias más memorables de PyCon Latam ocurren fuera de las salas de conferencias. Desde conversaciones espontáneas e intercambios de conocimientos hasta nuevas amistades y colaboraciones profesionales, nuestra conferencia crea oportunidades para conectar con personas que comparten tu pasión por la tecnología.',
+
+  'about.dates.title': 'Fechas de PyCon Latam 2027',
+  'about.date.1.label': 'Recepción de bienvenida',
+  'about.date.1.when': 'Jueves 26 de agosto de 2027',
+  'about.date.2.label': 'Conferencia principal',
+  'about.date.2.when': 'Viernes 27 y sábado 28 de agosto de 2027',
+  'about.date.3.label': 'Networking y regreso a casa',
+  'about.date.3.when': 'Domingo 29 de agosto de 2027',
+  'about.date.3.note':
+    'Los detalles de la actividad de networking se anunciarán próximamente.',
+
+  'about.who.title': '¿Quiénes asisten a PyCon Latam?',
+  'about.who.1':
+    'PyCon Latam da la bienvenida a un público diverso e internacional, desde personas que están dando sus primeros pasos con Python hasta desarrolladores experimentados, expertos de la industria, contribuidores de código abierto y líderes de comunidades tecnológicas.',
+  'about.who.2':
+    'Nuestra comunidad reúne a profesionales de la ingeniería de software, la ciencia de datos, la inteligencia artificial, el aprendizaje automático y la ciberseguridad, así como a investigadores, educadores, estudiantes, emprendedores y entusiastas de la tecnología de Latinoamérica y de todo el mundo.',
+  'about.who.3':
+    'Ya sea que estés aprendiendo Python, desarrollando soluciones innovadoras, contribuyendo a proyectos de código abierto o construyendo comunidades tecnológicas, en PyCon Latam encontrarás un espacio para aprender, compartir y conectar.',
+  'about.who.4':
+    'Para las empresas y organizaciones, PyCon Latam ofrece una valiosa oportunidad de interactuar directamente con una comunidad apasionada por la tecnología, conectar con talento internacional, presentar innovaciones y construir relaciones significativas dentro del ecosistema Python latinoamericano y mundial.',
+  'about.who.conduct.lead':
+    'Creemos que la diversidad fortalece nuestra comunidad y estamos comprometidos con ofrecer una experiencia acogedora, inclusiva, respetuosa y segura para todas las personas. Invitamos a todos los participantes a contribuir al cumplimiento de estos valores respetando nuestro ',
+  'about.who.conduct.link': 'Código de Conducta',
+  'about.who.conduct.rest': '.',
+
+  'about.makers.title': '¿Quiénes hacen posible PyCon Latam?',
+  'about.makers.1':
+    'PyCon Latam es organizada por la comunidad Py Latam y es posible gracias a un equipo de personas voluntarias que comparten la pasión por Python, el código abierto, la educación y la construcción de comunidades.',
+  'about.makers.2':
+    'Desde 2019, nuestra conferencia ha conectado a las comunidades Python más allá de las fronteras, creando espacios para el intercambio de conocimientos, la colaboración, el desarrollo profesional y la creación de vínculos significativos.',
+  'about.makers.3':
+    'En 2027, nuestra trayectoria continúa en República Dominicana, ampliando nuestro alcance internacional y fortaleciendo los lazos entre Latinoamérica y la comunidad Python mundial.',
+  'about.makers.4':
+    'PyCon Latam es posible gracias al esfuerzo colectivo de nuestro equipo organizador, voluntarios, ponentes, comunidades colaboradoras, asistentes y al generoso apoyo de nuestros patrocinadores.',
+  'about.makers.5':
+    'Nuestros patrocinadores desempeñan un papel fundamental en la realización de la conferencia, ayudándonos a crear experiencias de aprendizaje enriquecedoras, fomentar la innovación y generar oportunidades para el crecimiento continuo de la comunidad Python.',
+  'about.makers.6':
+    'Invitamos a las empresas y organizaciones que comparten nuestro compromiso con la tecnología, la educación, la diversidad y el código abierto a sumarse y apoyar nuestra misión.',
+  'about.makers.sponsor':
+    '¡Conviértete en patrocinador y forma parte del futuro de Python en Latinoamérica!',
+  'about.closing': 'Estamos deseando darte la bienvenida a PyCon Latam 2027.',
+  'about.signoff': '¡Nos vemos en Punta Cana!',
+
+  'about.contact.title': 'Contacto',
+  'about.contact.1':
+    '¿Tienes preguntas sobre PyCon Latam 2027, las oportunidades de patrocinio o información general sobre la conferencia?',
+  'about.contact.2': '¡Nos encantaría saber de ti!',
 
   'venue.title': 'Sede',
   'venue.tagline':
@@ -179,6 +260,7 @@ const es = {
     'Alguien del comité se hará responsable de la incidencia. Durante la conferencia, el equipo estará siempre disponible para ayudar y garantizar la seguridad de todos. Valoramos mucho tu presencia en el evento y queremos que con tu ayuda sea un evento exitoso y grato para todos.',
 
   'footer.contact': 'Contacto',
+  'footer.generalContact': 'Información general',
   'footer.conductContact': 'Código de conducta',
   'footer.rights': 'Todos los derechos reservados.',
   'social.label': 'Redes sociales',
@@ -237,8 +319,88 @@ const en: Messages = {
 
   'about.title': 'About',
   'about.lead': 'The conference of the Latin American Python community.',
-  'about.body':
-    'PyCon Latam is a conference organised by the Py Latam community. Among its goals is to encourage and improve communication, collaboration and integration among developers across Latin America.',
+
+  'about.what.title': 'What is PyCon Latam?',
+  'about.what.intro.lead':
+    'We are excited to welcome the global Python community to the ',
+  'about.what.intro.rest': ' in the Dominican Republic for PyCon Latam 2027!',
+  'about.what.1':
+    'PyCon Latam is an international, community-driven conference organized by the Py Latam community, bringing together people who use, develop, and share a passion for the Python programming language.',
+  'about.what.2':
+    'Since its first edition in 2019, PyCon Latam has been dedicated to fostering communication, collaboration, and integration among developers and technology communities across Latin America, while strengthening connections with the global Python ecosystem.',
+  'about.what.3':
+    'Our conference celebrates technology, open source, diversity, and the power of community, creating opportunities for people from different countries, cultures, and backgrounds to learn, connect, and grow together.',
+
+  'about.happens.title': 'What happens at PyCon Latam?',
+  'about.happens.1':
+    'From August 26 to 29, 2027, PyCon Latam will bring the global Python community together in the heart of the Caribbean for an exciting experience filled with learning, innovation, collaboration, and networking.',
+  'about.happens.2':
+    "This year's program will feature two inspiring keynote speakers, technical talks, hands-on workshops, lightning talks, engaging panel discussions, and an exhibition area featuring our sponsors and their innovative technologies, products, and services.",
+  'about.tracks.intro':
+    'As part of our commitment to connecting the Latin American and international Python communities, PyCon Latam 2027 will feature three dedicated conference tracks:',
+  'about.track.es.title': 'Spanish Track',
+  'about.track.es.text': 'Technical talks and presentations delivered in Spanish.',
+  'about.track.en.title': 'English Track',
+  'about.track.en.text':
+    'Technical talks and presentations delivered in English, welcoming Python enthusiasts from around the world.',
+  'about.track.ai.title': 'AI & Cybersecurity Track',
+  'about.track.ai.text':
+    'A new specialized, multilingual track dedicated to artificial intelligence, cybersecurity, emerging technologies, and their applications within the Python ecosystem.',
+  'about.happens.3':
+    'Beyond the technical program, attendees will have opportunities to participate in community activities, PyLadies and industry panel discussions, networking events, and our traditional Welcome Reception.',
+  'about.kids.lead':
+    'We are also excited to continue our annual Python workshop for children, in collaboration with ',
+  'about.kids.link': 'Nuevo Foundation',
+  'about.kids.rest':
+    ', inspiring the next generation to explore programming, technology, and computational thinking in a fun, inclusive, and welcoming environment.',
+  'about.happens.4':
+    'Some of the most memorable experiences at PyCon Latam happen beyond the conference rooms. From spontaneous conversations and knowledge sharing to new friendships and professional collaborations, our conference creates meaningful opportunities to connect with people who share your passion for technology.',
+
+  'about.dates.title': 'PyCon Latam 2027 Dates',
+  'about.date.1.label': 'Welcome Reception',
+  'about.date.1.when': 'Thursday, August 26, 2027',
+  'about.date.2.label': 'Main Conference',
+  'about.date.2.when': 'Friday, August 27 and Saturday, August 28, 2027',
+  'about.date.3.label': 'Networking & Departure',
+  'about.date.3.when': 'Sunday, August 29, 2027',
+  'about.date.3.note': 'Networking activity details to be announced.',
+
+  'about.who.title': 'Who attends PyCon Latam?',
+  'about.who.1':
+    'PyCon Latam welcomes a diverse and international audience, from people taking their first steps with Python to experienced developers, industry experts, open-source contributors, and community leaders.',
+  'about.who.2':
+    'Our community brings together software engineers, data scientists, AI and machine learning professionals, cybersecurity specialists, researchers, educators, students, entrepreneurs, and technology enthusiasts from Latin America and around the world.',
+  'about.who.3':
+    'Whether you are learning Python, developing innovative solutions, contributing to open-source projects, or building technology communities, you will find a place to learn, share, and connect at PyCon Latam.',
+  'about.who.4':
+    'For companies and organizations, PyCon Latam offers a valuable opportunity to engage directly with a passionate technology community, connect with international talent, showcase innovations, and build meaningful relationships within the Latin American and global Python ecosystems.',
+  'about.who.conduct.lead':
+    'We believe that diversity strengthens our community and are committed to providing a welcoming, inclusive, respectful, and safe conference experience for everyone. We invite all participants to help us uphold these values by following our ',
+  'about.who.conduct.link': 'Code of Conduct',
+  'about.who.conduct.rest': '.',
+
+  'about.makers.title': 'Who makes PyCon Latam possible?',
+  'about.makers.1':
+    'PyCon Latam is organized by the Py Latam community and made possible by a dedicated team of volunteers who share a passion for Python, open source, education, and community building.',
+  'about.makers.2':
+    'Since 2019, our conference has connected Python communities across borders, creating spaces for knowledge sharing, collaboration, professional development, and meaningful connections.',
+  'about.makers.3':
+    'In 2027, our journey continues in the Dominican Republic as we expand our international reach and strengthen the connections between Latin America and the global Python community.',
+  'about.makers.4':
+    'PyCon Latam is made possible through the collective efforts of our organizers, volunteers, speakers, community partners, attendees, and the generous support of our sponsors.',
+  'about.makers.5':
+    'Our sponsors play an essential role in making the conference possible, helping us create meaningful learning experiences, foster innovation, and provide opportunities for the continued growth of the Python community.',
+  'about.makers.6':
+    'We invite companies and organizations that share our commitment to technology, education, diversity, and open source to join us in supporting this mission.',
+  'about.makers.sponsor':
+    'Become a sponsor and be part of the future of Python in Latin America.',
+  'about.closing': "We can't wait to welcome you to PyCon Latam 2027.",
+  'about.signoff': 'See you in Punta Cana!',
+
+  'about.contact.title': 'Contact',
+  'about.contact.1':
+    'Have questions about PyCon Latam 2027, sponsorship opportunities, or general conference information?',
+  'about.contact.2': 'We would love to hear from you!',
 
   'venue.title': 'Venue',
   'venue.tagline':
@@ -362,6 +524,7 @@ const en: Messages = {
     'A member of the committee will take responsibility for the incident. During the conference, the team will always be available to help and keep everyone safe. We truly value your presence at the event, and with your help we want it to be a successful and enjoyable event for everyone.',
 
   'footer.contact': 'Contact',
+  'footer.generalContact': 'General enquiries',
   'footer.conductContact': 'Code of conduct',
   'footer.rights': 'All rights reserved.',
   'social.label': 'Social media',

@@ -17,7 +17,11 @@ export function App() {
         id={HOME_SECTION.venue}
         hotelHref={pageHref('hotel', { from: 'home', locale })}
       />
-      <About id={HOME_SECTION.about} />
+      <About
+        id={HOME_SECTION.about}
+        hotelHref={pageHref('hotel', { from: 'home', locale })}
+        conductHref={pageHref('conduct', { from: 'home', locale })}
+      />
     </SiteLayout>
   );
 }

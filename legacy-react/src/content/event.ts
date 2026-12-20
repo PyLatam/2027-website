@@ -55,6 +55,12 @@ export interface EventInfo {
   readonly venue: EventVenue;
   readonly dates: EventDates;
   readonly canonicalUrl: string;
+  /** General enquiries: the conference, sponsorship, anything else. */
+  readonly contact: {
+    readonly email: string;
+  };
+  /** Partner of the annual Python workshop for children. */
+  readonly kidsWorkshopPartnerUrl: string;
   readonly conduct: {
     /** Where code-of-conduct reports go. */
     readonly email: string;
@@ -121,6 +127,10 @@ export const EVENT: EventInfo = {
     timeZone: 'America/Santo_Domingo',
   },
   canonicalUrl: 'https://2027.pylatam.org/',
+  contact: {
+    email: 'pyconlatam@gmail.com',
+  },
+  kidsWorkshopPartnerUrl: 'https://nuevofoundation.org/',
   conduct: {
     email: 'conducta@pylatam.org',
     psfUrl: 'https://policies.python.org/python.org/code-of-conduct/',
