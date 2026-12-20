@@ -11,6 +11,8 @@ interface VenueProps {
   readonly id: string;
   /** The hotel page, resolved by the app shell (it owns the routes). */
   readonly hotelHref: string;
+  /** `dark` under a night hero, so the page stays at night; see `scenes.ts`. */
+  readonly tone?: 'light' | 'dark' | undefined;
 }
 
 /**
@@ -19,11 +21,16 @@ interface VenueProps {
  * Directions are a link to the map, not an embed, so the page still makes no
  * third-party requests.
  */
-export function Venue({ id, hotelHref }: VenueProps) {
+export function Venue({ id, hotelHref, tone = 'light' }: VenueProps) {
   const { t } = useTranslation();
 
   return (
-    <section className={styles.venue} id={id} aria-labelledby={`${id}-title`}>
+    <section
+      className={styles.venue}
+      id={id}
+      data-tone={tone}
+      aria-labelledby={`${id}-title`}
+    >
       <div className={styles.decor} aria-hidden="true">
         <LarimarVeins className={styles.veins} seed={41} count={7} />
         <BrandShape

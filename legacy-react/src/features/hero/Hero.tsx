@@ -3,6 +3,8 @@ import { cx } from '@/lib/cx';
 import { useTranslation } from '@/i18n/useTranslation';
 
 import { HeroDecor } from './HeroDecor';
+import { HeroScene } from './HeroScene';
+import { ACTIVE_SCENE, HERO_TONE, SCENES } from './scenes';
 import styles from './Hero.module.css';
 
 /**
@@ -16,8 +18,9 @@ export function Hero() {
   const { t } = useTranslation();
 
   return (
-    <section className={styles.hero} id="content">
-      <HeroDecor />
+    <section className={styles.hero} id="content" data-tone={HERO_TONE}>
+      {/* Which backdrop is live is decided in `scenes.ts`. */}
+      {ACTIVE_SCENE === 'svg' ? <HeroDecor /> : <HeroScene set={SCENES[ACTIVE_SCENE]} />}
 
       <div className={styles.inner}>
         <BrandMark title={t('logo.alt')} className={styles.emblem} />

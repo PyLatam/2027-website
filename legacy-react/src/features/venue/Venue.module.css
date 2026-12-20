@@ -197,6 +197,80 @@
   margin-block-start: var(--space-lg);
 }
 
+/* --- at night ------------------------------------------------------------
+ * Under the night hero the band is the night sea, not the shallows: it picks
+ * up the deep blue the hero's foot sinks into and ends exactly where the
+ * "about" band begins (ocean-800), so hero, venue and about read as one
+ * night. As on the PyCon US site, the ground stays dark all the way down and
+ * the photo is the colour; the card is smoked glass with light type.
+ */
+.venue[data-tone='dark'] {
+  --color-border: color-mix(in srgb, var(--c-foam-100) 14%, transparent);
+  --button-outline-colour: var(--color-text-on-deep);
+  --button-outline-hover-colour: var(--c-ocean-950);
+  --button-outline-hover-bg: var(--color-text-on-deep);
+
+  color: var(--color-text-on-deep);
+  /* The about band below opens with a glow in its top-right corner
+     (90% wide, ocean-700). The same glow, mirrored into this band's
+     bottom-right corner with the same width and stops, makes the two rows
+     at the join identical, so the light runs across it with no seam. */
+  background:
+    radial-gradient(90% 55% at 100% 100%, var(--c-ocean-700) 0%, transparent 60%),
+    radial-gradient(
+      70% 50% at 85% 0%,
+      color-mix(in srgb, var(--c-ocean-700) 35%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      var(--c-ocean-950) 0%,
+      var(--c-ocean-900) 55%,
+      var(--c-ocean-800) 100%
+    );
+}
+
+.venue[data-tone='dark'] .veins {
+  color: var(--c-ocean-500);
+  opacity: 0.12;
+}
+
+.venue[data-tone='dark'] .shape {
+  opacity: 0.16;
+}
+
+.venue[data-tone='dark'] .figure::before {
+  background-color: var(--c-ocean-700);
+}
+
+.venue[data-tone='dark'] .photo {
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.45);
+}
+
+.venue[data-tone='dark'] .card {
+  background-color: color-mix(in srgb, var(--c-ocean-800) 55%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.35);
+}
+
+.venue[data-tone='dark'] .nameLink {
+  color: var(--color-text-on-deep);
+  text-decoration-color: var(--c-ocean-500);
+}
+
+.venue[data-tone='dark'] .nameLink:hover {
+  color: var(--color-title-on-deep);
+  text-decoration-color: var(--color-rule);
+}
+
+.venue[data-tone='dark'] .tagline {
+  color: var(--color-title-on-deep);
+}
+
+.venue[data-tone='dark'] .text {
+  color: var(--color-text-on-deep-muted);
+}
+
 /* --- entrance: once, as the band scrolls in ----------------------------- */
 
 /* Scroll-driven, so no JavaScript; browsers without it simply show the band
