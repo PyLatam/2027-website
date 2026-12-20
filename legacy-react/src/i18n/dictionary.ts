@@ -16,6 +16,9 @@ const es = {
   'meta.hotel.title': 'Hotel — PyCon Latam 2027',
   'meta.hotel.description':
     'PyCon Latam 2027 se celebra en el Hard Rock Hotel & Casino Punta Cana, República Dominicana, del 26 al 29 de agosto de 2027.',
+  'meta.sponsor.title': 'Conviértete en patrocinador — PyCon Latam 2027',
+  'meta.sponsor.description':
+    'Patrocina PyCon Latam 2027: conecta con talento, impulsa la innovación y fortalece la comunidad Python de Latinoamérica. Del 26 al 29 de agosto de 2027 en Punta Cana, República Dominicana.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -46,6 +49,7 @@ const es = {
   'nav.venue': 'Sede',
   'nav.venueOverview': 'La sede',
   'nav.hotel': 'Hotel',
+  'nav.becomeSponsor': 'Conviértete en patrocinador',
   'nav.pastEditions': 'Ediciones anteriores',
   'nav.pastEdition': 'PyCon Latam {year}',
   'editions.label': 'Ediciones de PyCon Latam',
@@ -146,10 +150,13 @@ const es = {
 
   'venue.airport.puj.name': 'Aeropuerto Internacional de Punta Cana',
   'venue.airport.puj.time': 'aproximadamente 30 minutos',
+  'venue.airport.puj.short': '30 min',
   'venue.airport.lrm.name': 'Aeropuerto Internacional de La Romana',
   'venue.airport.lrm.time': 'aproximadamente 1 hora',
+  'venue.airport.lrm.short': '1 h',
   'venue.airport.sdq.name': 'Aeropuerto Internacional Las Américas, Santo Domingo',
   'venue.airport.sdq.time': 'aproximadamente 3 horas',
+  'venue.airport.sdq.short': '3 h',
 
   'hotel.eyebrow': 'Sede de la conferencia',
   'hotel.tagline':
@@ -219,6 +226,8 @@ const es = {
     'El {venue} se encuentra a aproximadamente 30 minutos del Aeropuerto Internacional de Punta Cana (PUJ), nuestro aeropuerto recomendado para los participantes internacionales.',
   'hotel.location.address': 'Dirección',
   'hotel.location.airports': 'Aeropuertos internacionales cercanos',
+  'hotel.location.approx': 'aprox.',
+  'hotel.location.recommended': 'Recomendado',
   'hotel.location.transport':
     'Puedes llegar al resort en taxi o mediante servicios de traslado privado. Recomendamos organizar tu transporte desde el aeropuerto con anticipación. Los tiempos de traslado pueden variar según el tráfico.',
   'hotel.location.map': 'Ver ubicación en Google Maps',
@@ -227,6 +236,76 @@ const es = {
   'hotel.closing.body':
     'Cuatro días de tecnología, aprendizaje, comunidad, networking y hospitalidad caribeña, todo en un mismo destino.',
   'hotel.closing.signoff': '¡Nos vemos en Punta Cana, República Dominicana!',
+
+  'sponsor.title': 'Conviértete en patrocinador',
+  'sponsor.tagline':
+    'Conecta con el talento. Impulsa la innovación. Fortalece la comunidad Python.',
+  'sponsor.intro.1':
+    'Únete a nosotros para apoyar PyCon Latam 2027, un encuentro internacional que reúne a desarrolladores, profesionales de la tecnología, contribuidores de código abierto y líderes de comunidades de Latinoamérica y de todo el mundo.',
+  'sponsor.intro.2':
+    'Del 26 al 29 de agosto de 2027, la comunidad Python mundial se reunirá en el {venue}, en {country}, para disfrutar de cuatro días de aprendizaje, colaboración, innovación y networking.',
+  'sponsor.intro.3':
+    'Desde 2019, PyCon Latam ha construido puentes entre las comunidades tecnológicas de Latinoamérica y el ecosistema Python mundial. Al convertirte en patrocinador, tu organización pasa a formar parte de esta misión, mientras accede a valiosas oportunidades para conectar con una comunidad tecnológica apasionada y diversa.',
+
+  'sponsor.why.title': '¿Por qué patrocinar PyCon Latam?',
+  'sponsor.why.1.title': 'Visibilidad y posicionamiento de marca',
+  'sponsor.why.1.text':
+    'Fortalece la presencia de tu marca dentro del ecosistema tecnológico latinoamericano e internacional. Presenta tus productos, servicios y soluciones innovadoras ante una comunidad de desarrolladores, profesionales de la tecnología y potenciales clientes.',
+  'sponsor.why.2.title': 'Talento y reclutamiento',
+  'sponsor.why.2.text':
+    'Conecta con talento emergente y profesionales experimentados en ingeniería de software, ciencia de datos, inteligencia artificial, aprendizaje automático, ciberseguridad y otras áreas tecnológicas. Construye relaciones con quienes podrían convertirse en tus futuros colaboradores y miembros de tu equipo.',
+  'sponsor.why.3.title': 'Oportunidades de negocio y networking',
+  'sponsor.why.3.text':
+    'Interactúa directamente con asistentes, profesionales de la industria, líderes de comunidades y otras organizaciones patrocinadoras. Descubre nuevas oportunidades de negocio, establece alianzas estratégicas y construye relaciones que trasciendan la conferencia.',
+  'sponsor.why.4.title': 'Alcance internacional',
+  'sponsor.why.4.text':
+    'Con tracks dedicados en español e inglés, además de un track especializado y multilingüe de Inteligencia Artificial y Ciberseguridad, PyCon Latam 2027 ofrece oportunidades para que tu organización conecte tanto con el público latinoamericano como con el internacional.',
+  'sponsor.why.5.title': 'Diversidad e inclusión',
+  'sponsor.why.5.text':
+    'Demuestra el compromiso de tu organización con una industria tecnológica más diversa, equitativa e inclusiva. Tu apoyo nos ayuda a construir un entorno acogedor donde personas de diferentes trayectorias puedan participar, aprender y crecer.',
+  'sponsor.why.6.title': 'Apoyo al código abierto y al crecimiento de la comunidad',
+  'sponsor.why.6.text':
+    'Contribuye al desarrollo continuo del ecosistema Python mediante el apoyo a la educación, el intercambio de conocimientos, las iniciativas comunitarias y las oportunidades para las nuevas generaciones de profesionales tecnológicos.',
+
+  'sponsor.unique.title': 'Una oportunidad única para conectar',
+  'sponsor.unique.1':
+    'PyCon Latam 2027 ofrece una experiencia de conferencia diferente, donde todas las actividades se desarrollan dentro de un resort todo incluido frente al mar.',
+  'sponsor.unique.2':
+    'Más allá de las sesiones tradicionales de la conferencia y las exposiciones de patrocinadores, este formato crea oportunidades de interacción durante todo el evento, desde conversaciones informales durante las comidas hasta actividades de networking especialmente organizadas.',
+  'sponsor.unique.3':
+    'Es un entorno donde las relaciones profesionales crecen de manera natural, las ideas se convierten en colaboraciones y las organizaciones pueden construir vínculos duraderos con la comunidad.',
+  'sponsor.unique.photoAlt':
+    'Salón de eventos del hotel montado con mesas redondas, escenario y telas en el techo.',
+
+  'sponsor.impact.title': 'Tu patrocinio marca la diferencia',
+  'sponsor.impact.1':
+    'PyCon Latam es una conferencia impulsada por la comunidad, que se hace posible gracias a la dedicación de nuestros voluntarios y al generoso apoyo de nuestros patrocinadores.',
+  'sponsor.impact.2':
+    'Tu contribución nos ayuda a ofrecer una experiencia de conferencia de calidad, al mismo tiempo que impulsa el crecimiento, la accesibilidad y la sostenibilidad de la comunidad Python en Latinoamérica.',
+  'sponsor.impact.supports':
+    'Las contribuciones de nuestros patrocinadores ayudan a financiar:',
+  'sponsor.fund.production.title': 'Organización y producción de la conferencia',
+  'sponsor.fund.production.1': 'Espacios e infraestructura del evento.',
+  'sponsor.fund.production.2': 'Equipos audiovisuales y servicios técnicos.',
+  'sponsor.fund.production.3': 'Materiales y comunicación de la conferencia.',
+  'sponsor.fund.production.4': 'Desarrollo del programa y operación del evento.',
+  'sponsor.fund.aid.title': 'Ayuda financiera y accesibilidad',
+  'sponsor.fund.aid.text':
+    'Contribuyendo a reducir las barreras económicas para miembros de la comunidad que, de otro modo, no podrían asistir a la conferencia.',
+  'sponsor.fund.community.title': 'Iniciativas comunitarias y educativas',
+  'sponsor.fund.community.lead':
+    'Apoyando actividades que promueven el intercambio de conocimientos, la diversidad, la inclusión, el desarrollo profesional y la educación tecnológica, incluyendo nuestro taller anual de Python para niños y niñas en colaboración con ',
+  'sponsor.fund.community.rest': '.',
+  'sponsor.impact.together':
+    'Juntos podemos crear oportunidades, impulsar el talento y fortalecer el ecosistema Python en Latinoamérica y más allá de nuestras fronteras.',
+
+  'sponsor.contact.title': 'Hagamos posible PyCon Latam 2027 juntos',
+  'sponsor.contact.1':
+    'Nos encantaría colaborar con tu organización para crear una experiencia de conferencia memorable y de gran impacto.',
+  'sponsor.contact.2':
+    'Para consultas sobre patrocinio o para conversar sobre cómo tu organización puede participar, contáctanos a través de:',
+  'sponsor.contact.future': 'Forma parte del futuro de Python en Latinoamérica.',
+  'sponsor.contact.motto': 'Donde Python se encuentra con el Caribe.',
 
   'coc.title': 'Código de conducta',
   'coc.intro':
@@ -283,6 +362,9 @@ const en: Messages = {
   'meta.hotel.title': 'Hotel — PyCon Latam 2027',
   'meta.hotel.description':
     'PyCon Latam 2027 takes place at the Hard Rock Hotel & Casino Punta Cana, Dominican Republic, from August 26 to 29, 2027.',
+  'meta.sponsor.title': 'Become a Sponsor — PyCon Latam 2027',
+  'meta.sponsor.description':
+    'Sponsor PyCon Latam 2027: connect with talent, drive innovation and empower the Latin American Python community. August 26 to 29, 2027 in Punta Cana, Dominican Republic.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -313,6 +395,7 @@ const en: Messages = {
   'nav.venue': 'Venue',
   'nav.venueOverview': 'The venue',
   'nav.hotel': 'Hotel',
+  'nav.becomeSponsor': 'Become a Sponsor',
   'nav.pastEditions': 'Past editions',
   'nav.pastEdition': 'PyCon Latam {year}',
   'editions.label': 'PyCon Latam editions',
@@ -412,10 +495,13 @@ const en: Messages = {
 
   'venue.airport.puj.name': 'Punta Cana International Airport',
   'venue.airport.puj.time': 'approximately 30 minutes',
+  'venue.airport.puj.short': '30 min',
   'venue.airport.lrm.name': 'La Romana International Airport',
   'venue.airport.lrm.time': 'approximately 1 hour',
+  'venue.airport.lrm.short': '1 h',
   'venue.airport.sdq.name': 'Las Américas International Airport, Santo Domingo',
   'venue.airport.sdq.time': 'approximately 3 hours',
+  'venue.airport.sdq.short': '3 h',
 
   'hotel.eyebrow': 'Conference Venue',
   'hotel.tagline':
@@ -483,6 +569,8 @@ const en: Messages = {
     'The {venue} is located approximately 30 minutes from Punta Cana International Airport (PUJ), our recommended airport for international attendees.',
   'hotel.location.address': 'Conference Venue Address',
   'hotel.location.airports': 'Nearby International Airports',
+  'hotel.location.approx': 'approx.',
+  'hotel.location.recommended': 'Recommended',
   'hotel.location.transport':
     'The resort can be reached by taxi or private airport transfer. We recommend arranging your airport transport in advance. Travel times may vary with traffic.',
   'hotel.location.map': 'View Location on Google Maps',
@@ -491,6 +579,75 @@ const en: Messages = {
   'hotel.closing.body':
     'Four days of technology, learning, community, networking, and Caribbean hospitality — all in one destination.',
   'hotel.closing.signoff': 'See you in Punta Cana, Dominican Republic!',
+
+  'sponsor.title': 'Become a Sponsor',
+  'sponsor.tagline':
+    'Connect with talent. Drive innovation. Empower the Python community.',
+  'sponsor.intro.1':
+    'Join us in supporting PyCon Latam 2027, an international gathering of developers, technology professionals, open-source contributors, and community leaders from Latin America and around the world.',
+  'sponsor.intro.2':
+    'From August 26 to 29, 2027, the global Python community will come together at the {venue} in the {country} for four days of learning, collaboration, innovation, and networking.',
+  'sponsor.intro.3':
+    'Since 2019, PyCon Latam has been building bridges between Latin American technology communities and the global Python ecosystem. By becoming a sponsor, your organization becomes part of this mission while gaining valuable opportunities to connect with a passionate and diverse technology community.',
+
+  'sponsor.why.title': 'Why Sponsor PyCon Latam?',
+  'sponsor.why.1.title': 'Brand Visibility & Awareness',
+  'sponsor.why.1.text':
+    "Strengthen your brand's presence within the Latin American and international technology ecosystems. Showcase your products, services, and innovative solutions to a community of developers, technology professionals, and potential customers.",
+  'sponsor.why.2.title': 'Talent & Recruitment',
+  'sponsor.why.2.text':
+    'Connect with emerging and experienced talent across software engineering, data science, artificial intelligence, machine learning, cybersecurity, and other technology fields. Build relationships with professionals who could become your future employees and collaborators.',
+  'sponsor.why.3.title': 'Business & Networking Opportunities',
+  'sponsor.why.3.text':
+    'Engage directly with attendees, industry professionals, community leaders, and other sponsoring organizations. Discover new business opportunities, establish strategic partnerships, and build meaningful relationships beyond the conference.',
+  'sponsor.why.4.title': 'International Reach',
+  'sponsor.why.4.text':
+    'With dedicated Spanish and English tracks, along with a specialized multilingual AI & Cybersecurity track, PyCon Latam 2027 creates opportunities for your organization to engage with both Latin American and international audiences.',
+  'sponsor.why.5.title': 'Diversity & Inclusion',
+  'sponsor.why.5.text':
+    "Demonstrate your organization's commitment to creating a more diverse, equitable, and inclusive technology industry. Your support helps us build a welcoming environment where people from different backgrounds can participate, learn, and thrive.",
+  'sponsor.why.6.title': 'Support Open Source & Community Growth',
+  'sponsor.why.6.text':
+    'Contribute to the continued development of the Python ecosystem by supporting education, knowledge sharing, community initiatives, and opportunities for the next generation of technology professionals.',
+
+  'sponsor.unique.title': 'A Unique Opportunity to Connect',
+  'sponsor.unique.1':
+    'PyCon Latam 2027 offers a distinctive conference experience where the entire event takes place within an all-inclusive beachfront resort.',
+  'sponsor.unique.2':
+    'Beyond traditional conference sessions and sponsor exhibitions, this format creates opportunities for meaningful interactions throughout the event, from informal conversations over meals to dedicated networking activities.',
+  'sponsor.unique.3':
+    'It is an environment where professional relationships can grow naturally, ideas can turn into collaborations, and organizations can build lasting connections with the community.',
+  'sponsor.unique.photoAlt':
+    'A hotel event room set with round tables, a stage and draped fabric on the ceiling.',
+
+  'sponsor.impact.title': 'Your Sponsorship Makes a Difference',
+  'sponsor.impact.1':
+    'PyCon Latam is a community-driven conference made possible by the dedication of volunteers and the generous support of our sponsors.',
+  'sponsor.impact.2':
+    'Your contribution helps us deliver a high-quality conference experience while supporting the growth, accessibility, and sustainability of the Python community in Latin America.',
+  'sponsor.impact.supports': 'Sponsorship contributions help support:',
+  'sponsor.fund.production.title': 'Conference Production',
+  'sponsor.fund.production.1': 'Conference facilities and event infrastructure.',
+  'sponsor.fund.production.2': 'Audiovisual equipment and technical services.',
+  'sponsor.fund.production.3': 'Conference materials and communications.',
+  'sponsor.fund.production.4': 'Program development and event operations.',
+  'sponsor.fund.aid.title': 'Financial Aid & Accessibility',
+  'sponsor.fund.aid.text':
+    'Helping reduce financial barriers for community members who might otherwise be unable to attend the conference.',
+  'sponsor.fund.community.title': 'Community & Educational Initiatives',
+  'sponsor.fund.community.lead':
+    'Supporting activities that promote knowledge sharing, diversity, inclusion, professional development, and technology education, including our annual Python workshop for children in collaboration with ',
+  'sponsor.fund.community.rest': '.',
+  'sponsor.impact.together':
+    'Together, we can create opportunities, empower individuals, and strengthen the Python ecosystem across Latin America and beyond.',
+
+  'sponsor.contact.title': "Let's Make PyCon Latam 2027 Possible Together",
+  'sponsor.contact.1':
+    'We would love to work with your organization to create a memorable and impactful conference experience.',
+  'sponsor.contact.2':
+    'For sponsorship inquiries or to discuss how your organization can get involved, please contact us at:',
+  'sponsor.contact.future': 'Be part of the future of Python in Latin America.',
+  'sponsor.contact.motto': 'Where Python Meets the Caribbean.',
 
   'coc.title': 'Code of conduct',
   'coc.intro':

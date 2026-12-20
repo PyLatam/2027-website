@@ -152,43 +152,67 @@ export function Hotel({ id }: HotelProps) {
         </section>
 
         <section className={styles.location} aria-labelledby={`${id}-location`}>
-          <h2 className={styles.locationTitle} id={`${id}-location`}>
-            {t('hotel.location.title')}
-          </h2>
-          <p className={styles.locationText}>{t('hotel.location.body', place)}</p>
-
-          <div className={styles.locationColumns}>
-            <div>
-              <h3 className={styles.locationLabel}>{t('hotel.location.address')}</h3>
-              <address className={styles.locationText}>
-                {EVENT.venue.name}
-                {EVENT.venue.addressLines.map((line) => (
-                  <span key={line}>
-                    <br />
-                    {line}
-                  </span>
-                ))}
-                <br />
-                {place.country}
-              </address>
-            </div>
-
-            <div>
-              <h3 className={styles.locationLabel}>{t('hotel.location.airports')}</h3>
-              <ul className={styles.airports}>
-                {EVENT.venue.airports.map((airport) => (
-                  <li key={airport.code} className={styles.locationText}>
-                    {t(airport.nameKey)} ({airport.code}): {t(airport.timeKey)}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className={styles.locationDecor} aria-hidden="true">
+            <LarimarVeins className={styles.locationVeins} seed={71} count={5} />
+            <BrandShape
+              name="leaf-frond-02"
+              color="var(--c-aqua-500)"
+              className={styles.locationLeaf}
+            />
           </div>
 
-          <p className={styles.locationText}>{t('hotel.location.transport')}</p>
-          <ButtonLink href={EVENT.venue.mapsUrl} external className={styles.mapLink}>
-            {t('hotel.location.map')}
-          </ButtonLink>
+          <div className={styles.locationGrid}>
+            <div className={styles.locationMain}>
+              <h2 className={styles.locationTitle} id={`${id}-location`}>
+                {t('hotel.location.title')}
+              </h2>
+              <p className={styles.locationText}>{t('hotel.location.body', place)}</p>
+
+              <div className={styles.addressCard}>
+                <h3 className={styles.locationLabel}>{t('hotel.location.address')}</h3>
+                <address className={styles.address}>
+                  <strong className={styles.addressName}>{EVENT.venue.name}</strong>
+                  {EVENT.venue.addressLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                  <span>{place.country}</span>
+                </address>
+              </div>
+
+              <p className={styles.locationText}>{t('hotel.location.transport')}</p>
+              <ButtonLink href={EVENT.venue.mapsUrl} external className={styles.mapLink}>
+                {t('hotel.location.map')}
+              </ButtonLink>
+            </div>
+
+            <div className={styles.route}>
+              <h3 className={styles.locationLabel}>{t('hotel.location.airports')}</h3>
+              <ol className={styles.airports}>
+                {EVENT.venue.airports.map((airport) => (
+                  <li key={airport.code} className={styles.airport}>
+                    <span className={styles.airportHead}>
+                      <span className={styles.airportCode}>{airport.code}</span>
+                      {airport.recommended && (
+                        <span className={styles.airportBadge}>
+                          {t('hotel.location.recommended')}
+                        </span>
+                      )}
+                    </span>
+                    <span className={styles.airportName}>{t(airport.nameKey)}</span>
+                    {/* The big figure is for the eye; screen readers get the
+                        time in words instead. */}
+                    <span className={styles.airportTime} aria-hidden="true">
+                      <span className={styles.airportApprox}>
+                        {t('hotel.location.approx')}
+                      </span>
+                      {t(airport.shortTimeKey)}
+                    </span>
+                    <span className="visually-hidden">{t(airport.timeKey)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </section>
 
         <footer className={styles.closing}>

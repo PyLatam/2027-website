@@ -41,8 +41,7 @@ supplied:
   (December 2026): what PyCon Latam is, what happens there (programme, the
   three tracks, the children's workshop with Nuevo Foundation), the dates by
   day, who attends, who makes it possible, and the general contact
-  (`pyconlatam@gmail.com`). Its call to sponsor is plain text until the
-  sponsor section exists.
+  (`pyconlatam@gmail.com`). Its call to sponsor links to the sponsor page.
 - **Code of conduct** (its own page, `conducta/`, under the "About" menu as on
   the 2019 site): the 2019 text, with `conducta@pylatam.org` for reports.
 - **Venue** (home page, `#venue`, linked straight from the header): the
@@ -55,7 +54,11 @@ supplied:
   link until they are supplied; the "rates and registration" button is
   commented out in `Hotel.tsx` until then.
 
-**Do not add other sections** (agenda, speakers, tickets, sponsors, CFP,
+- **Become a sponsor** (its own page, `patrocinio/`, under the "About" menu): the committee's "Become a Sponsor" document (December 2026). The
+  sponsor list and the sponsorship prospectus are not published yet; add
+  them only when the committee supplies them.
+
+**Do not add other sections** (agenda, speakers, tickets, a sponsor list, CFP,
 countdown) until the committee provides the content. Placeholder or invented
 information about a real conference is worse than an empty page.
 

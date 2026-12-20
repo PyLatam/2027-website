@@ -31,7 +31,11 @@ export interface Airport {
   /** IATA code, the same in every language. */
   readonly code: string;
   readonly nameKey: MessageKey;
+  /** Travel time in words, and the same time in short form for display. */
   readonly timeKey: MessageKey;
+  readonly shortTimeKey: MessageKey;
+  /** The committee's recommended airport for international attendees. */
+  readonly recommended?: boolean;
 }
 
 export interface EventDates {
@@ -108,16 +112,20 @@ export const EVENT: EventInfo = {
         code: 'PUJ',
         nameKey: 'venue.airport.puj.name',
         timeKey: 'venue.airport.puj.time',
+        shortTimeKey: 'venue.airport.puj.short',
+        recommended: true,
       },
       {
         code: 'LRM',
         nameKey: 'venue.airport.lrm.name',
         timeKey: 'venue.airport.lrm.time',
+        shortTimeKey: 'venue.airport.lrm.short',
       },
       {
         code: 'SDQ',
         nameKey: 'venue.airport.sdq.name',
         timeKey: 'venue.airport.sdq.time',
+        shortTimeKey: 'venue.airport.sdq.short',
       },
     ],
   },

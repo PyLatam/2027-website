@@ -248,39 +248,67 @@
   margin-block-start: var(--space-lg);
 }
 
-/* --- location card ------------------------------------------------------ */
+/* --- location card: the address on one side, the way in on the other --- */
 
 .location {
-  padding: clamp(var(--space-lg), 4vw, var(--space-xl));
+  position: relative;
+  overflow: hidden;
+  padding: clamp(var(--space-lg), 5vw, var(--space-2xl));
   color: var(--color-text-on-deep);
-  background-color: var(--color-bg-deep);
+  background:
+    radial-gradient(70% 90% at 100% 0%, var(--c-ocean-700) 0%, transparent 65%),
+    linear-gradient(160deg, var(--c-ocean-800) 0%, var(--color-bg-deep) 70%);
   border-radius: var(--radius-md);
   border-top: var(--rule-width) solid var(--color-rule);
   box-shadow: var(--shadow-md);
 }
 
+.locationDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.locationVeins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c-ocean-500);
+  opacity: 0.18;
+}
+
+.locationLeaf {
+  position: absolute;
+  right: -3rem;
+  bottom: -2.5rem;
+  width: clamp(9rem, 16vw, 15rem);
+  height: auto;
+  opacity: 0.16;
+  transform: rotate(-20deg);
+}
+
+.locationGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
 .locationTitle {
   font-family: var(--font-script);
-  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3.2rem);
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--color-title-on-deep);
 }
 
 .locationText {
   max-width: var(--prose-max);
-  margin-block-start: var(--space-sm);
-  font-size: var(--step-sm);
-  font-style: normal;
-  line-height: 1.65;
+  margin-block-start: var(--space-md);
+  font-size: var(--step-body);
+  line-height: 1.7;
   color: var(--color-text-on-deep-muted);
-}
-
-.locationColumns {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-lg);
-  margin-block: var(--space-lg) var(--space-sm);
 }
 
 .locationLabel {
@@ -291,9 +319,28 @@
   color: var(--color-title-on-deep);
 }
 
-.airports {
-  padding: 0;
-  list-style: none;
+/* The address: a darker inset panel with a coral rule. */
+.addressCard {
+  margin-block-start: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-bg-deepest);
+  border-inline-start: var(--rule-width) solid var(--c-brand-coral);
+  border-radius: var(--radius-sm);
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--space-xs);
+  font-size: var(--step-body);
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--color-text-on-deep-muted);
+}
+
+.addressName {
+  font-weight: 600;
+  color: var(--color-text-on-deep);
 }
 
 .mapLink {
@@ -302,6 +349,133 @@
 
 .mapLink:focus-visible {
   outline-color: var(--color-focus-on-deep);
+}
+
+/* The airports as stops on a dotted route, nearest first. */
+.route {
+  align-self: start;
+  padding: var(--space-lg);
+  background-color: color-mix(in srgb, var(--color-bg-deepest) 70%, transparent);
+  border: 1px solid var(--color-line-on-deep);
+  border-radius: var(--radius-md);
+}
+
+.airports {
+  position: relative;
+  display: grid;
+  gap: var(--space-lg);
+  margin-block-start: var(--space-lg);
+  padding: 0 0 0 var(--space-lg);
+  list-style: none;
+}
+
+.airports::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.3rem;
+  border-inline-start: 2px dashed var(--color-line-on-deep);
+}
+
+.airport {
+  --stop-color: var(--c-brand-yellow);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'head time'
+    'name time';
+  column-gap: var(--space-md);
+  row-gap: var(--space-2xs);
+  align-items: center;
+}
+
+.airport::before {
+  content: '';
+  position: absolute;
+  top: 0.35rem;
+  left: calc(-1 * var(--space-lg));
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: var(--stop-color);
+  border: 3px solid var(--color-bg-deep);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--stop-color);
+}
+
+.airport:nth-child(2) {
+  --stop-color: var(--c-brand-teal);
+}
+
+.airport:nth-child(3) {
+  --stop-color: var(--c-brand-coral);
+}
+
+.airportHead {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.airportCode {
+  padding: 0.1em 0.6em;
+  font-size: var(--step-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-bg-deep);
+  background-color: var(--stop-color);
+  border-radius: var(--radius-pill);
+}
+
+.airportBadge {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-title-on-deep);
+}
+
+.airportName {
+  grid-area: name;
+  font-size: var(--step-sm);
+  line-height: 1.45;
+  color: var(--color-text-on-deep-muted);
+}
+
+.airportTime {
+  grid-area: time;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-text-on-deep);
+}
+
+.airportApprox {
+  margin-block-end: var(--space-2xs);
+  font-family: var(--font-ui);
+  font-size: var(--step-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-on-deep-muted);
+}
+
+@media (min-width: 60rem) {
+  .locationGrid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(var(--space-xl), 5vw, 5rem);
+  }
+
+  .route {
+    margin-block-start: var(--space-2xl);
+  }
 }
 
 /* --- closing ------------------------------------------------------------ */

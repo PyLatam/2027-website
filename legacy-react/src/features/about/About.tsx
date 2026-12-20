@@ -31,6 +31,7 @@ interface AboutProps {
   /** Pages the copy links to, resolved by the app shell (it owns the routes). */
   readonly hotelHref: string;
   readonly conductHref: string;
+  readonly sponsorHref: string;
 }
 
 /**
@@ -38,7 +39,7 @@ interface AboutProps {
  * document, section by section. On wide screens each section's heading sits
  * in a column beside its text.
  */
-export function About({ id, hotelHref, conductHref }: AboutProps) {
+export function About({ id, hotelHref, conductHref, sponsorHref }: AboutProps) {
   const { t } = useTranslation();
 
   return (
@@ -140,8 +141,11 @@ export function About({ id, hotelHref, conductHref }: AboutProps) {
           <p className={styles.text}>{t('about.makers.4')}</p>
           <p className={styles.text}>{t('about.makers.5')}</p>
           <p className={styles.text}>{t('about.makers.6')}</p>
-          {/* Plain text for now: the sponsor section is the next step. */}
-          <p className={styles.callout}>{t('about.makers.sponsor')}</p>
+          <p className={styles.callout}>
+            <a className={styles.calloutLink} href={sponsorHref}>
+              {t('about.makers.sponsor')}
+            </a>
+          </p>
           <p className={styles.text}>{t('about.closing')}</p>
           <p className={styles.signoff}>{t('about.signoff')}</p>
         </Block>

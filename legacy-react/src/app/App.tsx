@@ -21,6 +21,7 @@ export function App() {
         id={HOME_SECTION.about}
         hotelHref={pageHref('hotel', { from: 'home', locale })}
         conductHref={pageHref('conduct', { from: 'home', locale })}
+        sponsorHref={pageHref('sponsor', { from: 'home', locale })}
       />
     </SiteLayout>
   );
