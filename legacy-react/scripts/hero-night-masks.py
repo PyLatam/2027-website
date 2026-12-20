@@ -4,7 +4,8 @@ Usage (repo root):
 
     uv run --with pillow --with numpy python legacy-react/scripts/hero-night-masks.py \\
         POSTER.png legacy-react/src/assets/hero/night \\
-        [--clouds CLOUDS_ON_MAGENTA.png] [--surf] [--resort-right 0.93] [--debug DEBUG.png]
+        [--clouds CLOUDS_ON_MAGENTA.png] [--surf] [--flat] [--resort-right 0.93]
+        [--debug DEBUG.png]
 
 POSTER.png is the first frame of the night video loop, or the still itself
 when there is no loop yet. Options:
@@ -16,12 +17,15 @@ when there is no loop yet. Options:
                     instead of window reflections, for the shader to move
     --resort-right  where the resort ends, as a fraction of the width; keeps
                     palm trunks to its right from passing for windows
+    --flat          flat poster artwork: the moon has no painted halo, the
+                    sand is as pale as the foam and the moon's path is
+                    gold dashes, so the tests below tighten accordingly
 
 Writes to the output folder:
 
     poster.webp  the still: first paint, reduced motion, no WebGL
     masks.png    R  foliage sway weight (crown moves, trunk base stays)
-                 G  stars, to twinkle
+                 G  stars, to twinkle (with --flat also the windows, to blink)
                  B  the moon's path on the water, to sparkle
     light.png    R  foreground occluder (palms, resort): clouds pass behind it
                  G  bloom: a tight glow around each window, and a faint lift
@@ -62,6 +66,36 @@ def ramp(v, lo, hi):
     return t * t * (3 - 2 * t)
 
 
+def flat_clouds(c: np.ndarray, horizon: int) -> np.ndarray:
+    """Key flat poster clouds out of magenta, as clean shapes.
+
+    Flat clouds keep their palette exactly, gold rim included, so instead of
+    unmixing the magenta from the soft edge (which tints it pink), each edge
+    pixel takes the colour of the cloud beside it. The clouds arrive already
+    apart, so the strip wraps without any fade at its ends.
+    """
+    h, w, _ = c.shape
+    magentaness = np.minimum(c[..., 0], c[..., 2]) - c[..., 1]
+    solid = magentaness < 60
+    interior = field(solid.astype(float), shrink=1) > 0.5
+    # Pull interior colours outwards over the edge band (brightest
+    # neighbour wins, so a gold rim stays gold right to its edge).
+    colour = np.where(interior[..., None], c, 0)
+    for _ in range(3):
+        grown = np.stack(
+            [
+                np.asarray(Image.fromarray(colour[..., k].astype(np.uint8)).filter(ImageFilter.MaxFilter(3)))
+                for k in range(3)
+            ],
+            -1,
+        ).astype(float)
+        empty = colour.sum(-1, keepdims=True) == 0
+        colour = np.where(empty, grown, colour)
+    alpha = field(solid.astype(float), blur=0.6)
+    alpha[horizon:] = 0
+    return np.dstack([colour, alpha[..., None] * 255]).astype(np.uint8)
+
+
 def main(
     poster: str,
     out_dir: str,
@@ -69,6 +103,7 @@ def main(
     surf_still: bool,
     resort_right: float,
     debug_path: str | None,
+    flat: bool = False,
 ) -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -88,7 +123,9 @@ def main(
     above, below = ys < horizon, ys >= horizon
 
     # Moon: the large bright disc above the horizon.
-    disc = above & (lum > 200)
+    # Bright, or warm gold (a flat poster moon is gold, not white). Stars are
+    # white and the windows small, so the opening below drops both.
+    disc = above & ((lum > 200) | ((r > 200) & (g > 150) & (b < 150)))
     disc = field(disc, shrink=3) > 0.5
     my, mx = np.where(disc)
     moon_x, moon_y = mx.mean(), my.mean()
@@ -99,7 +136,7 @@ def main(
     diff = np.abs(rgb - sky_row[:, None, :]).sum(-1)
     # The halo fades smoothly into the sky, so it would read as "different";
     # keep the whole glow out of the foreground test.
-    moon_zone = np.hypot(xs - moon_x, ys - moon_y) < moon_r * 5
+    moon_zone = np.hypot(xs - moon_x, ys - moon_y) < moon_r * (1.4 if flat else 5)
     fore_raw = above & (diff > 26) & ~moon_zone
     fore = fore_raw
     # Stars are a few pixels wide: opening removes them, keeps fronds.
@@ -129,10 +166,16 @@ def main(
     shore = (ys > horizon - 0.06 * h) & (ys < horizon) & (xs > w * 0.6) & (xs < w * resort_right)
     windows = shore & (r > 140) & (r > b + 50) & (lum > 110)
     points = field(star, grow=1, blur=0.8)
+    if flat:
+        # Flat art: the windows join the stars in G, so the shader can switch
+        # single windows off now and then (it tells them apart by height).
+        points = np.maximum(points, field(windows, grow=0, blur=0.4))
 
     # B: the moon's path, bright water in the moon's column.
     column = ramp(np.abs(xs - moon_x), moon_r * 3.6, moon_r * 2.2)
     path = below & (lum > 150) & (column > 0) & (ys < h * 0.86)
+    if flat:
+        path &= b < 140  # gold dashes, not the pale sand beside them
     sparkle = field(path, grow=3, blur=6) * column
 
     # Bloom. Light scattered by air and lens falls off steeply from its
@@ -142,12 +185,15 @@ def main(
     # sand and foam are pale but lit, not lights.
     lamps = windows.astype(float) * np.clip((lum - 90) / 120, 0, 1)
     bloom = field(lamps, blur=2.2) * 2.4 + field(lamps, blur=7) * 1.1
-    bloom += field(path.astype(float), blur=5) * 0.25
-    # Sky glow: the resort lifts the sky just above it, very faintly. Window
-    # density across the shore, blurred very wide, fading upwards.
-    density = field(lamps, blur=40)
-    lift = ramp(ys, horizon - 0.2 * h, horizon - 0.01 * h) * above
-    bloom += np.clip(density * 6, 0, 1) * lift * 0.35
+    if not flat:
+        bloom += field(path.astype(float), blur=5) * 0.25
+        # Sky glow: the resort lifts the sky just above it, very faintly.
+        # Window density across the shore, blurred very wide, fading upwards.
+        density = field(lamps, blur=40)
+        lift = ramp(ys, horizon - 0.2 * h, horizon - 0.01 * h) * above
+        bloom += np.clip(density * 6, 0, 1) * lift * 0.35
+    # (Flat art keeps only the glow hugging each window: the shader flashes
+    # it briefly, window group by window group.)
     bloom = np.clip(bloom, 0, 1)
 
     # Reflections. Each window mirrored about the waterline, stretched down
@@ -169,7 +215,10 @@ def main(
     if surf_still:
         # No video to carry the waves: mark the foam and the wet margin it
         # leaves, so the shader can run them up and down the sand.
-        foam = below & (b > 165) & (g > 195) & (ys > horizon + 0.12 * (h - horizon))
+        if flat:
+            foam = below & (b > 195) & (g > 230)  # cream lines, not the sand
+        else:
+            foam = below & (b > 165) & (g > 195) & (ys > horizon + 0.12 * (h - horizon))
         third = field(foam, 6, 14) * (1 - field(low_green | low_flower, 6, 6))
     else:
         third = reflect
@@ -190,6 +239,13 @@ def main(
     # it can wrap.
     c = np.asarray(Image.open(clouds_src).convert("RGB").resize((w, h))).astype(float)
     cr, cg, cb = c[..., 0], c[..., 1], c[..., 2]
+    if flat:
+        strip = flat_clouds(c, horizon)
+        rows = np.where(strip[..., 3].max(1) > 50)[0]
+        top, bottom = max(rows.min() - 4, 0), min(rows.max() + 3, horizon)
+        Image.fromarray(strip[top:bottom], "RGBA").save(out / "clouds.png", optimize=True)
+        print(f"clouds top {top / h:.4f} height {(bottom - top) / h:.4f}")
+        return
     alpha = np.clip(1 - (np.minimum(cr, cb) - cg - 40) / 140, 0, 1)
     alpha = field(alpha, shrink=2, blur=0.8)
     magenta = np.array([255.0, 0.0, 255.0])
@@ -238,6 +294,7 @@ if __name__ == "__main__":
     cli.add_argument("--clouds")
     cli.add_argument("--surf", action="store_true")
     cli.add_argument("--resort-right", type=float, default=0.93)
+    cli.add_argument("--flat", action="store_true")
     cli.add_argument("--debug")
     a = cli.parse_args()
-    main(a.poster, a.out_dir, a.clouds, a.surf, a.resort_right, a.debug)
+    main(a.poster, a.out_dir, a.clouds, a.surf, a.resort_right, a.debug, a.flat)

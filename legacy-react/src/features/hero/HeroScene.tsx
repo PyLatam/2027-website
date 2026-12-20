@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
 import { cx } from '@/lib/cx';
 
+import { HeroForeground } from './HeroForeground';
 import { NIGHT_FRAGMENT_SHADER } from './nightShader';
 import { PORTRAIT_QUERY, type PaintedScene, type SceneSet } from './scenes';
 import { DAY_FRAGMENT_SHADER, VERTEX_SHADER } from './sceneShader';
@@ -92,6 +93,7 @@ export function HeroScene({ set }: { set: SceneSet }) {
       {/* A new canvas per scene: a WebGL context cannot be re-initialised. */}
       <canvas key={still} ref={canvasRef} className={styles.canvas} />
       <div className={cx(styles.veil, set.tone === 'dark' && styles.veilDark)} />
+      {set.foreground && <HeroForeground />}
     </div>
   );
 }
@@ -186,7 +188,7 @@ function startScene(
           video ? videoReady(video) : loadImage(scene.poster),
           loadImage(scene.masks),
           loadImage(scene.light),
-          loadImage(scene.clouds),
+          ...(scene.clouds ? [loadImage(scene.clouds)] : []),
         ]
       : [loadImage(scene.image), loadImage(scene.masks)];
 
@@ -226,14 +228,32 @@ function startScene(
       texture(gl, 1, masks);
       gl.uniform1i(uniform('uScene'), 0);
       gl.uniform1i(uniform('uMasks'), 1);
-      if (scene.kind === 'night' && light && clouds) {
+      if (scene.kind === 'night' && light) {
         texture(gl, 2, light);
-        texture(gl, 3, clouds, true);
+        if (clouds) {
+          texture(gl, 3, clouds, true);
+        } else {
+          // No strip: one transparent pixel, so the sampler is still valid.
+          gl.activeTexture(gl.TEXTURE3);
+          gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+          gl.texImage2D(
+            gl.TEXTURE_2D,
+            0,
+            gl.RGBA,
+            1,
+            1,
+            0,
+            gl.RGBA,
+            gl.UNSIGNED_BYTE,
+            new Uint8Array(4),
+          );
+        }
         gl.uniform1i(uniform('uLight'), 2);
         gl.uniform1i(uniform('uClouds'), 3);
         gl.uniform3f(uniform('uMoon'), scene.moon.x, scene.moon.y, scene.moon.r);
         gl.uniform2f(uniform('uCloudBand'), scene.cloudBand.top, scene.cloudBand.height);
         gl.uniform1f(uniform('uCloudRepeat'), scene.cloudRepeat);
+        gl.uniform1f(uniform('uRealism'), scene.realism);
         // No video: the shader moves the surf on the still itself.
         gl.uniform1f(uniform('uSurf'), video ? 0 : 1);
         gl.uniform1f(

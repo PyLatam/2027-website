@@ -1,0 +1,90 @@
+/*
+ * Fronds in the bottom corners, in front of the painted scene and behind the
+ * copy. Each sways about its foot on the palm-sway clock, out of step with
+ * its neighbour, as the painted palms do in the shader.
+ *
+ * Sizes use `vmax` so the corners keep their weight from a phone to an
+ * ultrawide; every frond sets its own width.
+ */
+
+.foreground {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.frond {
+  --rest: 0deg;
+
+  position: absolute;
+  bottom: -4%;
+  height: auto;
+  /* The foot of the frond is near the bottom of its box; mirrored fronds
+     flip about the box's centre, so the pivot sits on the centre line. */
+  transform-origin: 50% 100%;
+  rotate: var(--rest);
+  animation: sway var(--duration-palm-sway) ease-in-out infinite alternate;
+}
+
+.leftFront {
+  --rest: -4deg;
+
+  left: -3%;
+  width: clamp(8rem, 17vmax, 20rem);
+}
+
+.leftBack {
+  --rest: 22deg;
+
+  left: 5%;
+  width: clamp(5rem, 11vmax, 13rem);
+  animation-delay: calc(var(--duration-palm-sway) * -0.4);
+}
+
+.rightFront {
+  --rest: 4deg;
+
+  right: -3%;
+  width: clamp(8rem, 17vmax, 20rem);
+  scale: -1 1;
+  animation-delay: calc(var(--duration-palm-sway) * -0.7);
+}
+
+.rightBack {
+  --rest: -22deg;
+
+  right: 5%;
+  width: clamp(5rem, 11vmax, 13rem);
+  scale: -1 1;
+  animation-delay: calc(var(--duration-palm-sway) * -0.2);
+}
+
+@keyframes sway {
+  from {
+    rotate: calc(var(--rest) - 2.5deg);
+  }
+
+  to {
+    rotate: calc(var(--rest) + 2.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frond {
+    animation: none;
+  }
+}
+
+/* Phones: the back fronds would crowd the copy; the front pair is enough. */
+@media (max-width: 40rem) {
+  .leftBack,
+  .rightBack {
+    display: none;
+  }
+
+  .leftFront,
+  .rightFront {
+    width: clamp(7rem, 34vw, 10rem);
+  }
+}

@@ -61,7 +61,8 @@
 }
 
 /*
- * Over a night scene the pool is dusk, not paper, so light type reads; and
+ * Over a night scene the pool is dusk, not paper, so light type reads; it is
+ * deepest low down, where the lower lines sit over pale sand and foam; and
  * the foot of the scene sinks into the deep night blue the sections below
  * are painted in, so the page runs on without a seam.
  */
@@ -69,10 +70,15 @@
   background:
     linear-gradient(180deg, transparent 80%, var(--c-ocean-950) 100%),
     radial-gradient(
-      ellipse 46% 52% at 50% 56%,
-      color-mix(in srgb, var(--c-ink-900) 55%, transparent) 0%,
-      color-mix(in srgb, var(--c-ink-900) 20%, transparent) 62%,
-      transparent 82%
+      ellipse 44% 46% at 50% 68%,
+      color-mix(in srgb, var(--c-ink-900) 72%, transparent) 0%,
+      color-mix(in srgb, var(--c-ink-900) 30%, transparent) 60%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 46% 52% at 50% 50%,
+      color-mix(in srgb, var(--c-ink-900) 35%, transparent) 0%,
+      transparent 80%
     );
 }
 
@@ -81,10 +87,10 @@
     background:
       linear-gradient(180deg, transparent 84%, var(--c-ocean-950) 100%),
       radial-gradient(
-        ellipse 80% 42% at 50% 62%,
-        color-mix(in srgb, var(--c-ink-900) 55%, transparent) 0%,
-        color-mix(in srgb, var(--c-ink-900) 20%, transparent) 65%,
-        transparent 88%
+        ellipse 85% 40% at 50% 66%,
+        color-mix(in srgb, var(--c-ink-900) 68%, transparent) 0%,
+        color-mix(in srgb, var(--c-ink-900) 28%, transparent) 65%,
+        transparent 90%
       );
   }
 }
