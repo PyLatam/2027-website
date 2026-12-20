@@ -30,7 +30,9 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         conduct: fileURLToPath(new URL('./conducta/index.html', import.meta.url)),
+        about: fileURLToPath(new URL('./acerca/index.html', import.meta.url)),
         hotel: fileURLToPath(new URL('./hotel/index.html', import.meta.url)),
+        sponsor: fileURLToPath(new URL('./patrocinio/index.html', import.meta.url)),
       },
     },
   },

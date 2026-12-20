@@ -173,6 +173,15 @@
   text-decoration-color: var(--color-rule);
 }
 
+.tagline {
+  margin-block-start: var(--space-sm);
+  max-width: var(--prose-max);
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-brand-strong);
+}
+
 .text {
   margin-block-start: var(--space-md);
   max-width: var(--prose-max);

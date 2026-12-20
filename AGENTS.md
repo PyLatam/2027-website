@@ -37,32 +37,44 @@ dates, in two languages:
 Beyond the announcement, the site carries exactly what the committee has
 supplied:
 
-- **About** (home page, `#about`): what PyCon Latam is, worded as on the 2019
-  site, plus the two confirmed facts.
+- **About** (its own page, `acerca/`, under the "About" menu): the
+  committee's "About" document (December 2026): what PyCon Latam is, what
+  happens there (programme, the three tracks, the children's workshop with
+  Nuevo Foundation), the dates by day, who attends, who makes it possible,
+  and the general contact (`pyconlatam@gmail.com`). The home page (`#about`)
+  shows only a teaser: one paragraph, the figures the documents state
+  (2019, 4 days, 3 tracks, 2 keynotes) and a link to the page.
 - **Code of conduct** (its own page, `conducta/`, under the "About" menu as on
   the 2019 site): the 2019 text, with `conducta@pylatam.org` for reports.
 - **Venue** (home page, `#venue`, linked straight from the header): the
   conference hotel, the Hard Rock Hotel & Casino Punta Cana, with a link to
   Google Maps for directions (a link, never an embed).
-- **Hotel** (its own page, `hotel/`, as on the 2019 site): what the hotel is
-  and how to get there. Only facts the committee confirmed; no rates,
-  booking codes or distances until they are supplied.
+- **Hotel** (its own page, `hotel/`, as on the 2019 site): the committee's
+  "Venue" document (December 2026), in its order: the experience, the
+  essentials, "your hotel stay is your conference pass", the resort with
+  photos it supplied, the address and nearby airports. No rates or booking
+  link until they are supplied; the "rates and registration" button is
+  commented out in `Hotel.tsx` until then.
 
-**Do not add other sections** (agenda, speakers, tickets, sponsors, CFP,
+- **Become a sponsor** (its own page, `patrocinio/`, under the "About" menu): the committee's "Become a Sponsor" document (December 2026). The
+  sponsor list and the sponsorship prospectus are not published yet; add
+  them only when the committee supplies them.
+
+**Do not add other sections** (agenda, speakers, tickets, a sponsor list, CFP,
 countdown) until the committee provides the content. Placeholder or invented
 information about a real conference is worse than an empty page.
 
 ### Brand sources
 
-| File                                          | What it is                                             |
-| --------------------------------------------- | ------------------------------------------------------ |
-| `assets/pcw.jpeg`                             | The announcement key art the whole scene derives from  |
-| `assets/LogoPythonRDPuntaCana_BrandManual_F.pdf` | Brand manual: palette, type, logo variants and misuse |
-| `assets/Logo Pycon Punta Cana.svg`            | The official mark, as delivered                        |
-| `assets/LOGO_Pycon Punta Cana y elementos.ai` | Full lockups (mark + wordmark), 4 artboards            |
-| `assets/Recurso 1.zip`                        | The loose decorative elements, as delivered            |
-| `src/assets/pycon-latam-rd-mark.svg`          | Verbatim copy of the mark, the one the site imports    |
-| `src/assets/decor/*.svg`                      | The loose elements, normalised for the web (see below) |
+| File                                             | What it is                                             |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| `assets/pcw.jpeg`                                | The announcement key art the whole scene derives from  |
+| `assets/LogoPythonRDPuntaCana_BrandManual_F.pdf` | Brand manual: palette, type, logo variants and misuse  |
+| `assets/Logo Pycon Punta Cana.svg`               | The official mark, as delivered                        |
+| `assets/LOGO_Pycon Punta Cana y elementos.ai`    | Full lockups (mark + wordmark), 4 artboards            |
+| `assets/Recurso 1.zip`                           | The loose decorative elements, as delivered            |
+| `src/assets/pycon-latam-rd-mark.svg`             | Verbatim copy of the mark, the one the site imports    |
+| `src/assets/decor/*.svg`                         | The loose elements, normalised for the web (see below) |
 
 `assets/` holds the untouched designer deliverables — never edit them.
 `src/assets/` holds the build-facing copies.
@@ -228,19 +240,17 @@ token. Raw ramp values are `--c-*`; components consume semantic roles
 
 Typography:
 
-**The brand font is Freehand 521 BT** (Bitstream), which is commercial and not
-on Google Fonts. The site uses the closest free stand-ins for the two roles the
-key art puts it in. If the licence is ever bought, swap the two families in
-`tokens.css` and nothing else changes.
+**The brand manual sets titles in Freehand 521 BT**, a script face. The
+organisers decided against it, so the headline roles use **Kodchasan** (Google
+Fonts, Regular 400), matched against their reference lettering.
 
-- `--font-script` (Yellowtail) — "PyCon Latam 2027", "República Dominicana",
-  and the dates line, which is one step smaller via `--script-size`
-- `--font-display` (Courgette) — "Nos vemos en", "Punta Cana,"
+- `--font-script` (Kodchasan) — "PyCon Latam 2027", "República Dominicana",
+  the dates line (one step smaller via `--script-size`) and the section titles
+- `--font-display` (Kodchasan) — "Punta Cana"
 - `--font-ui` (Outfit) — everything else
 
-Courgette is lighter than the key art's display weight, so the two display lines
-carry `-webkit-text-stroke: var(--display-stroke)`. That is a deliberate
-substitute for a heavier cut, not a decoration — keep it if you change sizes.
+The display line reads `--display-weight` and `--display-stroke`. Kodchasan has
+real weights, so the stroke is `0`; the hook is there for a single-weight face.
 
 Sizes are fluid `clamp()` expressions that blend `vw` **and** `vh`, because the
 page must fill a 1080p desktop and a portrait tablet equally well. Never add a

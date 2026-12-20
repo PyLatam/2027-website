@@ -19,7 +19,9 @@ interface SiteLayoutProps {
 export function SiteLayout({ page, children }: SiteLayoutProps) {
   const { locale, t } = useTranslation();
 
-  // The code of conduct lives under "About", as it did on the 2019 site.
+  // The code of conduct lives under "About", as it did on the 2019 site; the
+  // sponsor page joins it there, since a third header link does not fit on
+  // phones.
   const groups: readonly NavGroup[] = [
     {
       label: t('nav.venue'),
@@ -40,13 +42,19 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
       label: t('nav.about'),
       items: [
         {
-          href: pageHref('home', { from: page, locale, hash: HOME_SECTION.about }),
+          href: pageHref('about', { from: page, locale }),
           label: t('nav.overview'),
+          current: page === 'about',
         },
         {
           href: pageHref('conduct', { from: page, locale }),
           label: t('nav.conduct'),
           current: page === 'conduct',
+        },
+        {
+          href: pageHref('sponsor', { from: page, locale }),
+          label: t('nav.becomeSponsor'),
+          current: page === 'sponsor',
         },
       ],
     },

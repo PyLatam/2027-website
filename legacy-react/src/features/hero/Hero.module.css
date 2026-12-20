@@ -62,7 +62,7 @@
 
 .city {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: var(--display-weight);
   line-height: 1.02;
   letter-spacing: -0.005em;
   color: var(--color-accent);

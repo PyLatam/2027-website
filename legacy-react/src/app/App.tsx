@@ -1,4 +1,4 @@
-import { About } from '@/features/about/About';
+import { AboutTeaser } from '@/features/about/AboutTeaser';
 import { Hero } from '@/features/hero/Hero';
 import { Venue } from '@/features/venue/Venue';
 import { useTranslation } from '@/i18n/useTranslation';
@@ -17,7 +17,10 @@ export function App() {
         id={HOME_SECTION.venue}
         hotelHref={pageHref('hotel', { from: 'home', locale })}
       />
-      <About id={HOME_SECTION.about} />
+      <AboutTeaser
+        id={HOME_SECTION.about}
+        aboutHref={pageHref('about', { from: 'home', locale })}
+      />
     </SiteLayout>
   );
 }

@@ -151,18 +151,19 @@
   /* ==================================================================== */
 
   /*
-   * The brand font is Freehand 521 BT (Bitstream), which is commercial and not
-   * on Google Fonts. These are the closest free stand-ins for the two roles the
-   * key art uses it in. If the licence is ever bought, swap the two families
-   * here and nothing else changes.
+   * The brand manual sets titles in Freehand 521 BT, a script face. The
+   * organisers dropped it for Kodchasan (Google Fonts), matched against their
+   * reference lettering. The two tokens stay separate so either role can
+   * change on its own.
    */
-  --font-display: 'Courgette', 'Segoe Script', cursive; /* the two big lines */
-  --font-script: 'Yellowtail', 'Segoe Script', cursive; /* the three small lines */
+  --font-display: 'Kodchasan', sans-serif; /* the two big lines */
+  --font-script: 'Kodchasan', sans-serif; /* the three small lines */
   --font-ui: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Courgette is lighter than the key art's display weight; a hairline stroke
-     closes the gap without a second font file. */
-  --display-stroke: 0.032em;
+  /* Kodchasan ships real weights, so the display line needs no faux-bold
+     stroke; the hook stays at zero in case a single-weight face returns. */
+  --display-weight: 400;
+  --display-stroke: 0;
 
   /* Fluid scale: min at 360px viewport, max at 1440px. */
   --step-xs: clamp(0.75rem, 0.69rem + 0.28vw, 0.9rem);
