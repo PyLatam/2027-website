@@ -38,41 +38,33 @@
   transform: rotate(10deg);
 }
 
+/* Phones have no free corner beside the long hotel name: the leaf would sit
+   on the type, so it only appears once the column leaves room for it. */
 .leafRight {
+  display: none;
   top: 1rem;
   right: -3rem;
   width: clamp(10rem, 18vw, 18rem);
   transform: rotate(160deg);
 }
 
-/* --- layout ------------------------------------------------------------- */
+/* --- layout: one column, sections in the order of the venue document --- */
 
 .inner {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    'heading'
-    'photo'
-    'directions'
-    'highlights';
-  column-gap: clamp(var(--space-lg), 5vw, 5rem);
-  row-gap: var(--space-xl);
+  row-gap: var(--space-2xl);
   max-width: var(--content-max);
   margin-inline: auto;
 }
 
-.heading {
-  grid-area: heading;
+.heading,
+.prose {
   max-width: var(--prose-max);
 }
 
-.highlights {
-  grid-area: highlights;
-}
-
 .photo {
-  grid-area: photo;
   display: block;
   width: 100%;
   height: auto;
@@ -82,39 +74,16 @@
   box-shadow: var(--shadow-md);
 }
 
-.directions {
-  grid-area: directions;
-  align-self: start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
 }
 
 /* --- type --------------------------------------------------------------- */
 
-.title {
-  font-family: var(--font-script);
-  font-size: var(--step-title);
-  font-weight: 400;
-  line-height: 1.1;
-  color: var(--color-accent);
-}
-
-.name {
-  margin-block-start: var(--space-xs);
-  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--color-text);
-  text-wrap: balance;
-}
-
-.intro {
-  margin-block-start: var(--space-md);
-  font-size: var(--step-body);
-  line-height: 1.75;
-  color: var(--color-text-muted);
-}
-
-.subtitle {
-  margin-block-end: var(--space-md);
+.eyebrow {
   font-size: var(--step-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -122,12 +91,92 @@
   color: var(--color-brand-strong);
 }
 
+.title {
+  margin-block-start: var(--space-xs);
+  font-family: var(--font-script);
+  font-size: var(--step-title);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-accent);
+  text-wrap: balance;
+}
+
+.tagline {
+  margin-block-start: var(--space-sm);
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.text {
+  margin-block-start: var(--space-md);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-accent);
+  text-wrap: balance;
+}
+
+/* --- photo rows: a swipeable strip on phones, three across from 40rem --- */
+
+.photoRow {
+  display: grid;
+  grid-auto-columns: 85%;
+  grid-auto-flow: column;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
+  /* Room for the shadows, which the scroll box would otherwise clip. */
+  padding: 0 0 var(--space-sm);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.photoRow::-webkit-scrollbar {
+  display: none;
+}
+
+.photoRow > li {
+  scroll-snap-align: start;
+}
+
+.rowPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 40rem) {
+  .photoRow {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
 /* --- essentials: one card each, accents cycling the brand colours ------- */
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  /* 20rem: three across at full width, so the six cards make two even rows. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
   padding: 0;
   list-style: none;
 }
@@ -136,13 +185,9 @@
   --rule-color: var(--c-brand-blue);
 
   display: flex;
-  align-items: center;
-  min-height: 4.5rem;
+  flex-direction: column;
+  gap: var(--space-2xs);
   padding: var(--space-md);
-  font-size: var(--step-body);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--color-text);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-inline-start: var(--rule-width) solid var(--rule-color);
@@ -158,10 +203,55 @@
   --rule-color: var(--c-brand-coral);
 }
 
-/* --- directions card ---------------------------------------------------- */
+.itemTitle {
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
 
-.directions {
-  padding: var(--space-lg);
+.itemText {
+  font-size: var(--step-sm);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* --- "your stay is your pass": the one sunlit card ---------------------- */
+
+.pass {
+  padding: clamp(var(--space-lg), 4vw, var(--space-xl));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: var(--rule-width) solid var(--c-brand-yellow);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.passTitle {
+  max-width: var(--prose-max);
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.passText {
+  max-width: var(--prose-max);
+  margin-block-start: var(--space-md);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.passLink {
+  margin-block-start: var(--space-lg);
+}
+
+/* --- location card ------------------------------------------------------ */
+
+.location {
+  padding: clamp(var(--space-lg), 4vw, var(--space-xl));
   color: var(--color-text-on-deep);
   background-color: var(--color-bg-deep);
   border-radius: var(--radius-md);
@@ -169,40 +259,85 @@
   box-shadow: var(--shadow-md);
 }
 
-.directionsTitle {
+.locationTitle {
   font-family: var(--font-script);
-  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+  font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
   font-weight: 400;
   line-height: 1.15;
   color: var(--color-title-on-deep);
 }
 
-.directionsText {
+.locationText {
+  max-width: var(--prose-max);
   margin-block-start: var(--space-sm);
   font-size: var(--step-sm);
+  font-style: normal;
   line-height: 1.65;
   color: var(--color-text-on-deep-muted);
 }
 
+.locationColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-lg);
+  margin-block: var(--space-lg) var(--space-sm);
+}
+
+.locationLabel {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-title-on-deep);
+}
+
+.airports {
+  padding: 0;
+  list-style: none;
+}
+
 .mapLink {
-  margin-block-start: var(--space-md);
+  margin-block-start: var(--space-lg);
 }
 
 .mapLink:focus-visible {
   outline-color: var(--color-focus-on-deep);
 }
 
-/* --- wider screens: the directions card rides beside the content -------- */
+/* --- closing ------------------------------------------------------------ */
+
+.closing {
+  max-width: var(--prose-max);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.closingTitle {
+  font-family: var(--font-script);
+  font-size: var(--step-title);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-accent);
+  text-wrap: balance;
+}
+
+.signoff {
+  margin-block-start: var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-brand-strong);
+}
+
+/* --- wider screens: a panoramic header photo ---------------------------- */
+
+@media (min-width: 48rem) {
+  .leafRight {
+    display: block;
+  }
+}
 
 @media (min-width: 52rem) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
-    grid-template-areas:
-      'heading directions'
-      'photo photo'
-      'highlights highlights';
-  }
-
   .photo {
     aspect-ratio: 21 / 9;
   }

@@ -44,9 +44,12 @@ supplied:
 - **Venue** (home page, `#venue`, linked straight from the header): the
   conference hotel, the Hard Rock Hotel & Casino Punta Cana, with a link to
   Google Maps for directions (a link, never an embed).
-- **Hotel** (its own page, `hotel/`, as on the 2019 site): what the hotel is
-  and how to get there. Only facts the committee confirmed; no rates,
-  booking codes or distances until they are supplied.
+- **Hotel** (its own page, `hotel/`, as on the 2019 site): the committee's
+  "Venue" document (December 2026), in its order: the experience, the
+  essentials, "your hotel stay is your conference pass", the resort with
+  photos it supplied, the address and nearby airports. No rates or booking
+  link until they are supplied; the "rates and registration" button is
+  commented out in `Hotel.tsx` until then.
 
 **Do not add other sections** (agenda, speakers, tickets, sponsors, CFP,
 countdown) until the committee provides the content. Placeholder or invented
@@ -54,15 +57,15 @@ information about a real conference is worse than an empty page.
 
 ### Brand sources
 
-| File                                          | What it is                                             |
-| --------------------------------------------- | ------------------------------------------------------ |
-| `assets/pcw.jpeg`                             | The announcement key art the whole scene derives from  |
-| `assets/LogoPythonRDPuntaCana_BrandManual_F.pdf` | Brand manual: palette, type, logo variants and misuse |
-| `assets/Logo Pycon Punta Cana.svg`            | The official mark, as delivered                        |
-| `assets/LOGO_Pycon Punta Cana y elementos.ai` | Full lockups (mark + wordmark), 4 artboards            |
-| `assets/Recurso 1.zip`                        | The loose decorative elements, as delivered            |
-| `src/assets/pycon-latam-rd-mark.svg`          | Verbatim copy of the mark, the one the site imports    |
-| `src/assets/decor/*.svg`                      | The loose elements, normalised for the web (see below) |
+| File                                             | What it is                                             |
+| ------------------------------------------------ | ------------------------------------------------------ |
+| `assets/pcw.jpeg`                                | The announcement key art the whole scene derives from  |
+| `assets/LogoPythonRDPuntaCana_BrandManual_F.pdf` | Brand manual: palette, type, logo variants and misuse  |
+| `assets/Logo Pycon Punta Cana.svg`               | The official mark, as delivered                        |
+| `assets/LOGO_Pycon Punta Cana y elementos.ai`    | Full lockups (mark + wordmark), 4 artboards            |
+| `assets/Recurso 1.zip`                           | The loose decorative elements, as delivered            |
+| `src/assets/pycon-latam-rd-mark.svg`             | Verbatim copy of the mark, the one the site imports    |
+| `src/assets/decor/*.svg`                         | The loose elements, normalised for the web (see below) |
 
 `assets/` holds the untouched designer deliverables — never edit them.
 `src/assets/` holds the build-facing copies.

@@ -64,6 +64,7 @@ export function Venue({ id, hotelHref }: VenueProps) {
               {EVENT.venue.name}
             </a>
           </h3>
+          <p className={styles.tagline}>{t('venue.tagline')}</p>
           <p className={styles.text}>{t('venue.body')}</p>
 
           <div className={styles.actions}>

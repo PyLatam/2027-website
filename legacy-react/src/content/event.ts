@@ -6,6 +6,9 @@
  * Locale-dependent wording lives in `src/i18n/dictionary.ts` instead.
  */
 
+import type { MessageKey } from '@/i18n/dictionary';
+import type { Locale } from '@/i18n/locales';
+
 export interface EventVenue {
   /** The hotel that hosts the conference, as the hotel itself writes it. */
   readonly name: string;
@@ -14,6 +17,21 @@ export interface EventVenue {
   readonly mapsUrl: string;
   /** Country name keyed by locale, resolved by the dictionary layer. */
   readonly countryKey: 'venue.country';
+  /** Postal address lines, as the committee supplied them; the country follows. */
+  readonly addressLines: readonly string[];
+  /** The hotel's own site and photo gallery, in each language it publishes. */
+  readonly websiteUrl: Readonly<Record<Locale, string>>;
+  readonly galleryUrl: Readonly<Record<Locale, string>>;
+  /** Nearby international airports, nearest first. */
+  readonly airports: readonly Airport[];
+}
+
+/** An airport near the venue. Its name and travel time are dictionary keys. */
+export interface Airport {
+  /** IATA code, the same in every language. */
+  readonly code: string;
+  readonly nameKey: MessageKey;
+  readonly timeKey: MessageKey;
 }
 
 export interface EventDates {
@@ -67,6 +85,35 @@ export const EVENT: EventInfo = {
     mapsUrl:
       'https://www.google.com/maps/place/Hard+Rock+Hotel+%26+Casino+Punta+Cana/@18.7333654,-68.482749,17z',
     countryKey: 'venue.country',
+    addressLines: [
+      'Boulevard Turístico del Este, Km. 28, No. 74',
+      'Macao, Punta Cana, La Altagracia',
+    ],
+    websiteUrl: {
+      es: 'https://hotel.hardrock.com/punta-cana/es/',
+      en: 'https://hotel.hardrock.com/punta-cana/',
+    },
+    galleryUrl: {
+      es: 'https://hotel.hardrock.com/punta-cana/es/galeria.aspx',
+      en: 'https://hotel.hardrock.com/punta-cana/gallery.aspx',
+    },
+    airports: [
+      {
+        code: 'PUJ',
+        nameKey: 'venue.airport.puj.name',
+        timeKey: 'venue.airport.puj.time',
+      },
+      {
+        code: 'LRM',
+        nameKey: 'venue.airport.lrm.name',
+        timeKey: 'venue.airport.lrm.time',
+      },
+      {
+        code: 'SDQ',
+        nameKey: 'venue.airport.sdq.name',
+        timeKey: 'venue.airport.sdq.time',
+      },
+    ],
   },
   dates: {
     start: '2027-08-26',

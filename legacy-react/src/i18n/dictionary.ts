@@ -56,26 +56,96 @@ const es = {
     'PyCon Latam es una conferencia organizada por la comunidad Py Latam. Entre sus objetivos está el fomentar y mejorar la comunicación, colaboración e integración entre los desarrolladores de Latinoamérica.',
 
   'venue.title': 'Sede',
+  'venue.tagline':
+    'Un destino. Una comunidad. Una experiencia de conferencia todo incluido.',
   'venue.body':
-    'La conferencia se celebrará dentro del hotel, un resort todo incluido frente a la playa. Ahí serán las charlas, los talleres y los reencuentros.',
-  'venue.hotelLink': 'Conoce el hotel',
+    'Todas las actividades de la conferencia se desarrollarán dentro del resort, incluyendo las charlas magistrales, charlas técnicas, talleres, paneles de discusión, exposiciones de patrocinadores y actividades de networking.',
+  'venue.hotelLink': 'Conoce la sede',
   'venue.directions': 'Cómo llegar',
 
-  'hotel.title': 'Hotel',
+  'venue.airport.puj.name': 'Aeropuerto Internacional de Punta Cana',
+  'venue.airport.puj.time': 'aproximadamente 30 minutos',
+  'venue.airport.lrm.name': 'Aeropuerto Internacional de La Romana',
+  'venue.airport.lrm.time': 'aproximadamente 1 hora',
+  'venue.airport.sdq.name': 'Aeropuerto Internacional Las Américas, Santo Domingo',
+  'venue.airport.sdq.time': 'aproximadamente 3 horas',
+
+  'hotel.eyebrow': 'Sede de la conferencia',
+  'hotel.tagline':
+    'Un destino. Una comunidad. Una experiencia de conferencia todo incluido.',
   'hotel.intro':
-    'La conferencia tendrá lugar en el {venue}, un resort todo incluido frente a la playa en {city}, {country}.',
-  'hotel.body':
-    'Las charlas, los talleres y los pasillos estarán dentro del hotel: hospedarte en la sede te permite pasar de una charla a la playa sin salir del resort.',
+    'Del 26 al 29 de agosto de 2027, PyCon Latam dará la bienvenida a la comunidad Python internacional en el {venue}, un espectacular resort todo incluido frente al mar, en {country}.',
+  'hotel.imagine':
+    'Imagina asistir a inspiradoras charlas técnicas, conectar con apasionados de Python de diferentes partes del mundo, compartir ideas durante el almuerzo y terminar el día frente al mar Caribe, ¡todo sin salir de la sede de la conferencia!',
   'hotel.photoAlt':
     'Vista aérea de los jardines y las piscinas del hotel, rodeados de palmeras y edificios del resort.',
-  'hotel.highlights.title': 'Lo esencial',
-  'hotel.highlight.1': 'Resort todo incluido',
-  'hotel.highlight.2': 'Frente a la playa',
-  'hotel.highlight.3': 'La conferencia, dentro del hotel',
-  'hotel.directions.title': 'Cómo llegar',
-  'hotel.directions.body':
-    'El aeropuerto más cercano es el Aeropuerto Internacional de Punta Cana (PUJ).',
-  'hotel.directions.link': 'Ver en Google Maps',
+
+  'hotel.experience.title': 'Una experiencia de conferencia única',
+  'hotel.experience.1':
+    'PyCon Latam reúne tecnología, aprendizaje, comunidad y networking en un extraordinario entorno caribeño.',
+  'hotel.experience.2':
+    'Todas las actividades de la conferencia se desarrollarán dentro del resort, incluyendo las charlas magistrales, charlas técnicas, talleres, paneles de discusión, exposiciones de patrocinadores y actividades de networking.',
+  'hotel.experience.3':
+    'Tener el alojamiento y la conferencia en un mismo lugar permite continuar las conversaciones más allá de las salas de conferencias, intercambiar ideas, construir nuevas relaciones y conectar con la comunidad Python internacional durante toda tu estadía.',
+  'hotel.photos.spaces': 'Fotos de los salones del hotel',
+  'hotel.photos.resort': 'Fotos del resort',
+  'hotel.photo.ballroom':
+    'El gran salón del hotel, con escenario, pantallas e iluminación de concierto.',
+  'hotel.photo.eventRoom':
+    'Un salón de eventos montado con mesas redondas y telas en el techo.',
+  'hotel.photo.foyer':
+    'El vestíbulo de recepción, con sillones blancos y recuerdos de rock en las paredes.',
+
+  'hotel.essentials.title': 'Lo esencial',
+  'hotel.essential.1.title': 'Resort todo incluido',
+  'hotel.essential.1.text':
+    'Alojamiento, gastronomía, bebidas y entretenimiento en un mismo lugar.',
+  'hotel.essential.2.title': 'Destino frente al mar',
+  'hotel.essential.2.text': 'Descubre la belleza del Caribe.',
+  'hotel.essential.3.title': 'Una sola sede',
+  'hotel.essential.3.text': 'Todas las actividades de la conferencia dentro del resort.',
+  'hotel.essential.4.title': 'Tarifas exclusivas de alojamiento',
+  'hotel.essential.4.text':
+    'Precios especiales negociados para los participantes de PyCon Latam.',
+  'hotel.essential.5.title': 'Acceso a la conferencia incluido',
+  'hotel.essential.5.text': 'Sin necesidad de comprar una entrada adicional.',
+  'hotel.essential.6.title': 'Networking más allá de las charlas',
+  'hotel.essential.6.text': 'Conecta con la comunidad Python durante toda tu estadía.',
+
+  'hotel.pass.title': 'Tu alojamiento es tu entrada a la conferencia',
+  'hotel.pass.1':
+    'Hemos negociado tarifas especiales de alojamiento exclusivamente para nuestros participantes, permitiéndote disfrutar de la experiencia de un resort todo incluido y acceder al programa completo de PyCon Latam 2027 sin costo adicional.',
+  'hotel.pass.2':
+    'No necesitas comprar una entrada por separado. Solo reserva tu alojamiento a través de nuestro proceso oficial de reservación y prepárate para vivir la experiencia de PyCon Latam.',
+  'hotel.pass.cta': 'Consulta las tarifas y regístrate',
+
+  'hotel.discover.title': 'Descubre el {venue}',
+  'hotel.discover.1':
+    'Descubre un destino donde la hospitalidad caribeña se encuentra con la energía de la comunidad Python internacional.',
+  'hotel.discover.2':
+    'Con sus impresionantes playas, espectaculares piscinas, cómodas habitaciones, diversas opciones gastronómicas y actividades de entretenimiento, el resort ofrece un entorno excepcional para aprender, conectar, colaborar y relajarte.',
+  'hotel.discover.website': 'Explora el resort: sitio web oficial',
+  'hotel.discover.gallery': 'Ver galería oficial de fotografías del hotel',
+  'hotel.photo.poolBeach':
+    'Piscina rodeada de sombrillas y palmeras, con el mar Caribe al fondo.',
+  'hotel.photo.terrace':
+    'Terraza del hotel al anochecer, iluminada y reflejada en el agua.',
+  'hotel.photo.suite':
+    'Una suite del hotel con dos camas, sala de estar y decoración en tonos arena.',
+
+  'hotel.location.title': 'Ubicación y cómo llegar',
+  'hotel.location.body':
+    'El {venue} se encuentra a aproximadamente 30 minutos del Aeropuerto Internacional de Punta Cana (PUJ), nuestro aeropuerto recomendado para los participantes internacionales.',
+  'hotel.location.address': 'Dirección',
+  'hotel.location.airports': 'Aeropuertos internacionales cercanos',
+  'hotel.location.transport':
+    'Puedes llegar al resort en taxi o mediante servicios de traslado privado. Recomendamos organizar tu transporte desde el aeropuerto con anticipación. Los tiempos de traslado pueden variar según el tráfico.',
+  'hotel.location.map': 'Ver ubicación en Google Maps',
+
+  'hotel.closing.title': 'Donde Python se encuentra con el Caribe',
+  'hotel.closing.body':
+    'Cuatro días de tecnología, aprendizaje, comunidad, networking y hospitalidad caribeña, todo en un mismo destino.',
+  'hotel.closing.signoff': '¡Nos vemos en Punta Cana, República Dominicana!',
 
   'coc.title': 'Código de conducta',
   'coc.intro':
@@ -171,26 +241,94 @@ const en: Messages = {
     'PyCon Latam is a conference organised by the Py Latam community. Among its goals is to encourage and improve communication, collaboration and integration among developers across Latin America.',
 
   'venue.title': 'Venue',
+  'venue.tagline':
+    'One destination. One community. An all-inclusive conference experience.',
   'venue.body':
-    'The conference takes place inside the hotel, an all-inclusive beachfront resort. That is where the talks, the workshops and the reunions will be.',
-  'venue.hotelLink': 'About the hotel',
+    'All conference activities will take place within the resort, including keynotes, technical talks, workshops, panel discussions, sponsor exhibitions, and networking events.',
+  'venue.hotelLink': 'Explore the venue',
   'venue.directions': 'Getting there',
 
-  'hotel.title': 'Hotel',
+  'venue.airport.puj.name': 'Punta Cana International Airport',
+  'venue.airport.puj.time': 'approximately 30 minutes',
+  'venue.airport.lrm.name': 'La Romana International Airport',
+  'venue.airport.lrm.time': 'approximately 1 hour',
+  'venue.airport.sdq.name': 'Las Américas International Airport, Santo Domingo',
+  'venue.airport.sdq.time': 'approximately 3 hours',
+
+  'hotel.eyebrow': 'Conference Venue',
+  'hotel.tagline':
+    'One destination. One community. An all-inclusive conference experience.',
   'hotel.intro':
-    'The conference takes place at the {venue}, an all-inclusive beachfront resort in {city}, {country}.',
-  'hotel.body':
-    'Talks, workshops and hallway chats all happen inside the hotel: staying at the venue lets you go from a talk to the beach without leaving the resort.',
+    'From August 26 to 29, 2027, PyCon Latam will welcome the global Python community to the {venue}, a spectacular all-inclusive beachfront resort in the {country}.',
+  'hotel.imagine':
+    'Imagine attending inspiring technical talks, connecting with Python enthusiasts from around the world, sharing ideas over lunch, and ending your day by the Caribbean Sea — all without leaving the conference venue.',
   'hotel.photoAlt':
     'Aerial view of the hotel gardens and pools, ringed by palm trees and the resort buildings.',
-  'hotel.highlights.title': 'The essentials',
-  'hotel.highlight.1': 'All-inclusive resort',
-  'hotel.highlight.2': 'On the beach',
-  'hotel.highlight.3': 'The conference, inside the hotel',
-  'hotel.directions.title': 'Getting there',
-  'hotel.directions.body':
-    'The nearest airport is Punta Cana International Airport (PUJ).',
-  'hotel.directions.link': 'View on Google Maps',
+
+  'hotel.experience.title': 'A Unique Conference Experience',
+  'hotel.experience.1':
+    'PyCon Latam brings together technology, learning, community, and networking in an extraordinary Caribbean setting.',
+  'hotel.experience.2':
+    'All conference activities will take place within the resort, including keynotes, technical talks, workshops, panel discussions, sponsor exhibitions, and networking events.',
+  'hotel.experience.3':
+    'Having the conference and accommodations in one location allows conversations to continue beyond the conference rooms, creating opportunities to exchange ideas, build new relationships, and connect with the international Python community throughout your stay.',
+  'hotel.photos.spaces': 'Photos of the hotel event spaces',
+  'hotel.photos.resort': 'Photos of the resort',
+  'hotel.photo.ballroom':
+    'The hotel ballroom, with a stage, screens and concert lighting.',
+  'hotel.photo.eventRoom':
+    'An event room set with round tables and draped fabric on the ceiling.',
+  'hotel.photo.foyer':
+    'The reception foyer, with white lounge seating and rock memorabilia on the walls.',
+
+  'hotel.essentials.title': 'The Essentials',
+  'hotel.essential.1.title': 'All-Inclusive Resort',
+  'hotel.essential.1.text':
+    'Accommodation, dining, beverages, and entertainment in one place.',
+  'hotel.essential.2.title': 'Beachfront Destination',
+  'hotel.essential.2.text': 'Experience the beauty of the Caribbean.',
+  'hotel.essential.3.title': 'One Conference Venue',
+  'hotel.essential.3.text': 'All conference activities take place within the resort.',
+  'hotel.essential.4.title': 'Exclusive Hotel Rates',
+  'hotel.essential.4.text':
+    'Special accommodation rates negotiated for PyCon Latam participants.',
+  'hotel.essential.5.title': 'Conference Access Included',
+  'hotel.essential.5.text': 'No separate conference ticket required.',
+  'hotel.essential.6.title': 'Networking Beyond the Sessions',
+  'hotel.essential.6.text': 'Connect with the Python community throughout your stay.',
+
+  'hotel.pass.title': 'Your Hotel Stay Is Your Conference Pass',
+  'hotel.pass.1':
+    'We have negotiated special accommodation rates exclusively for our participants, allowing you to enjoy the all-inclusive resort experience and access the full PyCon Latam 2027 conference program at no additional cost.',
+  'hotel.pass.2':
+    'No separate conference ticket required. Simply book your stay through our official reservation process and get ready to experience PyCon Latam.',
+  'hotel.pass.cta': 'Explore Rates & Registration',
+
+  'hotel.discover.title': 'Discover the {venue}',
+  'hotel.discover.1':
+    'Discover a destination where Caribbean hospitality meets the energy of the global Python community.',
+  'hotel.discover.2':
+    'With its stunning beaches, spectacular swimming pools, comfortable accommodations, diverse dining options, and entertainment, the resort offers an exceptional setting to learn, connect, collaborate, and unwind.',
+  'hotel.discover.website': 'Explore the Resort – Official Website',
+  'hotel.discover.gallery': 'View the Official Hotel Photo Gallery',
+  'hotel.photo.poolBeach':
+    'A pool ringed by parasols and palm trees, with the Caribbean Sea behind it.',
+  'hotel.photo.terrace': 'A hotel terrace at dusk, lit up and reflected in the water.',
+  'hotel.photo.suite': 'A hotel suite with two beds, a lounge area and sand-toned decor.',
+
+  'hotel.location.title': 'Location & Getting Here',
+  'hotel.location.body':
+    'The {venue} is located approximately 30 minutes from Punta Cana International Airport (PUJ), our recommended airport for international attendees.',
+  'hotel.location.address': 'Conference Venue Address',
+  'hotel.location.airports': 'Nearby International Airports',
+  'hotel.location.transport':
+    'The resort can be reached by taxi or private airport transfer. We recommend arranging your airport transport in advance. Travel times may vary with traffic.',
+  'hotel.location.map': 'View Location on Google Maps',
+
+  'hotel.closing.title': 'Where Python Meets the Caribbean',
+  'hotel.closing.body':
+    'Four days of technology, learning, community, networking, and Caribbean hospitality — all in one destination.',
+  'hotel.closing.signoff': 'See you in Punta Cana, Dominican Republic!',
 
   'coc.title': 'Code of conduct',
   'coc.intro':
