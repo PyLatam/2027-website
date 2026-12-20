@@ -19,6 +19,9 @@ const es = {
   'meta.sponsor.title': 'Conviértete en patrocinador — PyCon Latam 2027',
   'meta.sponsor.description':
     'Patrocina PyCon Latam 2027: conecta con talento, impulsa la innovación y fortalece la comunidad Python de Latinoamérica. Del 26 al 29 de agosto de 2027 en Punta Cana, República Dominicana.',
+  'meta.about.title': 'Acerca de — PyCon Latam 2027',
+  'meta.about.description':
+    'Qué es PyCon Latam, la conferencia de la comunidad Python de Latinoamérica: programa, tracks, fechas y quiénes la hacen posible. Del 26 al 29 de agosto de 2027 en Punta Cana.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -56,6 +59,17 @@ const es = {
 
   'about.title': 'Acerca de',
   'about.lead': 'La conferencia de la comunidad Python de Latinoamérica.',
+  'about.more': 'Conoce más sobre PyCon Latam',
+  'about.glance.label': 'PyCon Latam 2027 en cifras',
+  'about.glance.since.value': '2019',
+  'about.glance.since.label': 'Primera edición',
+  'about.glance.days.value': '4',
+  'about.glance.days.label': 'Días de conferencia',
+  'about.glance.tracks.value': '3',
+  'about.glance.tracks.label': 'Tracks',
+  'about.glance.keynotes.value': '2',
+  'about.glance.keynotes.label': 'Charlas magistrales',
+  'about.kids.title': 'Taller de Python para niños y niñas',
 
   'about.what.title': '¿Qué es PyCon Latam?',
   'about.what.intro.lead':
@@ -95,10 +109,14 @@ const es = {
 
   'about.dates.title': 'Fechas de PyCon Latam 2027',
   'about.date.1.label': 'Recepción de bienvenida',
+  'about.date.1.day': '26',
   'about.date.1.when': 'Jueves 26 de agosto de 2027',
   'about.date.2.label': 'Conferencia principal',
+  'about.date.2.day': '27 – 28',
   'about.date.2.when': 'Viernes 27 y sábado 28 de agosto de 2027',
   'about.date.3.label': 'Networking y regreso a casa',
+  'about.date.3.day': '29',
+  'about.date.month': 'agosto',
   'about.date.3.when': 'Domingo 29 de agosto de 2027',
   'about.date.3.note':
     'Los detalles de la actividad de networking se anunciarán próximamente.',
@@ -166,7 +184,7 @@ const es = {
   'hotel.imagine':
     'Imagina asistir a inspiradoras charlas técnicas, conectar con apasionados de Python de diferentes partes del mundo, compartir ideas durante el almuerzo y terminar el día frente al mar Caribe, ¡todo sin salir de la sede de la conferencia!',
   'hotel.photoAlt':
-    'Vista aérea de los jardines y las piscinas del hotel, rodeados de palmeras y edificios del resort.',
+    'Vista aérea del resort: la entrada, los edificios, las piscinas y, al fondo, la playa y el mar Caribe.',
 
   'hotel.experience.title': 'Una experiencia de conferencia única',
   'hotel.experience.1':
@@ -365,6 +383,9 @@ const en: Messages = {
   'meta.sponsor.title': 'Become a Sponsor — PyCon Latam 2027',
   'meta.sponsor.description':
     'Sponsor PyCon Latam 2027: connect with talent, drive innovation and empower the Latin American Python community. August 26 to 29, 2027 in Punta Cana, Dominican Republic.',
+  'meta.about.title': 'About — PyCon Latam 2027',
+  'meta.about.description':
+    'What PyCon Latam is, the conference of the Latin American Python community: program, tracks, dates and who makes it possible. August 26 to 29, 2027 in Punta Cana.',
 
   'hero.eyebrow': 'PyCon Latam 2027',
   'hero.city': 'Punta Cana',
@@ -402,6 +423,17 @@ const en: Messages = {
 
   'about.title': 'About',
   'about.lead': 'The conference of the Latin American Python community.',
+  'about.more': 'More about PyCon Latam',
+  'about.glance.label': 'PyCon Latam 2027 at a glance',
+  'about.glance.since.value': '2019',
+  'about.glance.since.label': 'First edition',
+  'about.glance.days.value': '4',
+  'about.glance.days.label': 'Conference days',
+  'about.glance.tracks.value': '3',
+  'about.glance.tracks.label': 'Tracks',
+  'about.glance.keynotes.value': '2',
+  'about.glance.keynotes.label': 'Keynote speakers',
+  'about.kids.title': 'Python workshop for children',
 
   'about.what.title': 'What is PyCon Latam?',
   'about.what.intro.lead':
@@ -441,10 +473,14 @@ const en: Messages = {
 
   'about.dates.title': 'PyCon Latam 2027 Dates',
   'about.date.1.label': 'Welcome Reception',
+  'about.date.1.day': '26',
   'about.date.1.when': 'Thursday, August 26, 2027',
   'about.date.2.label': 'Main Conference',
+  'about.date.2.day': '27 – 28',
   'about.date.2.when': 'Friday, August 27 and Saturday, August 28, 2027',
   'about.date.3.label': 'Networking & Departure',
+  'about.date.3.day': '29',
+  'about.date.month': 'August',
   'about.date.3.when': 'Sunday, August 29, 2027',
   'about.date.3.note': 'Networking activity details to be announced.',
 
@@ -511,7 +547,7 @@ const en: Messages = {
   'hotel.imagine':
     'Imagine attending inspiring technical talks, connecting with Python enthusiasts from around the world, sharing ideas over lunch, and ending your day by the Caribbean Sea — all without leaving the conference venue.',
   'hotel.photoAlt':
-    'Aerial view of the hotel gardens and pools, ringed by palm trees and the resort buildings.',
+    'Aerial view of the resort: the entrance, the buildings, the pools and, beyond them, the beach and the Caribbean Sea.',
 
   'hotel.experience.title': 'A Unique Conference Experience',
   'hotel.experience.1':

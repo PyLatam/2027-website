@@ -143,7 +143,7 @@ export const EVENT: EventInfo = {
     email: 'conducta@pylatam.org',
     psfUrl: 'https://policies.python.org/python.org/code-of-conduct/',
   },
-  pastEditions: [2025, 2024, 2023, 2022, 2021, 2020, 2019].map((year) => ({
+  pastEditions: [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019].map((year) => ({
     year,
     url: `https://${year}.pylatam.org/`,
   })),

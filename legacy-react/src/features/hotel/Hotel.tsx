@@ -1,4 +1,4 @@
-import hotelGardens from '@/assets/venue/hotel-gardens.jpg';
+import hotelAerialResort from '@/assets/venue/hotel-aerial-resort.jpg';
 import resortPoolBeach from '@/assets/venue/resort-pool-beach.jpg';
 import resortSuite from '@/assets/venue/resort-suite.jpg';
 import resortTerrace from '@/assets/venue/resort-terrace.jpg';
@@ -85,7 +85,7 @@ export function Hotel({ id }: HotelProps) {
 
         <img
           className={styles.photo}
-          src={hotelGardens}
+          src={hotelAerialResort}
           alt={t('hotel.photoAlt')}
           width={1024}
           height={683}

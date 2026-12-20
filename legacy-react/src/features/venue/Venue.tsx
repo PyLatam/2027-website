@@ -1,4 +1,4 @@
-import hotelBeach from '@/assets/venue/hotel-beach.jpg';
+import hotelAerialSunset from '@/assets/venue/hotel-aerial-sunset.jpg';
 import { BrandShape, LarimarVeins } from '@/components/decor';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { EVENT } from '@/content/event';
@@ -49,7 +49,7 @@ export function Venue({ id, hotelHref }: VenueProps) {
         <a className={styles.figure} href={hotelHref} tabIndex={-1} aria-hidden="true">
           <img
             className={styles.photo}
-            src={hotelBeach}
+            src={hotelAerialSunset}
             alt=""
             width={1024}
             height={683}

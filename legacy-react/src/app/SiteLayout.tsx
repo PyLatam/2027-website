@@ -42,8 +42,9 @@ export function SiteLayout({ page, children }: SiteLayoutProps) {
       label: t('nav.about'),
       items: [
         {
-          href: pageHref('home', { from: page, locale, hash: HOME_SECTION.about }),
+          href: pageHref('about', { from: page, locale }),
           label: t('nav.overview'),
+          current: page === 'about',
         },
         {
           href: pageHref('conduct', { from: page, locale }),
