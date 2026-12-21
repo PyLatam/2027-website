@@ -211,6 +211,10 @@
   --duration-surf-wash: 6.5s; /* the surf running up the sand */
   --duration-rock-bob: 7s; /* the rock in the shallows */
   --duration-particle-drift: 6s; /* sun-dust over the hero */
+  --duration-palm-sway: 7s; /* the wind through the hero's palms */
+  --duration-cloud-drift: 38s; /* the clouds sliding along the horizon */
+  --duration-cloud-cross: 150s; /* night clouds crossing the whole sky once */
+  --duration-star-twinkle: 3.5s; /* stars and far-off windows */
 
   /* ==================================================================== */
   /* 8. LAYOUT                                                            */

@@ -1,5 +1,6 @@
 import { AboutTeaser } from '@/features/about/AboutTeaser';
 import { Hero } from '@/features/hero/Hero';
+import { HERO_TONE } from '@/features/hero/scenes';
 import { Venue } from '@/features/venue/Venue';
 import { useTranslation } from '@/i18n/useTranslation';
 
@@ -15,6 +16,7 @@ export function App() {
       <Hero />
       <Venue
         id={HOME_SECTION.venue}
+        tone={HERO_TONE}
         hotelHref={pageHref('hotel', { from: 'home', locale })}
       />
       <AboutTeaser

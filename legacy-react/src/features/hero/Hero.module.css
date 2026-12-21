@@ -7,7 +7,7 @@
   flex: 0 0 auto;
   min-height: max(26rem, calc(100vh - var(--header-height)));
   min-height: max(26rem, calc(100svh - var(--header-height)));
-  padding-block: clamp(3rem, 8vh, 5.5rem) var(--gutter);
+  padding-block: clamp(2rem, 6vh, 4.5rem) var(--gutter);
   padding-inline: var(--gutter);
   overflow: hidden;
   background:
@@ -23,13 +23,18 @@
   align-items: center;
   justify-content: center;
   min-height: 100%;
-  gap: clamp(1.25rem, 4vw, 4.5rem);
+  gap: clamp(1rem, min(3.5vw, 4.5vh), 4rem);
   width: 100%;
   max-width: var(--content-max);
 }
 
+/*
+ * The emblem and the headline grow with the width but are capped by the
+ * height (`min(…, …vh)`): on a wide but short window, such as a desktop
+ * browser with its toolbars, width alone pushed the date below the fold.
+ */
 .emblem {
-  width: clamp(8rem, 19vw + 4.5vh, 24rem);
+  width: clamp(8rem, min(19vw + 4.5vh, 34vh), 24rem);
   height: auto;
   filter: drop-shadow(0 10px 26px rgb(18 59 73 / 0.12));
   animation: rise 900ms var(--ease-out) both;
@@ -50,7 +55,7 @@
 .eyebrow,
 .country,
 .dates {
-  --script-size: var(--step-script);
+  --script-size: min(var(--step-script), 4.4vh);
 
   font-family: var(--font-script);
   font-size: var(--script-size);
@@ -76,7 +81,7 @@
  * label with a dead band beneath it.
  */
 .city {
-  font-size: clamp(3.4rem, 6.2vw + 2.4vh, 8rem);
+  font-size: clamp(3.4rem, min(6.2vw + 2.4vh, 12vh), 8rem);
 }
 
 .country {
@@ -92,6 +97,21 @@
 .dates {
   font-size: calc(var(--script-size) * 0.8);
   margin-block-start: clamp(0.3rem, 0.9vh, 0.7rem);
+}
+
+/*
+ * Over a night backdrop the three script lines turn to pale sea-foam; the
+ * brand blue disappears into a dark sky. The coral headline reads on both.
+ */
+.hero[data-tone='dark'] .eyebrow,
+.hero[data-tone='dark'] .country,
+.hero[data-tone='dark'] .dates {
+  color: var(--c-ocean-100);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--c-ink-900) 70%, transparent);
+}
+
+.hero[data-tone='dark'] .city {
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--c-ink-900) 60%, transparent);
 }
 
 /* --- entrance ----------------------------------------------------------- */

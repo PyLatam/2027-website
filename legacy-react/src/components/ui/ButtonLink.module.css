@@ -34,12 +34,13 @@
   background-color: var(--c-sun-400);
 }
 
+/* A section on a dark ground re-points these three properties. */
 .outline {
-  color: var(--color-brand-strong);
+  color: var(--button-outline-colour, var(--color-brand-strong));
   border: 2px solid currentColor;
 }
 
 .outline:hover {
-  color: var(--c-ocean-800);
-  background-color: var(--c-foam-200);
+  color: var(--button-outline-hover-colour, var(--c-ocean-800));
+  background-color: var(--button-outline-hover-bg, var(--c-foam-200));
 }
