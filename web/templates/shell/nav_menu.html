@@ -1,0 +1,16 @@
+{% load decor %}
+{% comment %}
+  Ported from legacy-react/src/components/ui/NavMenu.tsx; expects `group`.
+  A disclosure menu: a button that shows a short list of links. Plain links in
+  a list (not an ARIA `menu`). static/js/disclosure.js opens and closes it, as
+  `useDisclosure` does; without JavaScript the footer lists the same links.
+{% endcomment %}
+{% uid "menu" as panel_id %}
+<div class="nav-menu">
+  <button type="button" class="nav-menu-button{% if group.is_current %} nav-menu-button-current{% endif %}" aria-expanded="false" aria-controls="{{ panel_id }}" data-disclosure>{{ group.label }}{% include "shell/chevron.svg" with class_name="nav-menu-chevron" only %}</button>
+  <ul class="nav-menu-panel" id="{{ panel_id }}" hidden>
+    {% for item in group.items %}
+    <li><a class="nav-menu-link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+    {% endfor %}
+  </ul>
+</div>

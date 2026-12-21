@@ -1,0 +1,106 @@
+/*
+ * Ported from legacy-react/src/features/about/AboutTeaser.module.css: the root `.about` becomes `.about-teaser`, the rest `about-teaser-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+.about-teaser {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 8vh, 5rem) var(--gutter);
+  color: var(--color-text-on-deep);
+  /* Deep water: lighter where it meets the shallows above, darkening into the
+     footer's deepest blue below. */
+  background:
+    radial-gradient(90% 120% at 100% 0%, var(--c-ocean-700) 0%, transparent 60%),
+    linear-gradient(180deg, var(--c-ocean-800) 0%, var(--color-bg-deep) 100%);
+}
+
+/* --- texture ------------------------------------------------------------ */
+
+.about-teaser-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-teaser-veins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c-ocean-500);
+  opacity: 0.16;
+}
+
+.about-teaser-shape {
+  position: absolute;
+  height: auto;
+  opacity: 0.22;
+}
+
+.about-teaser-leaf {
+  top: -2rem;
+  right: -2rem;
+  width: clamp(9rem, 18vw, 17rem);
+  transform: rotate(120deg);
+}
+
+.about-teaser-coral {
+  bottom: 0;
+  left: -1.5rem;
+  width: clamp(6rem, 12vw, 11rem);
+}
+
+/* --- content ------------------------------------------------------------ */
+
+.about-teaser-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+}
+
+.about-teaser-title {
+  font-family: var(--font-script);
+  font-size: var(--step-title);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-title-on-deep);
+}
+
+.about-teaser-lead {
+  margin-block-start: var(--space-sm);
+  font-size: var(--step-md);
+  line-height: 1.25;
+  color: var(--color-text-on-deep);
+  text-wrap: balance;
+}
+
+.about-teaser-text {
+  max-width: var(--prose-max);
+  margin-block-start: var(--space-md);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text-on-deep-muted);
+}
+
+.about-teaser-more {
+  margin-block-start: var(--space-lg);
+}
+
+.about-teaser-more:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+@media (min-width: 60rem) {
+  .about-teaser-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-xl), 6vw, 6rem);
+  }
+}

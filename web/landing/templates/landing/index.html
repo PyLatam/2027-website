@@ -1,22 +1,20 @@
-{% extends "base.html" %}
-{% load static site_i18n %}
+{% extends "landing/site_layout.html" %}
+{% load static %}
+{% comment %}
+  The home page: the announcement, where it happens, and what PyCon Latam is.
+  Ported from legacy-react/src/app/App.tsx.
+{% endcomment %}
 
-{% block styles %}
-<link rel="stylesheet" href="{% static 'css/app.css' %}" />
+{% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/hero.css' %}" />
 <link rel="stylesheet" href="{% static 'css/hero-decor.css' %}" />
-<link rel="stylesheet" href="{% static 'css/language-switcher.css' %}" />
-<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+<link rel="stylesheet" href="{% static 'css/venue.css' %}" />
+<link rel="stylesheet" href="{% static 'css/glance.css' %}" />
+<link rel="stylesheet" href="{% static 'css/about-teaser.css' %}" />
 {% endblock %}
 
-{% block body %}
-<div class="app-shell">
-  {# Targets the hero <section>, which carries `id="content"`, as in React. #}
-  <a class="app-skip-link" href="#content">{% t "skip.toContent" %}</a>
-  {% include "shell/language_switcher.html" with class_name="app-toolbar" %}
-  <main class="app-main">
-    {% include "landing/hero.html" %}
-  </main>
-  {% include "shell/footer.html" %}
-</div>
+{% block main %}
+{% include "landing/hero.html" %}
+{% include "landing/venue.html" with id="venue" %}
+{% include "landing/about_teaser.html" with id="about" %}
 {% endblock %}

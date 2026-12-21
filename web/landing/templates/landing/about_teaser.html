@@ -1,0 +1,26 @@
+{% load site_i18n decor %}
+{% comment %}
+  Ported from legacy-react/src/features/about/AboutTeaser.tsx; expects `id`
+  and `about_href`. The home page's taste of PyCon Latam, on the deep-ocean
+  band: one line, one paragraph and the figures, with the whole story on the
+  about page.
+{% endcomment %}
+<section class="about-teaser" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="about-teaser-decor" aria-hidden="true">
+    {% larimar_veins seed=29 class_name="about-teaser-veins" %}
+    {% brand_shape "leaf-frond-02" color="var(--c-aqua-500)" class_name="about-teaser-shape about-teaser-leaf" %}
+    {% brand_shape "coral-staghorn" color="var(--c-ocean-500)" class_name="about-teaser-shape about-teaser-coral" %}
+  </div>
+
+  <div class="about-teaser-inner">
+    <div>
+      <h2 class="about-teaser-title" id="{{ id }}-title">{% t "about.title" %}</h2>
+      <p class="about-teaser-lead">{% t "about.lead" %}</p>
+      <p class="about-teaser-text">{% t "about.what.1" %}</p>
+      {% t "about.more" as label %}
+      {% include "shell/button_link.html" with href=about_href label=label class_name="about-teaser-more" only %}
+    </div>
+
+    {% include "landing/glance.html" with tone="deep" compact=True %}
+  </div>
+</section>

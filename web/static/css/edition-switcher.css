@@ -1,0 +1,108 @@
+/*
+ * Ported from legacy-react/src/components/ui/EditionSwitcher.module.css: the root `.switcher` becomes `.edition-switcher`, the rest `edition-switcher-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+/*
+ * The year chip beside the logo: an outlined pill in the brand yellow that
+ * opens a plain list of years.
+ */
+
+/* Hidden on phones: below 36rem the bar has no room beside the lockup and the
+   menus (measured), and the footer lists the editions instead. The list hangs
+   from the nearest positioned ancestor, so the header aligns it with the logo. */
+.edition-switcher {
+  display: none;
+}
+
+@media (min-width: 36rem) {
+  .edition-switcher {
+    display: block;
+  }
+}
+
+.edition-switcher-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: 2rem;
+  padding-inline: var(--space-sm) var(--space-xs);
+  font-size: var(--step-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--color-title-on-deep);
+  border: 1px solid color-mix(in srgb, var(--color-rule) 55%, transparent);
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.edition-switcher-chip:hover,
+.edition-switcher-chip[aria-expanded='true'] {
+  color: var(--color-bg-deepest);
+  background-color: var(--color-rule);
+  border-color: var(--color-rule);
+}
+
+.edition-switcher-chip:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.edition-switcher-chevron {
+  width: 0.6rem;
+  height: auto;
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.edition-switcher-chip[aria-expanded='true'] .edition-switcher-chevron {
+  rotate: 180deg;
+}
+
+/* --- list ---------------------------------------------------------------- */
+
+.edition-switcher-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  display: grid;
+  padding: var(--space-2xs);
+  list-style: none;
+  background-color: var(--color-bg-deep);
+  border: 1px solid var(--color-line-on-deep);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.edition-switcher-list[hidden] {
+  display: none;
+}
+
+.edition-switcher-year {
+  display: block;
+  padding: var(--space-2xs) var(--space-md);
+  font-size: var(--step-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-on-deep);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+a.edition-switcher-year:hover {
+  color: var(--color-bg-deepest);
+  background-color: var(--color-rule);
+}
+
+a.edition-switcher-year:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.edition-switcher-current {
+  color: var(--color-title-on-deep);
+}

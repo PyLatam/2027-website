@@ -1,22 +1,53 @@
-{% load site_i18n %}
-{# Ported from legacy-react/src/components/ui/Footer.tsx. URLs come from core.content. #}
-<footer class="footer {{ class_name }}">
-  <div class="footer-inner">
-    <span class="footer-copyright">&copy; {{ event.year }} {{ event.name }}. {% t "footer.rights" %}</span>
+{% load site_i18n decor %}
+{% comment %}
+  Ported from legacy-react/src/components/ui/Footer.tsx. The deepest band on
+  the page: the lockup with the city and dates, the same menus the header
+  shows plus the past editions (one column each), contact and social links.
 
-    <ul class="footer-social-list" aria-label="{% t "footer.social" %}">
-      {% for link in social_links %}
-      <li>
-        <a
-          href="{{ link.href }}"
-          class="footer-social-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="{% t link.label_key %}"
-          title="{% t link.label_key %}"
-        >{% include link.icon with class_name="footer-icon" only %}</a>
-      </li>
-      {% endfor %}
-    </ul>
+  The link columns carry no class: React's `styles.column` names a class the
+  CSS Module never defines, so it renders none.
+{% endcomment %}
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-lockup">
+        {% t "logo.alt" as logo_alt %}
+        {% brand_mark title=logo_alt class_name="footer-mark" %}
+        <span class="footer-wordmark" aria-hidden="true">
+          <span class="footer-name">{% t "brand.name" %}</span>
+          <span class="footer-place">{% t "brand.place" %}</span>
+        </span>
+      </div>
+      <p class="footer-facts">{{ event.venue.city }}, {% t event.venue.country_key %}<br />{% t "hero.dates" %}</p>
+    </div>
+
+    {% for group in footer_groups %}
+    <nav aria-label="{{ group.label }}">
+      <h2 class="footer-column-title">{{ group.label }}</h2>
+      <ul class="footer-links">
+        {% for item in group.items %}
+        <li><a class="footer-link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endfor %}
+
+    <div>
+      <h2 class="footer-column-title">{% t "footer.contact" %}</h2>
+      <p class="footer-contact-label">{% t "footer.generalContact" %}</p>
+      <a class="footer-link" href="mailto:{{ event.contact_email }}">{{ event.contact_email }}</a>
+      <p class="footer-contact-label footer-contact-label-next">{% t "footer.conductContact" %}</p>
+      <a class="footer-link" href="mailto:{{ event.conduct.email }}">{{ event.conduct.email }}</a>
+
+      <ul class="footer-social-list" aria-label="{% t "social.label" %}">
+        {% for link in social_links %}
+        <li><a href="{{ link.href }}" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="{% t link.label_key %}" title="{% t link.label_key %}">{% include link.icon with class_name="footer-icon" only %}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copyright">&copy; {{ event.year }} {{ event.name }}. {% t "footer.rights" %}</span>
   </div>
 </footer>

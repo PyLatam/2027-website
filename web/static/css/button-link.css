@@ -1,0 +1,52 @@
+/*
+ * Ported from legacy-react/src/components/ui/ButtonLink.module.css: the root `.button` becomes `.button-link`, the rest `button-link-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-md);
+  font-size: var(--step-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out);
+}
+
+/* A small lift on hover says "this goes somewhere"; pressing settles it. */
+.button-link:hover {
+  translate: 0 -2px;
+  box-shadow: var(--shadow-sm);
+}
+
+.button-link:active {
+  translate: 0 0;
+  box-shadow: none;
+}
+
+.button-link-solid {
+  color: var(--c-ocean-950);
+  background-color: var(--c-sun-300);
+}
+
+.button-link-solid:hover {
+  background-color: var(--c-sun-400);
+}
+
+.button-link-outline {
+  color: var(--color-brand-strong);
+  border: 2px solid currentColor;
+}
+
+.button-link-outline:hover {
+  color: var(--c-ocean-800);
+  background-color: var(--c-foam-200);
+}

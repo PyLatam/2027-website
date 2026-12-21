@@ -1,0 +1,58 @@
+{% extends "landing/site_layout.html" %}
+{% load static site_i18n decor %}
+{% comment %}
+  The code-of-conduct page, served from conducta/. Ported from
+  legacy-react/src/app/ConductApp.tsx and
+  src/features/conduct/CodeOfConduct.tsx.
+
+  Carried over from PyCon Latam 2019. Its title is the page's <h1>. The way to
+  ask for help sits beside the rules, not after them, so it is never more than
+  a glance away.
+{% endcomment %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/conduct.css' %}" />
+{% endblock %}
+
+{% block main %}
+{% with id="code-of-conduct" %}
+<section class="conduct" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="conduct-decor" aria-hidden="true">
+    {% larimar_veins seed=7 count=7 class_name="conduct-veins" %}
+    {% brand_shape "leaf-frond-01" color="var(--c-coral-300)" class_name="conduct-shape conduct-leaf-left" %}
+    {% brand_shape "leaf-frond-02" color="var(--c-aqua-300)" class_name="conduct-shape conduct-leaf-right" %}
+  </div>
+
+  <div class="conduct-inner">
+    <header class="conduct-heading">
+      <h1 class="conduct-title" id="{{ id }}-title">{% t "coc.title" %}</h1>
+      <p class="conduct-intro">{% t "coc.intro" %}</p>
+      <p class="conduct-intro">{% t "coc.psf.lead" %}<a href="{{ event.conduct.psf_url }}" target="_blank" rel="noopener noreferrer">{% t "coc.psf.link" %}</a>{% t "coc.psf.rest" %}</p>
+    </header>
+
+    <div class="conduct-rules">
+      <h2 class="conduct-subtitle">{% t "coc.short.title" %}</h2>
+      <ul class="conduct-short-list">
+        {% for key in short_rules %}
+        <li class="conduct-short-item">{% t key %}</li>
+        {% endfor %}
+      </ul>
+
+      <h2 class="conduct-subtitle">{% t "coc.long.title" %}</h2>
+      <div class="conduct-long-text">
+        {% for key in long_rules %}
+        <p>{% t key %}</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="conduct-help" aria-labelledby="{{ id }}-help">
+      <h2 class="conduct-help-title" id="{{ id }}-help">{% t "coc.help.title" %}</h2>
+      <p class="conduct-help-text">{% t "coc.help.body" %}</p>
+      <a class="conduct-help-email" href="mailto:{{ event.conduct.email }}">{{ event.conduct.email }}</a>
+      <p class="conduct-help-text">{% t "coc.help.followup" %}</p>
+    </aside>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

@@ -1,11 +1,13 @@
 /*
- * Language switcher. Ported from
- * legacy-react/src/components/ui/LanguageSwitcher.module.css; the root class
- * `.switcher` becomes `.language-switcher`, the rest become `language-switcher-*`.
+ * Ported from legacy-react/src/components/ui/LanguageSwitcher.module.css: the
+ * root `.switcher` becomes `.language-switcher`, the rest `language-switcher-*`.
  *
- * The options are links rather than buttons, so they also clear the link
- * underline and use `aria-current` where the React site uses `aria-pressed`.
+ * Generated from the compiled CSS Module by web/golden/generate.mjs, with two
+ * changes `core.test_scene` allows for: the options are links rather than
+ * buttons, so they clear the link underline and carry `aria-current` where
+ * React uses `aria-pressed`.
  */
+
 .language-switcher {
   display: inline-flex;
   align-items: center;
@@ -45,8 +47,35 @@
   background-color: var(--color-brand);
 }
 
+/* --- on the header's dark ground --------------------------------------- */
+
+.language-switcher-dark {
+  background-color: color-mix(in srgb, var(--c-ocean-950) 60%, transparent);
+  border-color: var(--color-line-on-deep);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.language-switcher-dark .language-switcher-option {
+  color: var(--color-text-on-deep-muted);
+}
+
+.language-switcher-dark .language-switcher-option:hover {
+  color: var(--color-text-on-deep);
+  background-color: var(--color-line-on-deep);
+}
+
+.language-switcher-dark .language-switcher-option[aria-current='true'] {
+  color: var(--c-ocean-950);
+  background-color: var(--c-sun-300);
+}
+
+.language-switcher-dark .language-switcher-option:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
 @media (max-width: 40rem) {
-  .language-switcher {
+  .language-switcher:not(.language-switcher-dark) {
     background-color: color-mix(in srgb, var(--color-surface) 92%, transparent);
   }
 

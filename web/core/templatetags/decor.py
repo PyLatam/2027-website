@@ -54,6 +54,18 @@ def circuit_traces(class_name: str | None = None) -> str:
 
 
 @register.simple_tag
+def larimar_veins(seed: int = 2027, count: int = 9, class_name: str | None = None) -> str:
+    return _safe(decor.larimar_veins(seed=seed, count=count, class_name=class_name))
+
+
+@register.simple_tag(takes_context=True)
+def uid(context: template.Context, prefix: str) -> str:
+    """A page-unique id for markup that React gives a `useId` (menu panels):
+    `{% uid "menu" as panel_id %}`."""
+    return f"{prefix}-{_next_uid(context)}"
+
+
+@register.simple_tag
 def palm_tree(
     trunk_color: str,
     crown_color: str,

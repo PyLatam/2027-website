@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static site_i18n markup %}
+{% comment %}
+  The frame every page shares: skip link, sticky header, main, footer. Ported
+  from legacy-react/src/app/SiteLayout.tsx; the menus come from
+  core.navigation.layout_context.
+
+  `compact` drops the template indentation between tags, so the DOM is the one
+  React renders (no whitespace text nodes between elements).
+{% endcomment %}
+
+{% block styles %}
+<link rel="stylesheet" href="{% static 'css/app.css' %}" />
+<link rel="stylesheet" href="{% static 'css/site-header.css' %}" />
+<link rel="stylesheet" href="{% static 'css/nav-menu.css' %}" />
+<link rel="stylesheet" href="{% static 'css/edition-switcher.css' %}" />
+<link rel="stylesheet" href="{% static 'css/language-switcher.css' %}" />
+<link rel="stylesheet" href="{% static 'css/button-link.css' %}" />
+{% block page_styles %}{% endblock %}
+<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/disclosure.js' %}" defer></script>
+{% endblock %}
+
+{% block body %}{% compact %}
+<div class="app-shell">
+  <a class="app-skip-link" href="#main">{% t "skip.toContent" %}</a>
+  {% include "shell/site_header.html" %}
+  <main class="app-main" id="main">
+    {% block main %}{% endblock %}
+  </main>
+  {% include "shell/footer.html" %}
+</div>
+{% endcompact %}{% endblock %}

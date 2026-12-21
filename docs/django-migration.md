@@ -198,6 +198,47 @@ once the Django site reaches parity and takes over production.
     `.python-version` pins 3.14) with
     `uv run --offline --no-project --with playwright==1.65.1 python -I …/compare.py --chromium …`.
     Start `vite preview` with `setsid`, or it dies with the shell.
+- **Phase 4b — done (2026-12-21).** Catch-up with the React site. After
+  Phase 4, React grew into a multi-page site (PRs #3–#7), and all of it is now
+  ported: the sticky header with its menus and edition chip, the new footer,
+  the home page's venue and "about" sections, and the `acerca/`, `conducta/`,
+  `hotel/` and `patrocinio/` pages, at the same paths.
+  - **Markup parity is now a test.** `generate.mjs` renders every page's
+    whole tree with `react-dom/server` in both languages (`pages.json`), and
+    `core.test_pages` compares each Django page against it, parsed: same
+    elements, attributes and text, whitespace included. Only `useId` ids,
+    image URLs (compared by file name), the switcher's buttons vs links and
+    React 19's SSR-only image preload hint are normalised.
+  - **Every stylesheet is generated.** All 16 CSS Modules are compiled with
+    the Django class names (`css.json`), and each `web/static/css/` file must
+    match its module, so the CSS cannot drift. The one allowed change is the
+    switcher's (`aria-current`, `text-decoration: none`).
+  - **The dictionary is checked key by key** against `dictionary.json`. The
+    Django-only keys are `meta.ogDescription`, `meta.eventDescription` and
+    `meta.conduct.ogDescription` (React keeps that head text as literals in
+    each `index.html`). `footer.social` is gone: React now has `social.label`.
+  - `{% compact %}` (`core/templatetags/markup.py`) drops template indentation
+    between tags, as React renders none, but leaves `<svg>` artwork verbatim.
+  - The menus open and close with `static/js/disclosure.js`, a port of
+    `useDisclosure` (Escape returns focus, a press outside closes). It is
+    the site's only JavaScript; without it, the footer lists every link.
+  - Classes React names but never defines (`styles.column`, `styles.block`,
+    `styles.locationMain`, `styles.sponsorLink`) render no class in React, so
+    the templates leave them out too.
+  - `LarimarVeins` is ported (`core/decor/larimar_veins.py`), byte-identical
+    on every seed the pages use.
+  - **Visual result:** `compare.py` now covers every page (`--pages`), waits
+    for every image, and replays Google Fonts so both sites get the same font
+    bytes: Google sometimes serves a different Outfit build for the same URL,
+    which shifted glyphs on a whole page by hundredths of a pixel.
+    **Result:** 120 cases (5 pages × the 12 Phase 4 sizes × `es`/`en`), zero
+    differing pixels and every box exact in all of them, same surf gap. The
+    header menus and edition chip, opened, are pixel-identical too, and behave
+    the same (Escape, outside press, link click).
+  - **Known React defect, reproduced:** at 320 px in English the header's
+    language switcher ends 1.08 px past the viewport (1 px of horizontal
+    overflow), on every page and on both sites. It is a React layout issue,
+    not a port difference; fixing it means changing both sites.
 - **Phase 5 — next.** Cut-over and cleanup. Hosting is decided (Fly.io; see
   the decision log), so the work is a `Dockerfile` and `fly.toml` for `web/`,
   backups, a test deploy, then the DNS switch and the cleanup.

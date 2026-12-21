@@ -1,0 +1,226 @@
+/*
+ * Ported from legacy-react/src/features/conduct/CodeOfConduct.module.css: the root `.conduct` stays `.conduct`, the rest become `conduct-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+.conduct {
+  position: relative;
+  flex: 1 0 auto;
+  overflow: hidden;
+  padding: var(--space-2xl) var(--gutter);
+  background:
+    radial-gradient(80% 60% at 0% 0%, var(--c-foam-100) 0%, transparent 70%),
+    var(--color-bg);
+}
+
+/* --- texture: pale tints of the official elements, as in the manual ----- */
+
+.conduct-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.conduct-veins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--c-ocean-300);
+  opacity: 0.22;
+}
+
+.conduct-shape {
+  position: absolute;
+  height: auto;
+  opacity: 0.45;
+}
+
+.conduct-leaf-left {
+  bottom: -3rem;
+  left: -3rem;
+  width: clamp(8rem, 14vw, 14rem);
+  transform: rotate(10deg);
+}
+
+.conduct-leaf-right {
+  top: 1rem;
+  right: -3rem;
+  width: clamp(9rem, 16vw, 16rem);
+  transform: rotate(150deg);
+}
+
+/* --- layout ------------------------------------------------------------- */
+
+.conduct-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'heading'
+    'help'
+    'rules';
+  column-gap: clamp(var(--space-lg), 5vw, 5rem);
+  row-gap: var(--space-xl);
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.conduct-heading {
+  grid-area: heading;
+  max-width: var(--prose-max);
+}
+
+.conduct-rules {
+  grid-area: rules;
+}
+
+.conduct-help {
+  grid-area: help;
+  align-self: start;
+}
+
+/* --- type --------------------------------------------------------------- */
+
+.conduct-title {
+  font-family: var(--font-script);
+  font-size: var(--step-title);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-accent);
+}
+
+.conduct-intro {
+  margin-block-start: var(--space-md);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+}
+
+.conduct-subtitle {
+  margin-block-end: var(--space-md);
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-strong);
+}
+
+.conduct-long-text {
+  display: grid;
+  gap: var(--space-md);
+  max-width: var(--prose-max);
+  font-size: var(--step-body);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+/* --- short version: one card per rule, accents cycling the five colours - */
+
+.conduct-short-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-sm);
+  margin-block-end: var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.conduct-short-item {
+  --rule-color: var(--c-brand-blue);
+
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  padding: var(--space-md);
+  font-size: var(--step-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-inline-start: var(--rule-width) solid var(--rule-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.conduct-short-item:nth-child(5n + 2) {
+  --rule-color: var(--c-brand-teal);
+}
+
+.conduct-short-item:nth-child(5n + 3) {
+  --rule-color: var(--c-brand-yellow);
+}
+
+.conduct-short-item:nth-child(5n + 4) {
+  --rule-color: var(--c-brand-coral);
+}
+
+.conduct-short-item:nth-child(5n + 5) {
+  --rule-color: var(--c-brand-orange);
+}
+
+/* --- help card ---------------------------------------------------------- */
+
+.conduct-help {
+  padding: var(--space-lg);
+  color: var(--color-text-on-deep);
+  background-color: var(--color-bg-deep);
+  border-radius: var(--radius-md);
+  border-top: var(--rule-width) solid var(--color-rule);
+  box-shadow: var(--shadow-md);
+}
+
+.conduct-help-title {
+  font-family: var(--font-script);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-title-on-deep);
+}
+
+.conduct-help-text {
+  margin-block-start: var(--space-sm);
+  font-size: var(--step-sm);
+  line-height: 1.65;
+  color: var(--color-text-on-deep-muted);
+}
+
+.conduct-help-email {
+  display: inline-block;
+  margin-block-start: var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 600;
+  color: var(--c-ocean-950);
+  background-color: var(--c-sun-300);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.conduct-help-email:hover {
+  background-color: var(--c-sun-400);
+}
+
+.conduct-help-email:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+/* --- wider screens: the help card rides beside the rules ---------------- */
+
+@media (min-width: 52rem) {
+  .conduct-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+    grid-template-areas:
+      'heading heading'
+      'rules help';
+  }
+
+  .conduct-help {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-lg));
+  }
+}

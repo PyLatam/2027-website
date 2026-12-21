@@ -1,0 +1,33 @@
+{% load site_i18n decor %}
+{% comment %}
+  Ported from legacy-react/src/components/ui/SiteHeader.tsx. Sticky top bar,
+  one row at every width: the horizontal lockup, the edition chip beside it,
+  the menus and the language toggle.
+{% endcomment %}
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-header-start">
+      <a class="site-header-brand" href="{{ home_href }}">
+        {% t "logo.alt" as logo_alt %}
+        {% brand_mark title=logo_alt class_name="site-header-mark" %}
+        <span class="site-header-wordmark" aria-hidden="true">
+          <span class="site-header-name">{% t "brand.name" %}</span>
+          <span class="site-header-place">{% t "brand.place" %}</span>
+        </span>
+      </a>
+      {% include "shell/edition_switcher.html" %}
+    </div>
+
+    <nav class="site-header-nav" aria-label="{% t "nav.label" %}">
+      {% for group in header_groups %}
+      {% if group.href %}
+      <a class="nav-menu-button nav-menu-button-link" href="{{ group.href }}">{{ group.label }}</a>
+      {% else %}
+      {% include "shell/nav_menu.html" %}
+      {% endif %}
+      {% endfor %}
+    </nav>
+
+    {% include "shell/language_switcher.html" with class_name="language-switcher-dark" %}
+  </div>
+</header>
