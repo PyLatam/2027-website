@@ -4,19 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {# Verbatim from legacy-react/index.html; a meta tag cannot read a CSS token. #}
-    <meta name="theme-color" content="#2ba7c9" />
+    <meta name="theme-color" content="#072837" />
 
-    <title>{% t "meta.title" %}</title>
-    <meta name="description" content="{% t "meta.description" %}" />
-    <link rel="canonical" href="{{ event.canonical_url }}" />
+    {# Each page's head, as its React entry (`<page>/index.html`) and `LocaleProvider` set it. #}
+    <title>{% t title_key %}</title>
+    <meta name="description" content="{% t description_key %}" />
+    <link rel="canonical" href="{{ page_url }}" />
 
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}" />
     <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}" />
 
     {% for code in locales %}
-    <link rel="alternate" hreflang="{{ code }}" href="{{ event.canonical_url }}?lang={{ code }}" />
+    <link rel="alternate" hreflang="{{ code }}" href="{{ page_url }}?lang={{ code }}" />
     {% endfor %}
-    <link rel="alternate" hreflang="x-default" href="{{ event.canonical_url }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ page_url }}" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="{{ og_locale }}" />
@@ -24,9 +25,9 @@
     <meta property="og:locale:alternate" content="{{ alternate }}" />
     {% endfor %}
     <meta property="og:site_name" content="{{ event.name }}" />
-    <meta property="og:title" content="{% t "meta.title" %}" />
-    <meta property="og:description" content="{% t "meta.ogDescription" %}" />
-    <meta property="og:url" content="{{ event.canonical_url }}" />
+    <meta property="og:title" content="{% t title_key %}" />
+    <meta property="og:description" content="{% t og_description_key %}" />
+    <meta property="og:url" content="{{ page_url }}" />
     <meta property="og:image" content="{{ event.canonical_url }}og-image.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
@@ -36,15 +37,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Kodchasan:wght@400;500&family=Outfit:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Kodchasan:wght@400;500&display=swap"
     />
 
     <link rel="stylesheet" href="{% static 'css/global.css' %}" />
     {% block styles %}{% endblock %}
+    {% block scripts %}{% endblock %}
 
+    {% if json_ld %}
     <script type="application/ld+json">
 {{ json_ld }}
     </script>
+    {% endif %}
   </head>
   <body>
     {# `#root` keeps the wrapper the React site renders into, so global.css applies unchanged. #}

@@ -1,83 +1,192 @@
 /*
- * Footer. Ported from legacy-react/src/components/ui/Footer.module.css; the
- * root class `.footer` stays `.footer`, the rest become `footer-*`.
+ * Ported from legacy-react/src/components/ui/Footer.module.css: `.footer` stays `.footer`, the rest become `footer-*`.
  *
- * A strip of beach along the bottom edge, in normal flow. It used to float over
- * the hero, which cut the surf and the reef in half; sitting under the scene
- * lets the water run to its own edge and reads as the sand the viewer stands on.
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+/*
+ * The deepest band on the page, closing it the way the header opens it: deep
+ * ocean ground, the manual's yellow rule along the top edge.
  */
 .footer {
   position: relative;
-  z-index: 2;
-  flex: 0 0 auto;
-  padding: clamp(0.5rem, 1.2vh, 0.75rem) clamp(1rem, 4vw, 3rem);
-  background: var(--c-sand-100);
-  border-top: 1px solid color-mix(in srgb, var(--c-sand-300) 55%, transparent);
+  padding: var(--space-xl) var(--gutter) var(--space-md);
+  color: var(--color-text-on-deep);
+  background-color: var(--color-bg-deepest);
   font-family: var(--font-ui);
 }
 
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 62%;
+  height: var(--rule-width);
+  background-color: var(--color-rule);
+}
+
 .footer-inner {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
   max-width: var(--content-max);
   margin-inline: auto;
-  text-align: center;
 }
 
-@media (min-width: 640px) {
-  .footer-inner {
-    flex-direction: row;
-    text-align: start;
-    gap: var(--space-md);
-  }
+/* --- brand column ------------------------------------------------------- */
+
+.footer-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
 }
 
-.footer-copyright {
+.footer-mark {
+  width: 3.5rem;
+  height: auto;
+}
+
+.footer-wordmark {
+  display: grid;
+  line-height: 1.05;
+  font-family: var(--font-script);
+}
+
+.footer-name {
+  font-size: 1.2rem;
+  color: var(--c-ocean-400);
+}
+
+.footer-place {
+  font-size: 1.6rem;
+  color: var(--c-coral-400);
+}
+
+.footer-facts {
+  margin-block-start: var(--space-md);
+  font-size: var(--step-sm);
+  line-height: 1.6;
+  color: var(--color-text-on-deep-muted);
+}
+
+/* --- link columns ------------------------------------------------------- */
+
+.footer-column-title {
+  margin-block-end: var(--space-sm);
   font-size: var(--step-xs);
-  font-weight: 500;
-  color: var(--color-text);
-  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-title-on-deep);
+}
+
+.footer-links {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  font-size: var(--step-sm);
+  color: var(--color-text-on-deep);
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-title-on-deep);
+}
+
+.footer-link:focus-visible,
+.footer-social-link:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.footer-contact-label {
+  font-size: var(--step-xs);
+  color: var(--color-text-on-deep-muted);
+}
+
+.footer-contact-label-next {
+  margin-block-start: var(--space-sm);
 }
 
 .footer-social-list {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
-  list-style: none;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-md);
   padding: 0;
-  margin: 0;
+  list-style: none;
 }
 
 .footer-social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.125rem;
-  height: 2.125rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-line-on-deep);
   border-radius: var(--radius-pill);
-  color: var(--color-brand-strong);
+  color: var(--color-text-on-deep);
   text-decoration: none;
   transition:
     color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .footer-social-link:hover {
-  color: var(--color-accent);
-  background-color: color-mix(in srgb, var(--c-sand-200) 75%, transparent);
-  transform: translateY(-1px);
-}
-
-.footer-social-link:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  color: var(--c-ocean-950);
+  background-color: var(--c-sun-300);
+  border-color: var(--c-sun-300);
 }
 
 .footer-icon {
   width: 1.125rem;
   height: 1.125rem;
+}
+
+/* --- copyright ---------------------------------------------------------- */
+
+.footer-bottom {
+  max-width: var(--content-max);
+  margin: var(--space-xl) auto 0;
+  padding-block-start: var(--space-md);
+  border-top: 1px solid var(--color-line-on-deep);
+}
+
+.footer-copyright {
+  font-size: var(--step-xs);
+  color: var(--color-text-on-deep-muted);
+}
+
+/* --- wider screens: the columns sit side by side ------------------------- */
+
+@media (min-width: 30rem) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 52rem) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-xl);
+  }
+
+  /* The brand runs down the first column; the link columns pair up beside it. */
+  .footer-brand {
+    grid-column: auto;
+    grid-row: span 2;
+  }
 }

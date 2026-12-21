@@ -1,0 +1,8 @@
+{% load site_i18n %}
+{% comment %}
+  Ported from legacy-react/src/components/ui/ButtonLink.tsx: a link that looks
+  like a pill button. Include with `href`, `label`, and optionally
+  `variant` ("solid", the default, or "outline"), `external` (opens in a new
+  tab and says so to screen readers) and `class_name`.
+{% endcomment %}
+<a class="button-link button-link-{{ variant|default:"solid" }}{% if class_name %} {{ class_name }}{% endif %}" href="{{ href }}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ label }}{% if external %}<span class="visually-hidden"> {% t "link.newTab" %}</span>{% endif %}</a>

@@ -1,0 +1,144 @@
+{% extends "landing/site_layout.html" %}
+{% load static site_i18n decor %}
+{% comment %}
+  The conference-hotel page, served from hotel/. Ported from
+  legacy-react/src/app/HotelApp.tsx and src/features/hotel/Hotel.tsx.
+
+  The venue, in the order of the committee's "Venue" document: what the place
+  is, the experience, the essentials, how the stay works, the resort, and how
+  to get there. The hotel's name is the page's <h1>.
+
+  Some elements carry no class where Hotel.tsx names one: `styles.block` and
+  `styles.locationMain` are not defined in Hotel.module.css, so React renders
+  none, and neither does this template.
+{% endcomment %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/hotel.css' %}" />
+{% endblock %}
+
+{% block main %}
+{% with id="hotel" %}
+{% t event.venue.country_key as country %}
+<section class="hotel" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="hotel-decor" aria-hidden="true">
+    {% larimar_veins seed=53 count=7 class_name="hotel-veins" %}
+    {% brand_shape "leaf-frond-trio" color="var(--c-aqua-300)" class_name="hotel-shape hotel-leaf-right" %}
+    {% brand_shape "leaf-frond-01" color="var(--c-coral-300)" class_name="hotel-shape hotel-leaf-left" %}
+  </div>
+
+  <div class="hotel-inner">
+    <header class="hotel-heading">
+      <p class="hotel-eyebrow">{% t "hotel.eyebrow" %}</p>
+      <h1 class="hotel-title" id="{{ id }}-title">{{ event.venue.name }}</h1>
+      <p class="hotel-tagline">{% t "hotel.tagline" %}</p>
+      <p class="hotel-text">{% t "hotel.intro" venue=event.venue.name country=country %}</p>
+      <p class="hotel-text">{% t "hotel.imagine" %}</p>
+    </header>
+
+    <img class="hotel-photo" src="{% static 'img/venue/hotel-aerial-resort.jpg' %}" alt="{% t "hotel.photoAlt" %}" width="1024" height="683" decoding="async" />
+
+    <section aria-labelledby="{{ id }}-experience">
+      <h2 class="hotel-subtitle" id="{{ id }}-experience">{% t "hotel.experience.title" %}</h2>
+      <div class="hotel-prose">
+        <p class="hotel-text">{% t "hotel.experience.1" %}</p>
+        <p class="hotel-text">{% t "hotel.experience.2" %}</p>
+        <p class="hotel-text">{% t "hotel.experience.3" %}</p>
+      </div>
+      {% include "landing/photo_row.html" with photos=space_photos label_key="hotel.photos.spaces" %}
+    </section>
+
+    <section aria-labelledby="{{ id }}-essentials">
+      <h2 class="hotel-subtitle" id="{{ id }}-essentials">{% t "hotel.essentials.title" %}</h2>
+      <ul class="hotel-list">
+        {% for item in essentials %}
+        <li class="hotel-item">
+          <span class="hotel-item-title">{% t item.title %}</span>
+          <span class="hotel-item-text">{% t item.text %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="hotel-pass" aria-labelledby="{{ id }}-pass">
+      <h2 class="hotel-pass-title" id="{{ id }}-pass">{% t "hotel.pass.title" %}</h2>
+      <p class="hotel-pass-text">{% t "hotel.pass.1" %}</p>
+      <p class="hotel-pass-text">{% t "hotel.pass.2" %}</p>
+      {% comment %}
+        TODO (as in Hotel.tsx): the rates and registration URL is not published
+        yet. When the committee supplies it, add it to core.content.EVENT and
+        add a button_link with "hotel.pass.cta", external, class "hotel-pass-link".
+      {% endcomment %}
+    </section>
+
+    <section aria-labelledby="{{ id }}-discover">
+      <h2 class="hotel-subtitle" id="{{ id }}-discover">{% t "hotel.discover.title" venue=event.venue.name country=country %}</h2>
+      <div class="hotel-prose">
+        <p class="hotel-text">{% t "hotel.discover.1" %}</p>
+        <p class="hotel-text">{% t "hotel.discover.2" %}</p>
+      </div>
+      {% include "landing/photo_row.html" with photos=resort_photos label_key="hotel.photos.resort" %}
+      <div class="hotel-actions">
+        {% t "hotel.discover.website" as label %}
+        {% include "shell/button_link.html" with href=website_url label=label external=True locale=locale only %}
+        {% t "hotel.discover.gallery" as label %}
+        {% include "shell/button_link.html" with href=gallery_url label=label variant="outline" external=True locale=locale only %}
+      </div>
+    </section>
+
+    <section class="hotel-location" aria-labelledby="{{ id }}-location">
+      <div class="hotel-location-decor" aria-hidden="true">
+        {% larimar_veins seed=71 count=5 class_name="hotel-location-veins" %}
+        {% brand_shape "leaf-frond-02" color="var(--c-aqua-500)" class_name="hotel-location-leaf" %}
+      </div>
+
+      <div class="hotel-location-grid">
+        <div>
+          <h2 class="hotel-location-title" id="{{ id }}-location">{% t "hotel.location.title" %}</h2>
+          <p class="hotel-location-text">{% t "hotel.location.body" venue=event.venue.name country=country %}</p>
+
+          <div class="hotel-address-card">
+            <h3 class="hotel-location-label">{% t "hotel.location.address" %}</h3>
+            <address class="hotel-address">
+              <strong class="hotel-address-name">{{ event.venue.name }}</strong>
+              {% for line in event.venue.address_lines %}
+              <span>{{ line }}</span>
+              {% endfor %}
+              <span>{{ country }}</span>
+            </address>
+          </div>
+
+          <p class="hotel-location-text">{% t "hotel.location.transport" %}</p>
+          {% t "hotel.location.map" as label %}
+          {% include "shell/button_link.html" with href=event.venue.maps_url label=label external=True class_name="hotel-map-link" locale=locale only %}
+        </div>
+
+        <div class="hotel-route">
+          <h3 class="hotel-location-label">{% t "hotel.location.airports" %}</h3>
+          <ol class="hotel-airports">
+            {% for airport in event.venue.airports %}
+            <li class="hotel-airport">
+              <span class="hotel-airport-head">
+                <span class="hotel-airport-code">{{ airport.code }}</span>
+                {% if airport.recommended %}<span class="hotel-airport-badge">{% t "hotel.location.recommended" %}</span>{% endif %}
+              </span>
+              <span class="hotel-airport-name">{% t airport.name_key %}</span>
+              {# The big figure is for the eye; screen readers get the time in words instead. #}
+              <span class="hotel-airport-time" aria-hidden="true"><span class="hotel-airport-approx">{% t "hotel.location.approx" %}</span>{% t airport.short_time_key %}</span>
+              <span class="visually-hidden">{% t airport.time_key %}</span>
+            </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hotel-closing">
+      <h2 class="hotel-closing-title">{% t "hotel.closing.title" %}</h2>
+      <p class="hotel-text">{% t "hotel.closing.body" %}</p>
+      <p class="hotel-signoff">{% t "hotel.closing.signoff" %}</p>
+    </footer>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

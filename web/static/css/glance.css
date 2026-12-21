@@ -1,0 +1,81 @@
+/*
+ * Ported from legacy-react/src/features/about/Glance.module.css: `.glance` stays `.glance`, the rest become `glance-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.glance-tile {
+  --tile-color: var(--c-brand-yellow);
+
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  padding: var(--space-md);
+  border-top: var(--rule-width) solid var(--tile-color);
+  border-radius: var(--radius-sm);
+}
+
+.glance-tile:nth-child(2) {
+  --tile-color: var(--c-brand-teal);
+}
+
+.glance-tile:nth-child(3) {
+  --tile-color: var(--c-brand-coral);
+}
+
+.glance-tile:nth-child(4) {
+  --tile-color: var(--c-brand-blue);
+}
+
+.glance-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
+  line-height: 1;
+  color: var(--tile-color);
+}
+
+.glance-label {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --- tones -------------------------------------------------------------- */
+
+.glance-deep .glance-tile {
+  background-color: color-mix(in srgb, var(--color-bg-deepest) 75%, transparent);
+}
+
+.glance-deep .glance-label {
+  color: var(--color-text-on-deep-muted);
+}
+
+.glance-light .glance-tile {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: var(--rule-width) solid var(--tile-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.glance-light .glance-value {
+  color: var(--color-text);
+}
+
+.glance-light .glance-label {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 40rem) {
+  .glance:not(.glance-compact) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

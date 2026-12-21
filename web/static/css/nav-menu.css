@@ -1,0 +1,108 @@
+/*
+ * Ported from legacy-react/src/components/ui/NavMenu.module.css: the root `.menu` becomes `.nav-menu`, the rest `nav-menu-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+/* Mobile first: the panel opens right-aligned under the button, so on a 320px
+   phone it can never run off the right edge. */
+
+.nav-menu {
+  position: relative;
+}
+
+.nav-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-sm);
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-on-deep-muted);
+  border-radius: var(--radius-pill);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.nav-menu-button-link {
+  text-decoration: none;
+}
+
+.nav-menu-button:hover,
+.nav-menu-button[aria-expanded='true'],
+.nav-menu-button-current {
+  color: var(--color-text-on-deep);
+}
+
+.nav-menu-button:hover,
+.nav-menu-button[aria-expanded='true'] {
+  background-color: var(--color-line-on-deep);
+}
+
+.nav-menu-button:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.nav-menu-chevron {
+  width: 0.7rem;
+  height: auto;
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+
+.nav-menu-button[aria-expanded='true'] .nav-menu-chevron {
+  rotate: 180deg;
+}
+
+.nav-menu-panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-xs));
+  right: 0;
+  display: grid;
+  min-inline-size: min(16rem, calc(100vw - 2 * var(--gutter)));
+  padding: var(--space-xs);
+  list-style: none;
+  background-color: var(--color-bg-deep);
+  border: 1px solid var(--color-line-on-deep);
+  border-top: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-menu-panel[hidden] {
+  display: none;
+}
+
+.nav-menu-link {
+  display: block;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--step-sm);
+  color: var(--color-text-on-deep);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.nav-menu-link:hover {
+  background-color: var(--color-line-on-deep);
+}
+
+.nav-menu-link[aria-current='page'] {
+  color: var(--color-title-on-deep);
+}
+
+.nav-menu-link:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+/* Wider screens: the panel can hang from the button's left edge. */
+@media (min-width: 52rem) {
+  .nav-menu-panel {
+    right: auto;
+    left: 0;
+  }
+}

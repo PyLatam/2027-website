@@ -1,0 +1,98 @@
+{% extends "landing/site_layout.html" %}
+{% load static site_i18n decor %}
+{% comment %}
+  The "become a sponsor" page, served from patrocinio/. Ported from
+  legacy-react/src/app/SponsorApp.tsx and src/features/sponsor/Sponsor.tsx.
+
+  The committee's "Become a Sponsor" document, in its order: why sponsor, the
+  all-inclusive format, what sponsorship pays for, and how to get in touch.
+  Its title is the page's <h1>.
+{% endcomment %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/sponsor.css' %}" />
+{% endblock %}
+
+{% block main %}
+{% with id="sponsor" %}
+{% t event.venue.country_key as country %}
+<section class="sponsor" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="sponsor-decor" aria-hidden="true">
+    {% larimar_veins seed=67 count=7 class_name="sponsor-veins" %}
+    {% brand_shape "leaf-frond-trio" color="var(--c-aqua-300)" class_name="sponsor-shape sponsor-leaf-right" %}
+    {% brand_shape "coral-fan" color="var(--c-coral-300)" class_name="sponsor-shape sponsor-coral-left" %}
+  </div>
+
+  <div class="sponsor-inner">
+    <header class="sponsor-heading">
+      <h1 class="sponsor-title" id="{{ id }}-title">{% t "sponsor.title" %}</h1>
+      <p class="sponsor-tagline">{% t "sponsor.tagline" %}</p>
+      <p class="sponsor-text">{% t "sponsor.intro.1" %}</p>
+      <p class="sponsor-text">{% t "sponsor.intro.2" venue=event.venue.name country=country %}</p>
+      <p class="sponsor-text">{% t "sponsor.intro.3" %}</p>
+    </header>
+
+    <section aria-labelledby="{{ id }}-why">
+      <h2 class="sponsor-subtitle" id="{{ id }}-why">{% t "sponsor.why.title" %}</h2>
+      <ul class="sponsor-cards">
+        {% for reason in reasons %}
+        <li class="sponsor-card">
+          <span class="sponsor-card-title">{% t reason.title %}</span>
+          <span class="sponsor-card-text">{% t reason.text %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="sponsor-split" aria-labelledby="{{ id }}-unique">
+      <div class="sponsor-prose">
+        <h2 class="sponsor-subtitle" id="{{ id }}-unique">{% t "sponsor.unique.title" %}</h2>
+        <p class="sponsor-text">{% t "sponsor.unique.1" %}</p>
+        <p class="sponsor-text">{% t "sponsor.unique.2" %}</p>
+        <p class="sponsor-text">{% t "sponsor.unique.3" %}</p>
+      </div>
+      <img class="sponsor-photo" src="{% static 'img/venue/space-event-room.jpg' %}" alt="{% t "sponsor.unique.photoAlt" %}" width="1024" height="683" loading="lazy" decoding="async" />
+    </section>
+
+    <section aria-labelledby="{{ id }}-impact">
+      <div class="sponsor-prose">
+        <h2 class="sponsor-subtitle" id="{{ id }}-impact">{% t "sponsor.impact.title" %}</h2>
+        <p class="sponsor-text">{% t "sponsor.impact.1" %}</p>
+        <p class="sponsor-text">{% t "sponsor.impact.2" %}</p>
+        <p class="sponsor-text sponsor-strong">{% t "sponsor.impact.supports" %}</p>
+      </div>
+
+      <div class="sponsor-funds">
+        <article class="sponsor-fund">
+          <h3 class="sponsor-fund-title">{% t "sponsor.fund.production.title" %}</h3>
+          <ul class="sponsor-fund-list">
+            {% for key in production %}
+            <li>{% t key %}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        <article class="sponsor-fund">
+          <h3 class="sponsor-fund-title">{% t "sponsor.fund.aid.title" %}</h3>
+          <p class="sponsor-fund-text">{% t "sponsor.fund.aid.text" %}</p>
+        </article>
+        <article class="sponsor-fund">
+          <h3 class="sponsor-fund-title">{% t "sponsor.fund.community.title" %}</h3>
+          <p class="sponsor-fund-text">{% t "sponsor.fund.community.lead" %}<a class="sponsor-link" href="{{ event.kids_workshop_partner_url }}" target="_blank" rel="noopener noreferrer">{% t "about.kids.link" %}<span class="visually-hidden"> {% t "link.newTab" %}</span></a>{% t "sponsor.fund.community.rest" %}</p>
+        </article>
+      </div>
+
+      <p class="sponsor-text sponsor-prose">{% t "sponsor.impact.together" %}</p>
+    </section>
+
+    <section class="sponsor-contact" aria-labelledby="{{ id }}-contact">
+      <h2 class="sponsor-contact-title" id="{{ id }}-contact">{% t "sponsor.contact.title" %}</h2>
+      <p class="sponsor-contact-text">{% t "sponsor.contact.1" %}</p>
+      <p class="sponsor-contact-text">{% t "sponsor.contact.2" %}</p>
+      {% include "shell/button_link.html" with href="mailto:"|add:event.contact_email label=event.contact_email class_name="sponsor-mail-link" only %}
+      <p class="sponsor-future">{% t "sponsor.contact.future" %}</p>
+      <p class="sponsor-motto">{% t "sponsor.contact.motto" %}</p>
+    </section>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

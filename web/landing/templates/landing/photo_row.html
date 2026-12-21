@@ -1,0 +1,12 @@
+{% load static site_i18n %}
+{% comment %}
+  `PhotoRow` in legacy-react/src/features/hotel/Hotel.tsx; include with
+  `photos` and `label_key`. Three photos side by side on wide screens; on
+  phones the row scrolls sideways and snaps to each photo: plain CSS. It is
+  focusable so the keyboard can scroll it too, and named for screen readers.
+{% endcomment %}
+<ul class="hotel-photo-row" aria-label="{% t label_key %}" tabindex="0">
+  {% for photo in photos %}
+  <li><img class="hotel-row-photo" src="{% static 'img/venue/'|add:photo.file %}" alt="{% t photo.alt_key %}" width="1024" height="683" loading="lazy" decoding="async" /></li>
+  {% endfor %}
+</ul>

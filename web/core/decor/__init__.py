@@ -1,7 +1,7 @@
 """Presentational SVG shapes. Port of legacy-react/src/components/decor/.
 
 Each function returns the markup React renders for the same props, as a plain
-string. They know nothing about where they sit: placement belongs to the hero
+string. They know nothing about where they sit: placement belongs to the
 templates, through `class_name`. No text, no state, no dictionary lookups;
 copy such as the mark's accessible name is passed in.
 
@@ -11,6 +11,7 @@ hands out one per instance and page.
 
 from core.decor.brand import brand_mark, brand_shape
 from core.decor.circuit_traces import circuit_traces
+from core.decor.larimar_veins import larimar_veins
 from core.decor.palm_tree import palm_tree
 from core.decor.particle import particle
 from core.decor.sand_cove import sand_cove
@@ -24,6 +25,7 @@ __all__ = [
     "brand_mark",
     "brand_shape",
     "circuit_traces",
+    "larimar_veins",
     "palm_tree",
     "particle",
     "sand_cove",

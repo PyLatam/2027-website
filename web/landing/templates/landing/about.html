@@ -1,0 +1,134 @@
+{% extends "landing/site_layout.html" %}
+{% load static site_i18n decor %}
+{% comment %}
+  The "about PyCon Latam" page, served from acerca/. Ported from
+  legacy-react/src/app/AboutApp.tsx and src/features/about/About.tsx.
+
+  The committee's "About" document, in its order: what PyCon Latam is, the
+  programme, the dates, who attends, who makes it possible, and how to get in
+  touch. Its question is the page's <h1>.
+{% endcomment %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/glance.css' %}" />
+<link rel="stylesheet" href="{% static 'css/about.css' %}" />
+{% endblock %}
+
+{% block main %}
+{% with id="about" %}
+<section class="about" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="about-decor" aria-hidden="true">
+    {% larimar_veins seed=83 count=7 class_name="about-veins" %}
+    {% brand_shape "leaf-frond-trio" color="var(--c-aqua-300)" class_name="about-shape about-leaf-right" %}
+    {% brand_shape "coral-branch" color="var(--c-coral-300)" class_name="about-shape about-coral-left" %}
+  </div>
+
+  <div class="about-inner">
+    {# --- what PyCon Latam is --- #}
+    <header class="about-heading">
+      <p class="about-eyebrow">{% t "about.title" %}</p>
+      <h1 class="about-title" id="{{ id }}-title">{% t "about.what.title" %}</h1>
+      <p class="about-lead">{% t "about.lead" %}</p>
+      <p class="about-text">{% t "about.what.intro.lead" %}<a class="about-link" href="{{ hotel_href }}">{{ event.venue.name }}</a>{% t "about.what.intro.rest" %}</p>
+    </header>
+
+    {% include "landing/glance.html" with tone="light" %}
+
+    <div class="about-split">
+      <div>
+        <p class="about-text">{% t "about.what.1" %}</p>
+        <p class="about-text">{% t "about.what.2" %}</p>
+      </div>
+      <p class="about-quote">{% t "about.what.3" %}</p>
+    </div>
+
+    {# --- the programme, on deep water --- #}
+    <section class="about-program" aria-labelledby="{{ id }}-happens">
+      <h2 class="about-deep-title" id="{{ id }}-happens">{% t "about.happens.title" %}</h2>
+      <div class="about-prose">
+        <p class="about-deep-text">{% t "about.happens.1" %}</p>
+        <p class="about-deep-text">{% t "about.happens.2" %}</p>
+        <p class="about-deep-text about-deep-strong">{% t "about.tracks.intro" %}</p>
+      </div>
+
+      <ol class="about-tracks">
+        {% for track in tracks %}
+        <li class="about-track">
+          <span class="about-track-number" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
+          <span class="about-track-title">{% t track.title %}</span>
+          <span class="about-track-text">{% t track.text %}</span>
+        </li>
+        {% endfor %}
+      </ol>
+
+      <p class="about-deep-text about-prose">{% t "about.happens.3" %}</p>
+    </section>
+
+    <div class="about-split">
+      <aside class="about-kids" aria-labelledby="{{ id }}-kids">
+        <h2 class="about-kids-title" id="{{ id }}-kids">{% t "about.kids.title" %}</h2>
+        <p class="about-kids-text">{% t "about.kids.lead" %}<a class="about-link" href="{{ event.kids_workshop_partner_url }}" target="_blank" rel="noopener noreferrer">{% t "about.kids.link" %}<span class="visually-hidden"> {% t "link.newTab" %}</span></a>{% t "about.kids.rest" %}</p>
+      </aside>
+      <p class="about-text">{% t "about.happens.4" %}</p>
+    </div>
+
+    {# --- dates, as calendar cards --- #}
+    <section aria-labelledby="{{ id }}-dates">
+      <h2 class="about-subtitle" id="{{ id }}-dates">{% t "about.dates.title" %}</h2>
+      <ol class="about-dates">
+        {% for date in dates %}
+        <li class="about-date">
+          <span class="about-calendar" aria-hidden="true">
+            <span class="about-calendar-day">{% t date.day %}</span>
+            <span class="about-calendar-month">{% t "about.date.month" %}</span>
+          </span>
+          <span class="about-date-body">
+            <span class="about-date-label">{% t date.label %}</span>
+            <span class="about-date-when">{% t date.when %}</span>
+            {% if date.note %}<span class="about-date-note">{% t date.note %}</span>{% endif %}
+          </span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    {# --- who attends --- #}
+    <section class="about-block" aria-labelledby="{{ id }}-who">
+      <h2 class="about-subtitle" id="{{ id }}-who">{% t "about.who.title" %}</h2>
+      <div class="about-block-body">
+        {% for key in who_paragraphs %}
+        <p class="about-text">{% t key %}</p>
+        {% endfor %}
+        <p class="about-text about-note">{% t "about.who.conduct.lead" %}<a class="about-link" href="{{ conduct_href }}">{% t "about.who.conduct.link" %}</a>{% t "about.who.conduct.rest" %}</p>
+      </div>
+    </section>
+
+    {# --- who makes it possible --- #}
+    <section class="about-block" aria-labelledby="{{ id }}-makers">
+      <h2 class="about-subtitle" id="{{ id }}-makers">{% t "about.makers.title" %}</h2>
+      <div class="about-block-body">
+        {% for key in makers_paragraphs %}
+        <p class="about-text">{% t key %}</p>
+        {% endfor %}
+        <div class="about-sponsor-card">
+          <p class="about-sponsor-text">{% t "about.makers.sponsor" %}</p>
+          {# No extra class: About.tsx passes `styles.sponsorLink`, which About.module.css never defines. #}
+          {% t "nav.becomeSponsor" as label %}
+          {% include "shell/button_link.html" with href=sponsor_href label=label only %}
+        </div>
+      </div>
+    </section>
+
+    {# --- closing and contact --- #}
+    <section class="about-contact" aria-labelledby="{{ id }}-contact">
+      <p class="about-closing">{% t "about.closing" %}</p>
+      <p class="about-signoff">{% t "about.signoff" %}</p>
+      <h2 class="about-contact-title" id="{{ id }}-contact">{% t "about.contact.title" %}</h2>
+      <p class="about-contact-text">{% t "about.contact.1" %}</p>
+      <p class="about-contact-text">{% t "about.contact.2" %}</p>
+      {% include "shell/button_link.html" with href="mailto:"|add:event.contact_email label=event.contact_email class_name="about-mail-link" only %}
+    </section>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

@@ -318,14 +318,29 @@ class HeroTests(IdIntegrityMixin):
         self.assertIn(">26 – 29 de agosto, 2027</span>", self.hero("es"))
 
 
+def unport_switcher(css: str) -> str:
+    """Undo the two changes `language-switcher.css` makes for link options."""
+    return css.replace("[aria-current='true']", "[aria-pressed='true']").replace(
+        " text-decoration: none;", "", 1
+    )
+
+
 class CssTests(SimpleTestCase):
-    """The hero CSS matches the compiled CSS Modules, renamed to Django classes."""
+    """Every stylesheet matches its compiled CSS Module, renamed to Django classes."""
 
     def test_css_matches_the_modules(self) -> None:
         for name, compiled in golden("css").items():
             with self.subTest(file=name):
-                ported = (CSS / name).read_text(encoding="utf-8")
-                self.assertEqual(strip_css(ported), strip_css(compiled))
+                ported = strip_css((CSS / name).read_text(encoding="utf-8"))
+                if name == "language-switcher.css":
+                    ported = unport_switcher(ported)
+                self.assertEqual(ported, strip_css(compiled))
+
+    def test_every_stylesheet_is_a_ported_module(self) -> None:
+        """No stale stylesheet survives a module being removed in React."""
+        verbatim = {"tokens.css", "global.css"}
+        on_disk = {path.name for path in CSS.glob("*.css")}
+        self.assertEqual(on_disk - verbatim, set(golden("css")))
 
     def test_every_decor_item_sets_its_own_width(self) -> None:
         """`.hero-decor-item`'s width is a fallback, not a size."""

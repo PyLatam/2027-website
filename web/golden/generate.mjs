@@ -19,7 +19,7 @@
  * It reads `legacy-react/` and writes only to `web/golden/`.
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -40,7 +40,47 @@ const CSS_MODULES = {
   'App.module.css': { prefix: 'app', root: null },
   'Footer.module.css': { prefix: 'footer', root: 'footer' },
   'LanguageSwitcher.module.css': { prefix: 'language-switcher', root: 'switcher' },
+  'SiteHeader.module.css': { prefix: 'site-header', root: 'header' },
+  'NavMenu.module.css': { prefix: 'nav-menu', root: 'menu' },
+  'EditionSwitcher.module.css': { prefix: 'edition-switcher', root: 'switcher' },
+  'ButtonLink.module.css': { prefix: 'button-link', root: 'button' },
+  'Venue.module.css': { prefix: 'venue', root: 'venue' },
+  'AboutTeaser.module.css': { prefix: 'about-teaser', root: 'about' },
+  'Glance.module.css': { prefix: 'glance', root: 'glance' },
+  'About.module.css': { prefix: 'about', root: 'about' },
+  'Hotel.module.css': { prefix: 'hotel', root: 'hotel' },
+  'Sponsor.module.css': { prefix: 'sponsor', root: 'sponsor' },
+  'CodeOfConduct.module.css': { prefix: 'conduct', root: 'conduct' },
 };
+
+/** Every CSS Module, compiled with the Django class names → its file in `web/static/css/`. */
+const CSS_FILES = [
+  ['hero.css', '/src/features/hero/Hero.module.css'],
+  ['hero-decor.css', '/src/features/hero/HeroDecor.module.css'],
+  ['app.css', '/src/app/App.module.css'],
+  ['footer.css', '/src/components/ui/Footer.module.css'],
+  ['language-switcher.css', '/src/components/ui/LanguageSwitcher.module.css'],
+  ['site-header.css', '/src/components/ui/SiteHeader.module.css'],
+  ['nav-menu.css', '/src/components/ui/NavMenu.module.css'],
+  ['edition-switcher.css', '/src/components/ui/EditionSwitcher.module.css'],
+  ['button-link.css', '/src/components/ui/ButtonLink.module.css'],
+  ['venue.css', '/src/features/venue/Venue.module.css'],
+  ['about-teaser.css', '/src/features/about/AboutTeaser.module.css'],
+  ['glance.css', '/src/features/about/Glance.module.css'],
+  ['about.css', '/src/features/about/About.module.css'],
+  ['hotel.css', '/src/features/hotel/Hotel.module.css'],
+  ['sponsor.css', '/src/features/sponsor/Sponsor.module.css'],
+  ['conduct.css', '/src/features/conduct/CodeOfConduct.module.css'],
+];
+
+/** Each page's root component, as its entry (`src/<entry>.tsx`) mounts it. */
+const PAGES = [
+  ['home', '/src/app/App.tsx', 'App'],
+  ['about', '/src/app/AboutApp.tsx', 'AboutApp'],
+  ['conduct', '/src/app/ConductApp.tsx', 'ConductApp'],
+  ['hotel', '/src/app/HotelApp.tsx', 'HotelApp'],
+  ['sponsor', '/src/app/SponsorApp.tsx', 'SponsorApp'],
+];
 
 const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
@@ -214,6 +254,23 @@ try {
     'SandCove/seed7': h(decor.SandCove, { seed: 7, className: 'sand' }),
     SeaRock: h(decor.SeaRock, { className: 'rock' }),
     Shoreline: h(decor.Shoreline, { className: 'shore' }),
+    LarimarVeins: h(decor.LarimarVeins, {}),
+    ...Object.fromEntries(
+      [
+        [29, undefined],
+        [41, 7],
+        [83, 7],
+        [53, 7],
+        [71, 5],
+        [67, 7],
+        [7, 7],
+        [1, 1],
+        [2027, 12],
+      ].map(([seed, count]) => [
+        `LarimarVeins/${seed}/${count ?? 9}`,
+        h(decor.LarimarVeins, { seed, count, className: 'veins' }),
+      ]),
+    ),
     HeroDecor: h(HeroDecor, {}),
     'Hero/es': withLocale('es', h(Hero, {})),
     'Hero/en': withLocale('en', h(Hero, {})),
@@ -234,16 +291,36 @@ try {
     ]),
   );
 
+  // Venue photos, served from `web/static/img/venue/`.
+  const photoDir = join(REACT_ROOT, 'src/assets/venue');
+  const photos = Object.fromEntries(
+    readdirSync(photoDir)
+      .filter((file) => file.endsWith('.jpg'))
+      .sort()
+      .map((file) => [
+        file,
+        createHash('sha256').update(readFileSync(join(photoDir, file))).digest('hex'),
+      ]),
+  );
+
   // ---------------------------------------------------------------------- css
-  // The hero's CSS Modules compiled with the Django class names (keyframes are
-  // scoped the same way). `web/static/css/hero*.css` must match these once
-  // comments and whitespace are normalised.
+  // Every CSS Module compiled with the Django class names (keyframes are scoped
+  // the same way). `web/static/css/<file>` must match these once comments and
+  // whitespace are normalised.
   const css = {};
-  for (const [file, path] of [
-    ['hero.css', '/src/features/hero/Hero.module.css'],
-    ['hero-decor.css', '/src/features/hero/HeroDecor.module.css'],
-  ]) {
+  for (const [file, path] of CSS_FILES) {
     css[file] = (await vite.ssrLoadModule(`${path}?inline`)).default;
+  }
+
+  // -------------------------------------------------------------------- pages
+  // Every page's whole tree (header, sections, footer) in both languages: what
+  // React renders into `#root`. The Django pages are compared against these.
+  const pages = {};
+  for (const [page, path, name] of PAGES) {
+    const Component = (await vite.ssrLoadModule(path))[name];
+    for (const locale of ['es', 'en']) {
+      pages[`${page}/${locale}`] = render(withLocale(locale, h(Component, {})));
+    }
   }
 
   const write = (name, data) =>
@@ -255,9 +332,13 @@ try {
   write('canopy.json', canopy);
   write('markup.json', { helpers: markupHelpers, components: markup });
   write('assets.json', assets);
+  write('photos.json', photos);
+  write('pages.json', pages);
+  write('dictionary.json', DICTIONARIES);
   console.log(
     `golden: ${finite.length} numbers, ${prng.length} seeds, ${ribbon.length} spines, ` +
-      `${canopy.length} canopies, ${Object.keys(markup).length} components, ${assetFiles.length} assets`,
+      `${canopy.length} canopies, ${Object.keys(markup).length} components, ${assetFiles.length} assets, ` +
+      `${Object.keys(css).length} stylesheets, ${Object.keys(pages).length} pages`,
   );
 } finally {
   await vite.close();

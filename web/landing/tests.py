@@ -44,8 +44,8 @@ class IndexViewTests(SimpleTestCase):
 
     def test_skip_link_targets_an_element_that_exists(self) -> None:
         html = self.client.get("/").content.decode()
-        self.assertIn('href="#content"', html)
-        self.assertEqual(html.count('id="content"'), 1)
+        self.assertIn('class="app-skip-link" href="#main"', html)
+        self.assertEqual(html.count('id="main"'), 1)
 
 
 class RememberedLocaleTests(SimpleTestCase):
@@ -108,10 +108,14 @@ class LanguageSwitcherTests(SimpleTestCase):
         en = self.options("en")
         self.assertIn('aria-label="Switch language to Español"', en[0])
 
-    def test_switcher_sits_in_the_toolbar(self) -> None:
+    def test_switcher_sits_in_the_header_in_its_dark_tone(self) -> None:
         self.assertContains(
-            self.client.get("/"), 'class="language-switcher app-toolbar" role="group"'
+            self.client.get("/"), 'class="language-switcher language-switcher-dark" role="group"'
         )
+
+    def test_switcher_keeps_the_page(self) -> None:
+        html = self.client.get("/hotel/", {"lang": "es"}).content.decode()
+        self.assertIn('href="?lang=en"', html)
 
 
 class FooterTests(SimpleTestCase):

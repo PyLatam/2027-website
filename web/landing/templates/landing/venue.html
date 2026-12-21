@@ -1,0 +1,38 @@
+{% load static site_i18n decor %}
+{% comment %}
+  Ported from legacy-react/src/features/venue/Venue.tsx; expects `id` and
+  `hotel_href`. Where the conference happens: a photo of the hotel beside a
+  card with its name, a line about it, and two ways on: the hotel page and
+  directions. Directions are a link to the map, not an embed.
+
+  The photo leads to the hotel page too. It duplicates the card's links, so it
+  stays out of the tab order and the accessibility tree.
+{% endcomment %}
+<section class="venue" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <div class="venue-decor" aria-hidden="true">
+    {% larimar_veins seed=41 count=7 class_name="venue-veins" %}
+    {% brand_shape "leaf-frond-01" color="var(--c-aqua-300)" class_name="venue-shape venue-leaf" %}
+    {% brand_shape "coral-staghorn" color="var(--c-coral-300)" class_name="venue-shape venue-coral" %}
+  </div>
+
+  <div class="venue-inner">
+    <h2 class="venue-title" id="{{ id }}-title">{% t "venue.title" %}</h2>
+
+    <a class="venue-figure" href="{{ hotel_href }}" tabindex="-1" aria-hidden="true">
+      <img class="venue-photo" src="{% static 'img/venue/hotel-aerial-sunset.jpg' %}" alt="" width="1024" height="683" loading="lazy" decoding="async" />
+    </a>
+
+    <article class="venue-card">
+      <h3 class="venue-name"><a class="venue-name-link" href="{{ hotel_href }}">{{ event.venue.name }}</a></h3>
+      <p class="venue-tagline">{% t "venue.tagline" %}</p>
+      <p class="venue-text">{% t "venue.body" %}</p>
+
+      <div class="venue-actions">
+        {% t "venue.hotelLink" as label %}
+        {% include "shell/button_link.html" with href=hotel_href label=label only %}
+        {% t "venue.directions" as label %}
+        {% include "shell/button_link.html" with href=event.venue.maps_url label=label variant="outline" external=True locale=locale only %}
+      </div>
+    </article>
+  </div>
+</section>

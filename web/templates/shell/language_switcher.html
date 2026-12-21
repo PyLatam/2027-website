@@ -4,11 +4,12 @@ Ported from legacy-react/src/components/ui/LanguageSwitcher.tsx. Plain links
 instead of buttons, so it works without JavaScript: each one reloads the page
 with `?lang=`, which the server remembers in a cookie. The current language is
 marked with `aria-current` (`aria-pressed` is only valid on buttons).
-Pass `class_name` to let the parent place it.
+Pass `class_name` to add classes; the header passes `language-switcher-dark`,
+React's `tone="dark"`.
 
 `spaceless` keeps the DOM React renders: no text nodes between the options.
 {% endcomment %}
-<div class="language-switcher {{ class_name }}" role="group" aria-label="{% t "lang.legend" %}">
+<div class="language-switcher{% if class_name %} {{ class_name }}{% endif %}" role="group" aria-label="{% t "lang.legend" %}">
   {% spaceless %}
   {% for option in language_options %}
   <a

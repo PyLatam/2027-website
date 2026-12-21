@@ -1,0 +1,18 @@
+{% load site_i18n decor %}
+{% comment %}
+  Ported from legacy-react/src/components/ui/EditionSwitcher.tsx. The year
+  chip beside the logo: it shows this edition and opens a plain list of years
+  that lead to the earlier editions' own sites. static/js/disclosure.js opens
+  and closes it.
+{% endcomment %}
+{% uid "editions" as panel_id %}
+{% t "editions.label" as label %}
+<div class="edition-switcher">
+  <button type="button" class="edition-switcher-chip" aria-expanded="false" aria-controls="{{ panel_id }}" data-disclosure><span class="visually-hidden">{{ label }}: </span>{{ event.year }}{% include "shell/chevron.svg" with class_name="edition-switcher-chevron" only %}</button>
+  <ul class="edition-switcher-list" id="{{ panel_id }}" hidden aria-label="{{ label }}">
+    <li><span class="edition-switcher-year edition-switcher-current" aria-current="page">{{ event.year }}</span></li>
+    {% for edition in past_editions %}
+    <li><a class="edition-switcher-year" href="{{ edition.href }}">{{ edition.year }}</a></li>
+    {% endfor %}
+  </ul>
+</div>

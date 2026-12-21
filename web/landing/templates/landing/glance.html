@@ -1,0 +1,16 @@
+{% load site_i18n %}
+{% comment %}
+  Ported from legacy-react/src/features/about/Glance.tsx: four tiles with a
+  big figure each, PyCon Latam 2027 at a glance. Figures stated in the
+  committee's documents, nothing derived. Include with `tone` ("deep" on the
+  dark ocean band, "light" on the pale ground) and optionally `compact` (two
+  columns at every width).
+{% endcomment %}
+<dl class="glance glance-{{ tone }}{% if compact %} glance-compact{% endif %}" aria-label="{% t "about.glance.label" %}">
+  {% for figure in glance_figures %}
+  <div class="glance-tile">
+    <dt class="glance-label">{% t figure.text %}</dt>
+    <dd class="glance-value">{% t figure.title %}</dd>
+  </div>
+  {% endfor %}
+</dl>

@@ -11,19 +11,24 @@ Both sites must already be running; this script only drives a browser at them:
     uv run --no-project --with playwright python -I golden/compare.py \\
         --django http://127.0.0.1:8001/ --out /tmp/parity
 
-For every viewport and language it loads both pages in a fresh browser context
-with the animation clock stopped, waits for the web fonts, freezes the
+For every page, viewport and language it loads both sites in a fresh browser
+context with the animation clock stopped, waits for the web fonts and every
+image (lazy images are switched to eager on both sides first), freezes the
 animations (finite ones jump to their end state, the infinite floats go back
 to rest) and then:
 
 - measures horizontal overflow;
-- compares the boxes of the hero, its inner column, the emblem, the <h1> and
-  each of its lines, every decor piece, the language switcher and the footer;
-- compares the visible text of the headline lines, switcher and footer;
-- measures the gap from the bottom of the dates line to the top of the surf
-  (negative means the surf starts above the dates line);
+- compares the boxes of the header, the language switcher, each section of
+  <main>, every heading, image, list item and paragraph in it, and the footer;
+  on the home page also the hero's inner column, emblem, <h1> lines and every
+  decor piece;
+- compares the visible text of the headings, switcher and footer copyright;
+- on the home page, measures the gap from the bottom of the dates line to the
+  top of the surf (negative means the surf starts above the dates line);
 - diffs the two full-page screenshots pixel by pixel and attributes every
   differing pixel to the smallest measured box that contains it.
+
+`--pages` limits the run to some pages (paths as served: "", "hotel/", …).
 
 Two things make the pixel diff exact rather than "close enough":
 
@@ -38,7 +43,13 @@ Two things make the pixel diff exact rather than "close enough":
   pixels. The text and markup are the same, so the merge removes noise, not a
   difference. `--keep-text-nodes` turns it off.
 
-With both, identical pages give identical screenshots, so the default pixel
+- Google Fonts is fetched once per run and replayed to every page. Google
+  sometimes answers the same stylesheet URL with a different Outfit build
+  (`fonts.gstatic.com/l/font?kit=…` instead of `/s/outfit/…`) whose advances
+  differ by hundredths of a pixel, which moved glyphs on a whole page. The
+  two sites now always get the same font bytes.
+
+With these, identical pages give identical screenshots, so the default pixel
 threshold is zero.
 
 The diff runs inside Chromium (canvas), so Playwright is the only dependency.
@@ -57,7 +68,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from playwright.sync_api import Browser, sync_playwright
+from playwright.sync_api import Browser, Route, sync_playwright
 
 # Width x height. The widths AGENTS.md promises plus common laptop sizes,
 # landscape phones and a short portrait phone.
@@ -76,6 +87,8 @@ VIEWPORTS: tuple[tuple[int, int], ...] = (
     (2560, 1440),
 )
 LANGS: tuple[str, ...] = ("es", "en")
+# Every page, by path under the site root (`legacy-react/vite.config.ts`).
+PAGES: tuple[str, ...] = ("", "acerca/", "conducta/", "hotel/", "patrocinio/")
 
 # A box may differ by this much (CSS px) before it counts as a mismatch.
 BOX_TOLERANCE = 0.5
@@ -91,6 +104,16 @@ HEADLINE_LINES = ("eyebrow", "lead", "city", "country", "dates")
 # Classes that say how a decor piece moves, not which piece it is.
 GENERIC_CLASSES = {"item", "float", "float-slow"}
 
+# Lazy images load only near the viewport, so a full-page screenshot would
+# catch them half loaded. Both sites get every image eagerly and decoded.
+IMAGES_JS = """
+async () => {
+  const images = [...document.images];
+  for (const img of images) img.loading = 'eager';
+  await Promise.all(images.map((img) => img.decode().catch(() => undefined)));
+}
+"""
+
 FREEZE_JS = """
 () => {
   for (const animation of document.getAnimations()) {
@@ -103,6 +126,8 @@ FREEZE_JS = """
 
 # Structural selectors only: React's CSS Module class names are hashed, so the
 # two DOMs are matched by shape (ids, tags, aria-hidden, order), not by class.
+# The two DOMs are the same element for element (`core.test_pages`), so the
+# n-th heading or image is the same one on both sites.
 MEASURE_JS = """
 () => {
   const box = (el) => {
@@ -111,36 +136,47 @@ MEASURE_JS = """
   };
   const text = (el) => el.textContent.replace(/\\s+/g, ' ').trim();
   const doc = document.documentElement;
-  const hero = document.getElementById('content');
-  const decor = hero.querySelector(':scope > [aria-hidden="true"]');
-  const inner = hero.querySelector(':scope > :not([aria-hidden="true"])');
-  const h1 = hero.querySelector('h1');
-  const lines = [...h1.querySelectorAll(':scope > span[aria-hidden="true"]')];
   const main = document.querySelector('main');
-  const switcher = main.previousElementSibling;
-  const footer = document.querySelector('footer');
-  const copyright = footer.querySelector('span');
-  const social = footer.querySelector('ul');
+  const header = main.previousElementSibling;
+  const footer = main.nextElementSibling;
+  const switcher = header.querySelector('[role="group"]');
+  const copyright = footer.lastElementChild;
 
   const boxes = [
-    { name: 'hero', box: box(hero) },
-    { name: 'hero-inner', box: box(inner) },
-    { name: 'emblem', box: box(inner.querySelector(':scope > svg')) },
-    { name: 'h1', box: box(h1) },
-    ...lines.map((el, i) => ({ name: `line-${i}`, box: box(el), text: text(el) })),
-    ...[...decor.children].map((el, i) => ({
-      name: `decor-${i}`, cls: el.getAttribute('class') ?? '', box: box(el),
-    })),
+    { name: 'header', box: box(header) },
     { name: 'switcher', box: box(switcher), text: text(switcher) },
+    ...[...main.children].map((el, i) => ({ name: `section-${i}`, box: box(el) })),
+    ...[...main.querySelectorAll('h1, h2, h3')].map((el, i) => ({
+      name: `heading-${i}`, box: box(el), text: text(el),
+    })),
+    ...[...main.querySelectorAll('img')].map((el, i) => ({ name: `img-${i}`, box: box(el) })),
+    ...[...main.querySelectorAll('p, li, dl, address')].map((el, i) => ({
+      name: `block-${i}`, box: box(el),
+    })),
     { name: 'footer', box: box(footer) },
     { name: 'footer-copyright', box: box(copyright), text: text(copyright) },
-    { name: 'footer-social', box: box(social) },
   ];
 
-  const surf = [...decor.querySelectorAll('[data-wide-bands], [data-compact-bands]')]
-    .filter((g) => getComputedStyle(g).display !== 'none')
-    .map((g) => g.getBoundingClientRect().top);
-  const datesBottom = lines[lines.length - 1].getBoundingClientRect().bottom;
+  // The home page's hero: the headline lines, the scene and the surf gap.
+  const hero = document.getElementById('content');
+  let surfGap = null;
+  if (hero && hero.querySelector('h1')) {
+    const decor = hero.querySelector(':scope > [aria-hidden="true"]');
+    const inner = hero.querySelector(':scope > :not([aria-hidden="true"])');
+    const lines = [...hero.querySelectorAll('h1 > span[aria-hidden="true"]')];
+    boxes.push(
+      { name: 'hero-inner', box: box(inner) },
+      { name: 'emblem', box: box(inner.querySelector(':scope > svg')) },
+      ...lines.map((el, i) => ({ name: `line-${i}`, box: box(el), text: text(el) })),
+      ...[...decor.children].map((el, i) => ({
+        name: `decor-${i}`, cls: el.getAttribute('class') ?? '', box: box(el),
+      })),
+    );
+    const surf = [...decor.querySelectorAll('[data-wide-bands], [data-compact-bands]')]
+      .filter((g) => getComputedStyle(g).display !== 'none')
+      .map((g) => g.getBoundingClientRect().top);
+    surfGap = Math.min(...surf) - lines[lines.length - 1].getBoundingClientRect().bottom;
+  }
 
   const fonts = new Set(
     [...document.fonts].filter((f) => f.status === 'loaded')
@@ -150,7 +186,7 @@ MEASURE_JS = """
   return {
     overflowX: Math.max(doc.scrollWidth, document.body.scrollWidth) - doc.clientWidth,
     pageHeight: doc.scrollHeight,
-    surfGap: Math.min(...surf) - datesBottom,
+    surfGap,
     fonts: [...fonts].sort(),
     boxes,
   };
@@ -264,6 +300,19 @@ def decor_label(classes: str) -> str:
     return " ".join(names)
 
 
+# url → (status, headers, body) of every Google Fonts response, for the run.
+_FONT_CACHE: dict[str, tuple[int, dict[str, str], bytes]] = {}
+
+
+def _serve_fonts(route: Route) -> None:
+    url = route.request.url
+    if url not in _FONT_CACHE:
+        response = route.fetch()
+        _FONT_CACHE[url] = (response.status, response.headers, response.body())
+    status, headers, body = _FONT_CACHE[url]
+    route.fulfill(status=status, headers=headers, body=body)
+
+
 def capture(
     browser: Browser, url: str, width: int, height: int, merge_text: bool = True
 ) -> tuple[dict[str, Any], bytes]:
@@ -274,6 +323,7 @@ def capture(
         reduced_motion="no-preference",
     )
     try:
+        context.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), _serve_fonts)
         page = context.new_page()
         # Stop the animation clock before the page loads. Pieces with
         # `will-change: transform` are rasterised as layers; if they sway while
@@ -283,8 +333,9 @@ def capture(
         cdp.send("Animation.enable")
         cdp.send("Animation.setPlaybackRate", {"playbackRate": 0})
         page.goto(url, wait_until="networkidle")
-        page.wait_for_selector("#content h1")
+        page.wait_for_selector("main")
         page.evaluate("document.fonts.ready.then(() => undefined)")
+        page.evaluate(IMAGES_JS)
         page.evaluate(FREEZE_JS)
         if merge_text:
             page.evaluate("document.body.normalize()")
@@ -299,6 +350,14 @@ def capture(
 
 def with_lang(url: str, lang: str) -> str:
     return f"{url}{'&' if '?' in url else '?'}lang={lang}"
+
+
+def page_url(root: str, path: str) -> str:
+    return f"{root.rstrip('/')}/{path}"
+
+
+def page_name(path: str) -> str:
+    return path.strip("/") or "home"
 
 
 def compare_boxes(react: dict[str, Any], django: dict[str, Any]) -> list[dict[str, Any]]:
@@ -360,6 +419,9 @@ def main() -> int:
     )
     parser.add_argument("--langs", nargs="*", default=list(LANGS))
     parser.add_argument(
+        "--pages", nargs="*", default=list(PAGES), help='Paths such as "" or "hotel/"'
+    )
+    parser.add_argument(
         "--max-diff",
         type=float,
         default=MAX_DIFF_RATIO,
@@ -384,67 +446,82 @@ def main() -> int:
             launch["executable_path"] = args.chromium
         browser = pw.chromium.launch(**launch)
         canvas = browser.new_page()
-        for width, height in viewports:
-            for lang in args.langs:
-                case = f"{width}x{height}-{lang}"
-                react, react_png = capture(
-                    browser, with_lang(args.react, lang), width, height, merge_text
-                )
-                django, django_png = capture(
-                    browser, with_lang(args.django, lang), width, height, merge_text
-                )
-                diff = canvas.evaluate(
-                    DIFF_JS,
-                    {
-                        "a": base64.b64encode(react_png).decode(),
-                        "b": base64.b64encode(django_png).decode(),
-                        "regions": region_list(django),
-                        "strongDelta": STRONG_DELTA,
-                    },
-                )
-                (args.out / f"{case}-react.png").write_bytes(react_png)
-                (args.out / f"{case}-django.png").write_bytes(django_png)
-                (args.out / f"{case}-diff.png").write_bytes(base64.b64decode(diff.pop("diffPng")))
-                (args.out / f"{case}-side.png").write_bytes(base64.b64decode(diff.pop("sidePng")))
+        cases = [
+            (path, viewport, lang)
+            for path in args.pages
+            for viewport in viewports
+            for lang in args.langs
+        ]
+        for path, (width, height), lang in cases:
+            case = f"{page_name(path)}-{width}x{height}-{lang}"
+            react, react_png = capture(
+                browser, with_lang(page_url(args.react, path), lang), width, height, merge_text
+            )
+            django, django_png = capture(
+                browser,
+                with_lang(page_url(args.django, path), lang),
+                width,
+                height,
+                merge_text,
+            )
+            diff = canvas.evaluate(
+                DIFF_JS,
+                {
+                    "a": base64.b64encode(react_png).decode(),
+                    "b": base64.b64encode(django_png).decode(),
+                    "regions": region_list(django),
+                    "strongDelta": STRONG_DELTA,
+                },
+            )
+            (args.out / f"{case}-react.png").write_bytes(react_png)
+            (args.out / f"{case}-django.png").write_bytes(django_png)
+            (args.out / f"{case}-diff.png").write_bytes(base64.b64decode(diff.pop("diffPng")))
+            (args.out / f"{case}-side.png").write_bytes(base64.b64decode(diff.pop("sidePng")))
 
-                problems = compare_boxes(react, django)
-                ratio = diff["any"] / (diff["width"] * diff["height"])
-                checks = {
-                    "overflow": react["overflowX"] == 0 and django["overflowX"] == 0,
-                    "boxes": not problems,
-                    "surf gap": abs(react["surfGap"] - django["surfGap"]) <= BOX_TOLERANCE,
-                    "page size": diff["sizes"][0] == diff["sizes"][1],
-                    "fonts": react["fonts"] == django["fonts"],
-                    "pixels": ratio <= args.max_diff,
+            problems = compare_boxes(react, django)
+            ratio = diff["any"] / (diff["width"] * diff["height"])
+            checks = {
+                "overflow": react["overflowX"] == 0 and django["overflowX"] == 0,
+                "boxes": not problems,
+                "surf gap": react["surfGap"] == django["surfGap"]
+                or abs(react["surfGap"] - django["surfGap"]) <= BOX_TOLERANCE,
+                "page size": diff["sizes"][0] == diff["sizes"][1],
+                "fonts": react["fonts"] == django["fonts"],
+                "pixels": ratio <= args.max_diff,
+            }
+            ok = all(checks.values())
+            failed |= not ok
+            report.append(
+                {
+                    "case": case,
+                    "ok": ok,
+                    "checks": checks,
+                    "overflowX": [react["overflowX"], django["overflowX"]],
+                    "surfGap": [react["surfGap"], django["surfGap"]],
+                    "fonts": [react["fonts"], django["fonts"]],
+                    "problems": problems,
+                    "pixels": {**diff, "ratio": ratio},
                 }
-                ok = all(checks.values())
-                failed |= not ok
-                report.append(
-                    {
-                        "case": case,
-                        "ok": ok,
-                        "checks": checks,
-                        "overflowX": [react["overflowX"], django["overflowX"]],
-                        "surfGap": [react["surfGap"], django["surfGap"]],
-                        "fonts": [react["fonts"], django["fonts"]],
-                        "problems": problems,
-                        "pixels": {**diff, "ratio": ratio},
-                    }
-                )
-                regions = ", ".join(
-                    f"{name} {n}/{s}"
-                    for name, (n, s) in sorted(diff["regions"].items(), key=lambda kv: -kv[1][0])
-                )
-                print(
-                    f"{'ok  ' if ok else 'FAIL'} {case:<14}"
-                    f" overflow {react['overflowX']}/{django['overflowX']}"
-                    f"  boxes {len(problems)} off"
-                    f"  surf gap {react['surfGap']:.1f}/{django['surfGap']:.1f}"
-                    f"  pixels {diff['any']} ({ratio:.4%}), strong {diff['strong']},"
-                    f" max delta {diff['maxDelta']}"
-                    + (f"  [{regions}]" if regions else "")
-                    + "".join(f"\n       ! {name}" for name, good in checks.items() if not good)
-                )
+            )
+            regions = ", ".join(
+                f"{name} {n}/{s}"
+                for name, (n, s) in sorted(diff["regions"].items(), key=lambda kv: -kv[1][0])
+            )
+            surf = (
+                f"  surf gap {react['surfGap']:.1f}/{django['surfGap']:.1f}"
+                if react["surfGap"] is not None and django["surfGap"] is not None
+                else ""
+            )
+            print(
+                f"{'ok  ' if ok else 'FAIL'} {case:<26}"
+                f" overflow {react['overflowX']}/{django['overflowX']}"
+                f"  boxes {len(problems)} off"
+                + surf
+                + f"  pixels {diff['any']} ({ratio:.4%}), strong {diff['strong']},"
+                f" max delta {diff['maxDelta']}"
+                + (f"  [{regions}]" if regions else "")
+                + "".join(f"\n       ! {name}" for name, good in checks.items() if not good)
+            )
         browser.close()
 
     (args.out / "report.json").write_text(json.dumps(report, indent=2))
