@@ -17,6 +17,7 @@ from core.locales import LOCALES, OG_LOCALES, Locale
 from core.navigation import PAGE_PATH, Page, layout_context, page_href
 from core.seo import event_json_ld
 from landing.copy import COPY
+from landing.hero_scene import scene_context
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,7 +41,7 @@ HEADS: dict[Page, PageHead] = {
 }
 
 
-def _render(request: HttpRequest, page: Page, template: str) -> HttpResponse:
+def _render(request: HttpRequest, page: Page, template: str, **extra: object) -> HttpResponse:
     locale: Locale = request.locale  # type: ignore[attr-defined]
     head = HEADS[page]
     context = {
@@ -62,12 +63,13 @@ def _render(request: HttpRequest, page: Page, template: str) -> HttpResponse:
         # The hotel's own site and gallery, in the visitor's language.
         "website_url": EVENT.venue.website_url[locale],
         "gallery_url": EVENT.venue.gallery_url[locale],
+        **extra,
     }
     return render(request, template, context)
 
 
 def index(request: HttpRequest) -> HttpResponse:
-    return _render(request, "home", "landing/index.html")
+    return _render(request, "home", "landing/index.html", **scene_context())
 
 
 def about(request: HttpRequest) -> HttpResponse:

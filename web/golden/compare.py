@@ -43,6 +43,14 @@ Two things make the pixel diff exact rather than "close enough":
   pixels. The text and markup are the same, so the merge removes noise, not a
   difference. `--keep-text-nodes` turns it off.
 
+- The painted hero's shader reads `performance.now()`, pinned to 0 before
+  either page loads, so its canvas shows the same instant on both sites; the
+  capture waits until the canvas has drawn (`data-ready`). One noise source
+  remains: the full-page screenshot resizes the viewport, which resizes and
+  clears the canvas, and on portrait phones the shot can land before the
+  next frame. A page diffed against itself then shows a few percent of
+  scattered pixels inside the hero only; compare the canvas alone
+  (`locator('#content canvas').screenshot()`) to settle it.
 - Google Fonts is fetched once per run and replayed to every page. Google
   sometimes answers the same stylesheet URL with a different Outfit build
   (`fonts.gstatic.com/l/font?kit=…` instead of `/s/outfit/…`) whose advances
@@ -114,6 +122,19 @@ async () => {
 }
 """
 
+# The painted hero's shader draws from `performance.now()`. Pinned, every frame
+# is the scene at t = 0, so the canvas is the same picture on both sites.
+CLOCK_JS = "performance.now = () => 0;"
+
+# The painted hero's canvas fades in once its first frame is drawn.
+SCENE_READY_JS = """
+() => {
+  const canvas = document.querySelector('#content canvas');
+  if (!canvas || matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  return canvas.hasAttribute('data-ready');
+}
+"""
+
 FREEZE_JS = """
 () => {
   for (const animation of document.getAnimations()) {
@@ -168,14 +189,21 @@ MEASURE_JS = """
       { name: 'hero-inner', box: box(inner) },
       { name: 'emblem', box: box(inner.querySelector(':scope > svg')) },
       ...lines.map((el, i) => ({ name: `line-${i}`, box: box(el), text: text(el) })),
-      ...[...decor.children].map((el, i) => ({
+      // Django wraps the scene's still in a <picture> to choose its variant;
+      // measure the <img> inside, which is what React renders.
+      ...[...decor.querySelectorAll(':scope > *, :scope > picture > img')]
+        .filter((el) => el.tagName !== 'PICTURE')
+        .map((el, i) => ({
         name: `decor-${i}`, cls: el.getAttribute('class') ?? '', box: box(el),
       })),
     );
     const surf = [...decor.querySelectorAll('[data-wide-bands], [data-compact-bands]')]
       .filter((g) => getComputedStyle(g).display !== 'none')
       .map((g) => g.getBoundingClientRect().top);
-    surfGap = Math.min(...surf) - lines[lines.length - 1].getBoundingClientRect().bottom;
+    // Only the vector scene has a surf; the painted ones carry it in the art.
+    if (surf.length) {
+      surfGap = Math.min(...surf) - lines[lines.length - 1].getBoundingClientRect().bottom;
+    }
   }
 
   const fonts = new Set(
@@ -287,6 +315,7 @@ def decor_label(classes: str) -> str:
 
     React: `_leafTopLeft_x1y2 _float_a3b4`; Django:
     `hero-decor-leaf-top-left hero-decor-float`. Both give `leaf-top-left`.
+    The painted scene's pieces likewise (`hero-scene-veil` → `veil`).
     """
     names = []
     for token in classes.split():
@@ -294,7 +323,9 @@ def decor_label(classes: str) -> str:
         if module:
             name = re.sub(r"(?<!^)([A-Z])", r"-\1", module.group(1)).lower()
         else:
-            name = token.removeprefix("hero-decor-").removeprefix("hero-")
+            name = token
+            for prefix in ("hero-decor-", "hero-scene-", "hero-foreground-", "hero-"):
+                name = name.removeprefix(prefix)
         if name not in GENERIC_CLASSES:
             names.append(name)
     return " ".join(names)
@@ -325,6 +356,7 @@ def capture(
     try:
         context.route(re.compile(r"^https://fonts\.(googleapis|gstatic)\.com/"), _serve_fonts)
         page = context.new_page()
+        page.add_init_script(CLOCK_JS)
         # Stop the animation clock before the page loads. Pieces with
         # `will-change: transform` are rasterised as layers; if they sway while
         # loading, their final raster depends on timing and the same page can
@@ -336,6 +368,10 @@ def capture(
         page.wait_for_selector("main")
         page.evaluate("document.fonts.ready.then(() => undefined)")
         page.evaluate(IMAGES_JS)
+        page.wait_for_function(SCENE_READY_JS, timeout=20_000)
+        # Two frames, so the canvas's fade-in transition exists before the
+        # freeze finishes it; frozen any earlier, it would stay transparent.
+        page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
         page.evaluate(FREEZE_JS)
         if merge_text:
             page.evaluate("document.body.normalize()")

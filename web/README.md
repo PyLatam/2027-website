@@ -58,14 +58,17 @@ uv run ruff format --check . && uv run ruff check . && uv run python manage.py c
 | `core/templatetags/decor.py` | `useId` + JSX              | `{% brand_shape %}`, `{% palm_tree %}`, …; one uid per instance |
 | `landing/views.py`       | `src/*.tsx` + `*/index.html`   | One view per page, with its head                    |
 | `landing/copy.py`        | key lists in the components    | Which dictionary keys each section loops over       |
+| `landing/hero_scene.py`  | `features/hero/scenes.ts`      | The live hero backdrop (`poster`): numbers, files, tone |
 | `landing/templates/`     | `app/`, `features/`            | `site_layout.html` and one template per page/section |
 | `golden/`                | the TypeScript itself          | `generate.mjs` + the JSON the tests compare against (scene, CSS, dictionary, every page); `compare.py` (visual parity) |
 | `templates/base.html`    | `index.html`                   | Document `<head>`                                   |
 | `templates/shell/`       | `components/ui/`               | Header, menus, edition chip, button link, switcher, footer |
 | `templates/icons/`       | `components/ui/SocialIcons.tsx` | Social icon SVGs, path data verbatim               |
 | `static/css/`            | `styles/`, `*.module.css`      | `tokens.css`/`global.css` verbatim; one file per CSS Module, generated, `prefix-*` classes |
-| `static/js/disclosure.js` | `ui/useDisclosure.ts`         | Opens and closes the header menus (the only script) |
+| `static/js/disclosure.js` | `ui/useDisclosure.ts`         | Opens and closes the header menus                   |
+| `static/js/hero-scene.js` | `features/hero/HeroScene.tsx` + shaders | Draws the hero's night scene in WebGL; the still shows without it |
 | `static/img/venue/`      | `assets/venue/`                | Venue photos, byte-identical copies                 |
+| `static/img/hero/`       | `assets/hero/poster*/`         | The live scene's files, byte-identical copies       |
 
 The scene must stay identical to React's. After changing a generator or a
 decor component in either site, regenerate the golden files from the repo

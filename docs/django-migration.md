@@ -221,7 +221,8 @@ once the Django site reaches parity and takes over production.
     between tags, as React renders none, but leaves `<svg>` artwork verbatim.
   - The menus open and close with `static/js/disclosure.js`, a port of
     `useDisclosure` (Escape returns focus, a press outside closes). It is
-    the site's only JavaScript; without it, the footer lists every link.
+    the site's only JavaScript (until Phase 4c's hero scene); without it,
+    the footer lists every link.
   - Classes React names but never defines (`styles.column`, `styles.block`,
     `styles.locationMain`, `styles.sponsorLink`) render no class in React, so
     the templates leave them out too.
@@ -239,6 +240,41 @@ once the Django site reaches parity and takes over production.
     language switcher ends 1.08 px past the viewport (1 px of horizontal
     overflow), on every page and on both sites. It is a React layout issue,
     not a port difference; fixing it means changing both sites.
+- **Phase 4c — done (2026-12-21).** The night hero (PR #8). React's hero now
+  sits on a painted backdrop picked by `ACTIVE_SCENE` in `scenes.ts`. The
+  live one is `poster`, a flat screen-print night drawn by a WebGL shader
+  (`nightShader.ts`) with the designer's fronds in front (`HeroForeground`).
+  The home page turns dark with it (`data-tone="dark"` on the hero and the
+  venue band).
+  - Only the live scene is ported (`landing/hero_scene.py`, files in
+    `static/img/hero/`). The `svg`, `day` and `night` scenes stay in React
+    only. The vector scene's template (`hero_decor.html`) is kept, off the
+    page, and still tested against `HeroDecor`. If the committee flips the
+    switch, port that scene and regenerate the golden.
+  - `static/js/hero-scene.js` ports `startScene` for night scenes and
+    carries both shaders verbatim. `generate.mjs` now writes `hero.json`
+    (the live scene's numbers, file hashes and shaders), and
+    `landing.test_hero` checks all three.
+  - **One deliberate markup difference.** React picks the portrait variant
+    in the browser before its first render; a server cannot. Django wraps
+    the still in a `<picture>` with the same media query, so only one
+    variant still downloads, and hands the numbers to the script in
+    `data-scene`. The script sets the portrait crop (`object-position`) and
+    restarts the shader on a fresh canvas when the screen turns.
+    `core.test_pages` ignores `<picture>`, `<source>` and `data-scene`.
+    `generate.mjs` renders React as a landscape screen (a stub `window`,
+    present only while rendering).
+  - **Visual result:** `compare.py` pins `performance.now()` to 0 so the
+    shader draws the same instant on both sites, and waits for the canvas's
+    first frame. Of the 120 cases, 117 have zero differing pixels. The hero
+    canvas alone is byte-identical on both sites at every size tried
+    (320–1440, both languages, repeated loads). The 3 exceptions are
+    portrait phones (`320x568-en`, `375x667-es`, `390x844-en`), and the
+    cause is the capture, not the port. A full-page screenshot resizes the
+    viewport, which resizes and clears the canvas, and the shot can land
+    before the next frame is drawn. Django against itself shows the same
+    noise.
+  - The 320 px English overflow above is now 2 px, still on both sites.
 - **Phase 5 — next.** Cut-over and cleanup. Hosting is decided (Fly.io; see
   the decision log), so the work is a `Dockerfile` and `fly.toml` for `web/`,
   backups, a test deploy, then the DNS switch and the cleanup.

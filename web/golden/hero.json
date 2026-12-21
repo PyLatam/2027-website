@@ -1,0 +1,81 @@
+{
+ "active": "poster",
+ "tone": "dark",
+ "portraitQuery": "(max-aspect-ratio: 4/5)",
+ "set": {
+  "tone": "dark",
+  "foreground": true,
+  "landscape": {
+   "kind": "night",
+   "poster": {
+    "file": "poster/poster.webp",
+    "sha256": "c483f2ac579e3122f4cc405364e3968d1a4c5f8b0a4bcb424988b14f3a062393"
+   },
+   "masks": {
+    "file": "poster/masks.png",
+    "sha256": "67c03bdb39119847071d3406f23b95b2a34b1462550074844d0223faf1ef005b"
+   },
+   "light": {
+    "file": "poster/light.png",
+    "sha256": "f8299e695f9b5fd4f22a8aec226f0fd01f98a67784131da7cf24ca77f233d1fc"
+   },
+   "clouds": {
+    "file": "poster/clouds.png",
+    "sha256": "07cfa50de5721412393e0f4140f92702436638533e5b7875640fa0990c75dbb6"
+   },
+   "width": 1536,
+   "height": 1024,
+   "horizon": 0.6523,
+   "focusX": 0.3,
+   "moon": {
+    "x": 0.1281,
+    "y": 0.5609,
+    "r": 0.0605
+   },
+   "cloudBand": {
+    "top": 0.457,
+    "height": 0.0703
+   },
+   "cloudRepeat": 1,
+   "realism": 0
+  },
+  "portrait": {
+   "kind": "night",
+   "poster": {
+    "file": "poster-portrait/poster.webp",
+    "sha256": "d13482cbfbbd2380510f88429799c98bf5787263ed134dbdf6b7ef958050c89c"
+   },
+   "masks": {
+    "file": "poster-portrait/masks.png",
+    "sha256": "2ccbad3a074ceeb1fdb1a198ac5407ea14bef863f391ff4c792e5fb1896f2fb0"
+   },
+   "light": {
+    "file": "poster-portrait/light.png",
+    "sha256": "6ee880f76778c5139187fc7dde2a86e93935b0464030d0bbfa5f73c171315da5"
+   },
+   "clouds": {
+    "file": "poster/clouds.png",
+    "sha256": "07cfa50de5721412393e0f4140f92702436638533e5b7875640fa0990c75dbb6"
+   },
+   "width": 941,
+   "height": 1672,
+   "horizon": 0.5993,
+   "focusX": 0.5,
+   "moon": {
+    "x": 0.7634,
+    "y": 0.1264,
+    "r": 0.023
+   },
+   "cloudBand": {
+    "top": 0.552,
+    "height": 0.0431
+   },
+   "cloudRepeat": 0.6126,
+   "realism": 0
+  }
+ },
+ "shaders": {
+  "vertex": "\nattribute vec2 aPosition;\nvoid main() {\n  gl_Position = vec4(aPosition, 0.0, 1.0);\n}\n",
+  "night": "\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n\nuniform sampler2D uScene;\nuniform sampler2D uMasks;\nuniform sampler2D uLight;\nuniform sampler2D uClouds;\nuniform vec2 uView;       // drawing-buffer size, px\nuniform vec2 uImage;      // source size, px\nuniform float uFocusX;    // horizontal crop anchor, 0 (left) to 1 (right)\nuniform float uTime;      // seconds\nuniform float uHorizon;   // 0 (top) to 1 (bottom)\nuniform vec3 uMoon;       // centre x, y (0-1) and radius (fraction of height)\nuniform vec2 uCloudBand;  // top and height of the cloud strip (0-1)\nuniform vec3 uPeriods;    // palm sway, cloud crossing, star twinkle (s)\nuniform float uSurf;      // 1: a still, move the surf; 0: a video, it moves\nuniform float uSurfPeriod; // surf running up the sand (s)\nuniform float uCloudRepeat; // strip widths across the image (1 = one)\nuniform float uRealism;   // 1 painted (glow, glints), 0 flat poster\n\nconst float TAU = 6.2831853;\nconst vec3 MOONLIGHT = vec3(1.0, 0.88, 0.66);\nconst vec3 LAMPLIGHT = vec3(1.0, 0.74, 0.42);\n\n// 0 on the moon's disc, 1 outside it: the rings sit around the moon.\nfloat outsideDisc(float dist) {\n  return smoothstep(0.98, 1.02, dist);\n}\n\nfloat hash(vec2 p) {\n  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);\n}\n\nfloat noise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  vec2 u = f * f * (3.0 - 2.0 * f);\n  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),\n             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);\n}\n\n// The cloud layer at a point of the image: it slides one full width per\n// crossing period, wobbles with slow noise so the shapes billow, and swells\n// gently upwards from its base so the clouds seem to grow and settle.\nvec4 cloudAt(vec2 uv) {\n  if (uCloudBand.y <= 0.0) return vec4(0.0);  // a scene without clouds\n  float y = (uv.y - uCloudBand.x) / uCloudBand.y;\n  if (uv.y >= uHorizon || y < -0.25 || y > 1.0) return vec4(0.0);\n  float slide = uTime / uPeriods.y;\n  vec2 q = vec2(uv.x * 5.0 - slide * 9.0, y * 2.5 + uTime * 0.02);\n  float swell = 1.0 + 0.07 * sin(TAU * uTime / (uPeriods.y * 0.21) + uv.x * 4.0);\n  y = 1.0 - (1.0 - y) / swell;\n  // Painted clouds billow freely; flat ones keep their hard outline and\n  // only breathe a little.\n  float wobble = 0.25 + 0.75 * uRealism;\n  y += (noise(q * 1.7 + 11.0) - 0.5) * 0.10 * wobble;\n  float x = fract(uv.x * uCloudRepeat - slide + (noise(q) - 0.5) * 0.010 * wobble);\n  if (y < 0.0 || y > 1.0) return vec4(0.0);\n  return texture2D(uClouds, vec2(x, y));\n}\n\nvoid main() {\n  vec2 frag = vec2(gl_FragCoord.x, uView.y - gl_FragCoord.y);\n  float scale = max(uView.x / uImage.x, uView.y / uImage.y);\n  vec2 drawn = uImage * scale;\n  vec2 offset = vec2((uView.x - drawn.x) * uFocusX, uView.y - drawn.y);\n  vec2 uv = (frag - offset) / drawn;\n  vec2 px = 1.0 / uImage;\n\n  // --- wind in the palms ------------------------------------------------\n  vec3 m = texture2D(uMasks, uv).rgb;\n  float side = step(0.5, uv.x);\n  float push = sin(TAU * uTime / uPeriods.x + side * 0.6);\n  float gust = 0.5 + 0.5 * sin(TAU * uTime / (uPeriods.x * 3.1));\n  float flutter = sin(TAU * uTime / (uPeriods.x * 0.23) + uv.y * 38.0 + uv.x * 21.0);\n  vec2 d = vec2(m.r * (6.0 * push * (0.6 + 0.4 * gust) + 2.0 * flutter),\n                m.r * cos(TAU * uTime / (uPeriods.x * 0.31) + uv.x * 30.0));\n  // Flat artwork: the moon's path of gold dashes wobbles sideways.\n  float flatArt = 1.0 - uRealism;\n  d.x += m.b * flatArt * 4.0 * sin(TAU * uTime / (uPeriods.z * 0.9) + uv.y * 260.0);\n\n  // Surf, for a still: the foam runs up the sand and back, the swell\n  // travelling along the shore.\n  if (uSurf > 0.5) {\n    float surf = texture2D(uLight, uv).b;\n    float run = sin(TAU * uTime / uSurfPeriod - uv.x * 3.5);\n    d.y -= surf * 6.0 * run;\n    d.x += surf * 2.4 * run;\n  }\n  vec2 at = clamp(uv - d * px, px * 0.5, 1.0 - px * 0.5);\n\n  vec3 colour = texture2D(uScene, at).rgb;\n  vec3 light = texture2D(uLight, at).rgb;\n  vec3 mm = texture2D(uMasks, at).rgb;\n  float open = 1.0 - light.r;  // 0 where a palm or building stands in front\n\n  // --- moon -------------------------------------------------------------\n  vec2 toMoon = (uv - uMoon.xy) * uImage / (uMoon.z * uImage.y);\n  float moonDist = length(toMoon);                   // in moon radii\n  float cover = cloudAt(uMoon.xy).a;                 // how hidden the moon is\n\n  // --- twinkle: stars only, gently, each on its own phase -----------------\n  // Windows on the far shore share the mask but sit at the horizon; real\n  // windows do not flicker, so the effect stops well above them.\n  float h = hash(floor(uv * uImage / 5.0));\n  float tw = 0.5 + 0.5 * sin(TAU * uTime / (uPeriods.z * (0.7 + 0.8 * h)) + h * TAU);\n  float highSky = 1.0 - smoothstep(uHorizon - 0.16, uHorizon - 0.09, uv.y);\n  colour *= 1.0 + mm.g * highSky * (tw - 0.5) * 0.45;\n\n  // --- flat art: every window glows ----------------------------------------\n  // Always on and steady: each little window radiates a short warm halo into\n  // the dark around it, like a lit window seen across the water at night.\n  // Nothing flashes or pulses.\n  if (flatArt > 0.0) {\n    float win = mm.g * (1.0 - highSky);\n    vec3 radiance = LAMPLIGHT * light.g * 0.85 * flatArt;\n    colour = 1.0 - (1.0 - colour) * (1.0 - radiance);\n    colour = mix(colour, vec3(1.0, 0.95, 0.8), win * 0.35 * flatArt);\n  }\n\n  // --- clouds -------------------------------------------------------------\n  vec4 cloud = cloudAt(uv);\n  if (cloud.a > 0.0) {\n    // Silver lining: the side of a cloud near the moon catches its light,\n    // most at the cloud's thin edges.\n    float near = exp(-max(moonDist - 1.0, 0.0) * 0.35);\n    float rim = 1.0 - smoothstep(0.25, 0.9, cloud.a);\n    // (Flat clouds carry their gold rim in the drawing itself.)\n    vec3 lit = mix(cloud.rgb, cloud.rgb * 0.82 + MOONLIGHT * near * (0.25 + 0.75 * rim) * 0.55, uRealism);\n    colour = mix(colour, lit, cloud.a * open);\n  }\n\n  // --- flat art: two hard-edged halo rings, as a screen print shows a glow --\n  float ring1 = 1.0 - smoothstep(1.32, 1.36, moonDist);\n  float ring2 = 1.0 - smoothstep(1.72, 1.76, moonDist);\n  colour = mix(colour, MOONLIGHT, (ring1 * 0.07 + ring2 * 0.05) * outsideDisc(moonDist) * open * flatArt);\n\n  // --- moon halo, dimmed by passing cloud ---------------------------------\n  // Only outside the disc: adding light on the disc itself burns out the\n  // craters. A tight corona plus a wide, faint scatter, like a real moon.\n  float outside = smoothstep(0.95, 1.15, moonDist);\n  float halo = exp(-max(moonDist - 1.0, 0.0) * 2.2) * 0.16\n             + exp(-max(moonDist - 1.0, 0.0) * 0.28) * 0.06;\n  colour += MOONLIGHT * halo * outside * (1.0 - 0.75 * cover) * open * uRealism;\n\n  // --- the resort's lights -------------------------------------------------\n  // Bloom: a tight, hot glow around each window and a faint lift of the sky\n  // above the resort. Screen-blended, so bright cores saturate softly\n  // instead of clipping into flat yellow blocks.\n  vec3 glow = LAMPLIGHT * light.g * 0.42 * uRealism;\n  colour = 1.0 - (1.0 - colour) * (1.0 - glow);\n\n  // Reflections: each window's streak on the water, rippled sideways by the\n  // swell and broken into bands that drift down it. The streak itself stays\n  // put and its overall brightness never pulses; only the water moves.\n  float waveY = uv.y * uImage.y;\n  float ripple = (sin(waveY * 0.55 + uTime * 1.1) + 0.6 * sin(waveY * 1.3 - uTime * 1.7)) * 1.6;\n  float streak = texture2D(uLight, at + vec2(ripple * px.x, 0.0)).b * (1.0 - uSurf);\n  float bands = 0.6 + 0.4 * sin(waveY * 0.9 - uTime * 0.9);\n  colour += LAMPLIGHT * streak * bands * 0.3;\n\n  // --- sparkles on the moon's path ----------------------------------------\n  // Each cell may hold one soft, round glint (wider than tall, as light on\n  // water is) that flashes briefly on its own clock.\n  vec2 grid = uv * uImage / vec2(7.0, 3.0);\n  vec2 cell = floor(grid);\n  float hs = hash(cell);\n  vec2 inCell = fract(grid) - 0.5 - (vec2(hash(cell + 3.1), hash(cell + 7.7)) - 0.5) * 0.5;\n  float spot = 1.0 - smoothstep(0.0, 0.32, length(inCell * vec2(1.0, 1.6)));\n  float flash = smoothstep(0.75, 1.0, 0.5 + 0.5 * sin(uTime * (0.5 + 0.9 * hs) + hs * TAU));\n  float glint = spot * flash * step(0.82, hs);\n  colour += MOONLIGHT * mm.b * glint * 0.22 * (1.0 - 0.7 * cover) * uRealism;\n  colour = mix(colour, colour * 0.82, mm.b * cover * 0.6);\n\n  // --- a shooting star, now and then ---------------------------------------\n  // One short streak every few twinkle periods, somewhere in the upper sky,\n  // gone in under a second; behind the palms, never below the horizon.\n  float every = uPeriods.z * 4.3;\n  float k = floor(uTime / every);\n  float life = fract(uTime / every) / 0.06;  // 0 → 1 over the first 6%\n  if (life < 1.0 && uv.y < uHorizon - 0.05) {\n    vec2 P = uv * uImage;\n    float dirX = hash(vec2(k, 3.0)) > 0.5 ? 1.0 : -1.0;\n    vec2 dir = normalize(vec2(dirX, 0.38));\n    vec2 start = vec2(0.25 + 0.5 * hash(vec2(k, 1.0)), 0.06 + 0.16 * hash(vec2(k, 2.0))) * uImage;\n    vec2 head = start + dir * uImage.y * 0.28 * life;\n    float along = dot(head - P, dir);                    // behind the head\n    float across = abs(dot(head - P, vec2(-dir.y, dir.x)));\n    float tail = uImage.y * 0.09;\n    float trail = step(0.0, along) * (1.0 - smoothstep(0.0, tail, along));\n    float line = 1.0 - smoothstep(0.6, 1.6, across);\n    float fade = sin(3.14159 * life);\n    colour = mix(colour, vec3(1.0, 0.97, 0.9), trail * line * fade * open);\n  }\n\n  // --- a gentle vignette keeps the eye in the middle ------------------------\n  vec2 v = (frag / uView - 0.5) * vec2(1.0, 1.25);\n  colour *= 1.0 - 0.22 * uRealism * dot(v, v);\n\n  gl_FragColor = vec4(colour, 1.0);\n}\n"
+ }
+}

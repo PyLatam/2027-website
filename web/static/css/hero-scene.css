@@ -1,0 +1,103 @@
+/*
+ * Ported from legacy-react/src/features/hero/HeroScene.module.css: `.scene` becomes `.hero-scene`, the rest become `hero-scene-*`.
+ *
+ * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
+ * against it by `core.test_scene`: edit both sites, then regenerate.
+ */
+
+/*
+ * The painted scene fills the hero behind the copy. The image and the canvas
+ * share one fit (cover, anchored to the bottom so the shore is never cropped);
+ * the shader in `sceneShader.ts` assumes exactly this fit.
+ */
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-scene-image,
+.hero-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-scene-image {
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-scene-canvas {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.hero-scene-canvas[data-ready] {
+  opacity: 1;
+}
+
+/*
+ * A soft pool of the page colour behind the copy keeps the script lines
+ * legible over the sea without hiding the scene.
+ */
+.hero-scene-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 46% 52% at 50% 56%,
+    color-mix(in srgb, var(--color-bg) 62%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 22%, transparent) 62%,
+    transparent 82%
+  );
+}
+
+@media (max-width: 52rem) {
+  .hero-scene-veil {
+    background: radial-gradient(
+      ellipse 80% 42% at 50% 70%,
+      color-mix(in srgb, var(--color-bg) 62%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 22%, transparent) 65%,
+      transparent 88%
+    );
+  }
+}
+
+/*
+ * Over a night scene the pool is dusk, not paper, so light type reads; it is
+ * deepest low down, where the lower lines sit over pale sand and foam; and
+ * the foot of the scene sinks into the deep night blue the sections below
+ * are painted in, so the page runs on without a seam.
+ */
+.hero-scene-veil-dark {
+  background:
+    linear-gradient(180deg, transparent 80%, var(--c-ocean-950) 100%),
+    radial-gradient(
+      ellipse 44% 46% at 50% 68%,
+      color-mix(in srgb, var(--c-ink-900) 72%, transparent) 0%,
+      color-mix(in srgb, var(--c-ink-900) 30%, transparent) 60%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 46% 52% at 50% 50%,
+      color-mix(in srgb, var(--c-ink-900) 35%, transparent) 0%,
+      transparent 80%
+    );
+}
+
+@media (max-width: 52rem) {
+  .hero-scene-veil-dark {
+    background:
+      linear-gradient(180deg, transparent 84%, var(--c-ocean-950) 100%),
+      radial-gradient(
+        ellipse 85% 40% at 50% 66%,
+        color-mix(in srgb, var(--c-ink-900) 68%, transparent) 0%,
+        color-mix(in srgb, var(--c-ink-900) 28%, transparent) 65%,
+        transparent 90%
+      );
+  }
+}
