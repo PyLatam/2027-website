@@ -8,9 +8,13 @@
   core/dictionary.py, never literals.
 
   `id="content"` is the skip link's target, as in React.
+
+  The backdrop is the live scene of `landing/hero_scene.py` (React's
+  `ACTIVE_SCENE`, `poster`); `landing/hero_decor.html`, the original vector
+  scene, is kept for when the committee switches back.
 {% endcomment %}
-<section class="hero" id="content">
-  {% include "landing/hero_decor.html" %}
+<section class="hero" id="content" data-tone="{{ hero_tone }}">
+  {% include "landing/hero_scene.html" with set=hero_scene config=hero_scene_config config_json=hero_scene_json %}
 
   <div class="hero-inner">
     {% t "logo.alt" as logo_alt %}

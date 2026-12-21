@@ -1,0 +1,16 @@
+{% load decor %}
+{% comment %}
+  Ported from legacy-react/src/features/hero/HeroForeground.tsx. Styles:
+  static/css/hero-foreground.css.
+
+  The designer's own fronds, growing in from the bottom corners of the flat
+  poster scene: official shapes from the key art, never redrawn, standing in
+  front of a scene generated with an empty foreground. Fronds only: plants
+  grow on a beach, corals do not.
+{% endcomment %}
+<div class="hero-foreground" aria-hidden="true">
+  {% brand_shape "leaf-frond-01" color="var(--c-tangerine-500)" class_name="hero-foreground-frond hero-foreground-left-back" %}
+  {% brand_shape "leaf-frond-01" color="var(--c-aqua-500)" class_name="hero-foreground-frond hero-foreground-left-front" %}
+  {% brand_shape "leaf-frond-01" color="var(--c-coral-500)" class_name="hero-foreground-frond hero-foreground-right-back" %}
+  {% brand_shape "leaf-frond-01" color="var(--c-aqua-600)" class_name="hero-foreground-frond hero-foreground-right-front" %}
+</div>

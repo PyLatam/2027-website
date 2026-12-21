@@ -7,7 +7,8 @@
 
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/hero.css' %}" />
-<link rel="stylesheet" href="{% static 'css/hero-decor.css' %}" />
+<link rel="stylesheet" href="{% static 'css/hero-scene.css' %}" />
+<link rel="stylesheet" href="{% static 'css/hero-foreground.css' %}" />
 <link rel="stylesheet" href="{% static 'css/venue.css' %}" />
 <link rel="stylesheet" href="{% static 'css/glance.css' %}" />
 <link rel="stylesheet" href="{% static 'css/about-teaser.css' %}" />
@@ -15,6 +16,11 @@
 
 {% block main %}
 {% include "landing/hero.html" %}
-{% include "landing/venue.html" with id="venue" %}
+{% include "landing/venue.html" with id="venue" tone=hero_tone %}
 {% include "landing/about_teaser.html" with id="about" %}
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+<script src="{% static 'js/hero-scene.js' %}" defer></script>
 {% endblock %}

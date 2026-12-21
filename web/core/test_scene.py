@@ -17,6 +17,7 @@ from typing import Any
 
 from django.conf import settings
 from django.template import Context, Template
+from django.template.loader import render_to_string
 from django.test import SimpleTestCase
 
 from core import decor
@@ -283,24 +284,20 @@ class HeroTests(IdIntegrityMixin):
         return match.group()
 
     def test_hero_matches_react(self) -> None:
+        # The page parity test's tokens: it knows the scene's <picture>.
+        from core.test_pages import tokens
+
         for lang in ("es", "en"):
             with self.subTest(lang=lang):
                 expected = golden("markup")["components"][f"Hero/{lang}"]
-                self.assertEqual(
-                    collapse(normalise_ids(self.hero(lang), DJANGO_UID)),
-                    collapse(normalise_ids(expected, REACT_UID)),
-                )
+                self.assertEqual(tokens(self.hero(lang), DJANGO_UID), tokens(expected, REACT_UID))
 
-    def test_scene_matches_hero_decor(self) -> None:
-        match = re.search(
-            r'<div class="hero-decor".*</div>(?=\s*<div class="hero-inner")',
-            self.hero("es"),
-            flags=re.S,
-        )
-        assert match is not None
+    def test_vector_scene_matches_hero_decor(self) -> None:
+        """The original scene is off the page (`ACTIVE_SCENE`) but stays ported."""
+        html = render_to_string("landing/hero_decor.html")
         expected = golden("markup")["components"]["HeroDecor"]
         self.assertEqual(
-            collapse(normalise_ids(match.group(), DJANGO_UID)),
+            collapse(normalise_ids(html.strip(), DJANGO_UID)),
             collapse(normalise_ids(expected, REACT_UID)),
         )
 
@@ -344,7 +341,7 @@ class CssTests(SimpleTestCase):
 
     def test_every_decor_item_sets_its_own_width(self) -> None:
         """`.hero-decor-item`'s width is a fallback, not a size."""
-        html = self.client.get("/").content.decode()
+        html = render_to_string("landing/hero_decor.html")
         css = (CSS / "hero-decor.css").read_text(encoding="utf-8")
         items = re.findall(r'class="hero-decor-item ([a-z-]+)', html)
         self.assertTrue(items)

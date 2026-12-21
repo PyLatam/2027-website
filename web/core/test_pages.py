@@ -13,6 +13,11 @@ are normalised before comparing:
 - the language switcher, whose options are buttons in React and plain links
   here (`templates/shell/language_switcher.html`);
 - `data-disclosure`, the hook static/js/disclosure.js finds the menus by;
+- the hero scene's `<picture>` and portrait `<source>`, and its `data-scene`:
+  React picks the portrait variant in the browser before rendering, which a
+  server cannot, so Django lets `<picture>` choose and hands the numbers to
+  static/js/hero-scene.js (`landing/hero_scene.html`). The golden is React's
+  landscape render;
 - the `<link rel="preload" as="image">` React 19's *server* renderer hoists in
   front of the tree for an eager image. The React site renders in the browser,
   where no such link is made, so it is not part of the page being ported.
@@ -44,6 +49,9 @@ DJANGO_UID = re.compile(r"\b(?:menu-|editions-)?svg\d+\b")
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "wbr"}
 
+PICTURE = {"picture", "source"}
+"""The hero's variant chooser; React renders the chosen `<img>` alone."""
+
 Token = tuple[str, ...]
 
 
@@ -58,7 +66,10 @@ class _Tokens(HTMLParser):
         self.tokens: list[Token] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in PICTURE:
+            return
         values = {name: value or "" for name, value in attrs}
+        values.pop("data-scene", None)
         if tag == "img" and "src" in values:
             values["src"] = PurePosixPath(values["src"]).name
         values.pop("data-disclosure", None)
@@ -79,7 +90,7 @@ class _Tokens(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in VOID:
+        if tag in VOID or tag in PICTURE:
             return
         if self._open and self._open[-1] == "button" and tag == "a":
             tag = "button"  # The converted switcher option.
@@ -95,7 +106,7 @@ class _Tokens(HTMLParser):
         self._open: list[str] = []
 
 
-_SSR_PRELOAD = re.compile(r'^(?:<link rel="preload" as="image" href="[^"]+"/>)+')
+_SSR_PRELOAD = re.compile(r'^(?:<link rel="preload" as="image" href="[^"]+"[^>]*/>)+')
 
 
 def tokens(markup: str, uid: re.Pattern[str]) -> list[Token]:

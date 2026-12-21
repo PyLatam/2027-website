@@ -37,6 +37,8 @@ const { renderToStaticMarkup } = requireFromReact('react-dom/server');
 const CSS_MODULES = {
   'Hero.module.css': { prefix: 'hero', root: 'hero' },
   'HeroDecor.module.css': { prefix: 'hero-decor', root: 'layer' },
+  'HeroScene.module.css': { prefix: 'hero-scene', root: 'scene' },
+  'HeroForeground.module.css': { prefix: 'hero-foreground', root: 'foreground' },
   'App.module.css': { prefix: 'app', root: null },
   'Footer.module.css': { prefix: 'footer', root: 'footer' },
   'LanguageSwitcher.module.css': { prefix: 'language-switcher', root: 'switcher' },
@@ -57,6 +59,8 @@ const CSS_MODULES = {
 const CSS_FILES = [
   ['hero.css', '/src/features/hero/Hero.module.css'],
   ['hero-decor.css', '/src/features/hero/HeroDecor.module.css'],
+  ['hero-scene.css', '/src/features/hero/HeroScene.module.css'],
+  ['hero-foreground.css', '/src/features/hero/HeroForeground.module.css'],
   ['app.css', '/src/app/App.module.css'],
   ['footer.css', '/src/components/ui/Footer.module.css'],
   ['language-switcher.css', '/src/components/ui/LanguageSwitcher.module.css'],
@@ -106,11 +110,27 @@ try {
   const decor = await vite.ssrLoadModule('/src/components/decor/index.ts');
   const { HeroDecor } = await vite.ssrLoadModule('/src/features/hero/HeroDecor.tsx');
   const { Hero } = await vite.ssrLoadModule('/src/features/hero/Hero.tsx');
+  const scenes = await vite.ssrLoadModule('/src/features/hero/scenes.ts');
+  const { NIGHT_FRAGMENT_SHADER } = await vite.ssrLoadModule('/src/features/hero/nightShader.ts');
+  const { VERTEX_SHADER } = await vite.ssrLoadModule('/src/features/hero/sceneShader.ts');
   const { LocaleContext } = await vite.ssrLoadModule('/src/i18n/LocaleContext.ts');
   const { DICTIONARIES, interpolate } = await vite.ssrLoadModule('/src/i18n/dictionary.ts');
 
   const h = React.createElement;
-  const render = (element) => renderToStaticMarkup(element);
+  // `HeroScene` asks `matchMedia` for the portrait variant before its first
+  // render, which only a browser can answer. Render as a landscape screen;
+  // `window` exists only while rendering, so nothing else sees a browser.
+  const landscapeWindow = {
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+  };
+  const render = (element) => {
+    globalThis.window = landscapeWindow;
+    try {
+      return renderToStaticMarkup(element);
+    } finally {
+      delete globalThis.window;
+    }
+  };
 
   // ------------------------------------------------------------------ numbers
   // A fixed pool of awkward doubles: exact ties, values just either side of a
@@ -303,6 +323,38 @@ try {
       ]),
   );
 
+  // --------------------------------------------------------------------- hero
+  // The live backdrop: its numbers, its files (by name and hash, served from
+  // `web/static/img/hero/`) and the shaders `static/js/hero-scene.js` carries.
+  const heroDir = join(REACT_ROOT, 'src/assets/hero');
+  const hashFile = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+  const sceneFile = (url) => {
+    // Vite serves `/src/assets/hero/<dir>/<file>` in SSR.
+    const rel = url.replace(/^.*\/assets\/hero\//, '');
+    return { file: rel, sha256: hashFile(join(heroDir, rel)) };
+  };
+  const FILE_KEYS = ['image', 'poster', 'video', 'masks', 'light', 'clouds'];
+  const describe = (scene) =>
+    Object.fromEntries(
+      Object.entries(scene).map(([key, value]) =>
+        FILE_KEYS.includes(key) ? [key, sceneFile(value)] : [key, value],
+      ),
+    );
+  const active = scenes.ACTIVE_SCENE;
+  const activeSet = active === 'svg' ? null : scenes.SCENES[active];
+  const hero = {
+    active,
+    tone: scenes.HERO_TONE,
+    portraitQuery: scenes.PORTRAIT_QUERY,
+    set: activeSet && {
+      tone: activeSet.tone,
+      foreground: activeSet.foreground ?? false,
+      landscape: describe(activeSet.landscape),
+      portrait: activeSet.portrait ? describe(activeSet.portrait) : null,
+    },
+    shaders: { vertex: VERTEX_SHADER, night: NIGHT_FRAGMENT_SHADER },
+  };
+
   // ---------------------------------------------------------------------- css
   // Every CSS Module compiled with the Django class names (keyframes are scoped
   // the same way). `web/static/css/<file>` must match these once comments and
@@ -334,6 +386,7 @@ try {
   write('assets.json', assets);
   write('photos.json', photos);
   write('pages.json', pages);
+  write('hero.json', hero);
   write('dictionary.json', DICTIONARIES);
   console.log(
     `golden: ${finite.length} numbers, ${prng.length} seeds, ${ribbon.length} spines, ` +

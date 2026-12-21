@@ -1,0 +1,22 @@
+{% comment %}
+  Ported from legacy-react/src/features/hero/HeroScene.tsx. Styles:
+  static/css/hero-scene.css; motion: static/js/hero-scene.js.
+
+  The plain still is the scene: reduced motion, no WebGL, no JavaScript and the
+  first paint all show it. The canvas lies exactly over it and fades in once
+  the shader has drawn a frame, so the animation never changes the picture.
+
+  React picks the portrait variant in the browser before its first render;
+  the server cannot know the screen, so a <picture> makes the same choice with
+  the same media query, and still only one variant downloads. hero-scene.js
+  keeps the crop (`object-position`) and the shader on the variant shown.
+{% endcomment %}
+<div class="hero-scene" aria-hidden="true" data-scene="{{ config_json }}">
+  <picture>
+    {% if set.portrait %}<source media="{{ config.portraitQuery }}" srcset="{{ config.portrait.poster }}" width="{{ set.portrait.width }}" height="{{ set.portrait.height }}" />{% endif %}
+    <img class="hero-scene-image" style="object-position:{{ set.landscape.object_position }}" src="{{ config.landscape.poster }}" alt="" width="{{ set.landscape.width }}" height="{{ set.landscape.height }}" decoding="async" fetchpriority="high" />
+  </picture>
+  <canvas class="hero-scene-canvas"></canvas>
+  <div class="hero-scene-veil{% if set.tone == 'dark' %} hero-scene-veil-dark{% endif %}"></div>
+  {% if set.foreground %}{% include "landing/hero_foreground.html" %}{% endif %}
+</div>
