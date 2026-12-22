@@ -1,8 +1,9 @@
 /*
  * Ported from legacy-react/src/components/ui/SiteHeader.module.css: the root `.header` becomes `.site-header`, the rest `site-header-*`.
  *
- * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
- * against it by `core.test_scene`: edit both sites, then regenerate.
+ * Ported from the compiled CSS Module of the React site, removed at the
+ * cut-over (2026-12-22); `core.test_scene` checks it against the frozen
+ * `golden/css.json`.
  */
 
 /*

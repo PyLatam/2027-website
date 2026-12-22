@@ -19,7 +19,7 @@ STATIC = Path(settings.BASE_DIR) / "static"
 
 
 def as_golden(scene: hero_scene.NightScene) -> dict[str, object]:
-    """A Django scene in the shape `generate.mjs` describes React's in."""
+    """A Django scene in the shape the frozen golden describes React's in."""
     files = {
         key: getattr(scene, key)
         for key in ("poster", "masks", "light", "clouds")

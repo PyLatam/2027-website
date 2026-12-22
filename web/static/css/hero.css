@@ -2,8 +2,9 @@
  * Hero. Ported from legacy-react/src/features/hero/Hero.module.css; the root
  * class `.hero` stays `.hero`, the rest (keyframes included) become `hero-*`.
  *
- * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
- * against it by `core.test_scene`: edit both sites, then regenerate.
+ * Ported from the compiled CSS Module of the React site, removed at the
+ * cut-over (2026-12-22); `core.test_scene` checks it against the frozen
+ * `golden/css.json`.
  */
 
 .hero {

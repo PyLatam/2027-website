@@ -11,29 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    # The React site lives in legacy-react/ while the Django port is built in
-    # web/. See docs/django-migration.md.
-    defaults:
-      run:
-        working-directory: legacy-react
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: legacy-react/package-lock.json
-
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npx prettier --check .
-      - run: npm run build
-
-  verify-django:
-    runs-on: ubuntu-latest
-    # The Django port in web/. Runs on every PR so a broken change cannot reach
+    # The Django site in web/. Runs on every PR so a broken change cannot reach
     # main, where fly-deploy.yml would try to deploy it.
     defaults:
       run:
