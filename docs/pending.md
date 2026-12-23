@@ -12,19 +12,26 @@ cut-over steps also live in [django-migration.md](./django-migration.md)
       `flyctl secrets` (production refuses to start without it) and be long
       and random — `check --deploy` warns (W009) under 50 characters. Rotate
       if it is short: `flyctl secrets set DJANGO_SECRET_KEY="$(openssl rand -base64 64)"`.
-- [ ] **After the next deploy, confirm the staticfiles fix went live:**
-      `https://pyconlat-2027.fly.dev/favicon.svg`, `/apple-touch-icon.png`
-      and `/og-image.jpg` all return 200 (they 404-ed before commit `7202de8`
-      tracked `web/staticfiles_root/`).
-- [ ] **Verify the CSP header in production:**
-      `curl -sI https://pyconlat-2027.fly.dev/ | grep -i content-security-policy`
-      should show the policy from `core/middleware.py`.
+- [ ] **Move the domain.** `2027.pylatam.org` still points at GitHub Pages
+      (checked 2026-12-23) and serves the last React build. First add
+      `2027.pylatam.org` to `DJANGO_ALLOWED_HOSTS` in `web/fly.toml` (it is
+      missing, so Django would answer 400), then `fly certs add` and change
+      the DNS record.
+- [x] **CSP header verified in production** (2026-12-23).
 - [ ] **Raise HSTS at the domain cut-over.** `DJANGO_HSTS_SECONDS` is 3600
       (one hour) while the site lives on fly.dev; raise it (e.g. one year)
-      when `2027.pylatam.org` moves to Fly. `fly certs add` + the DNS record
-      are also cut-over steps (see django-migration.md).
+      when `2027.pylatam.org` moves to Fly.
 - [ ] Take `DJANGO_NOINDEX = "1"` off `fly.toml` when the real domain goes
       live, so the site stops telling search engines to skip it.
+
+## Code: blocks the domain move
+
+- [ ] **Serve the root files at the root.** On 2026-12-23, with `7202de8`
+      deployed, `/favicon.svg`, `/apple-touch-icon.png` and `/og-image.jpg`
+      still return 404 on Fly. `STATICFILES_DIRS` publishes
+      `web/staticfiles_root/` under `/static/` (those URLs return 200), while
+      `templates/base.html` links to the root. Likely fix: point
+      `WHITENOISE_ROOT` at `staticfiles_root/`, with a test for the three URLs.
 
 ## Code (optional, do when touching the files)
 

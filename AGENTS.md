@@ -357,8 +357,13 @@ created for the old test app, recreate it with `flyctl tokens create deploy
 (abuse filter), hence `pyconlat`. Previews are shared from a local `runserver`
 through ngrok — there is no staging environment.
 
-Remaining cut-over steps, all operational:
+`2027.pylatam.org` still serves the last React build from GitHub Pages
+(checked 2026-12-23). Remaining cut-over steps (details in
+[docs/pending.md](./docs/pending.md)):
 
+- Serve `/favicon.svg`, `/apple-touch-icon.png` and `/og-image.jpg` from the
+  site root; they return 404 on Fly today.
+- Add `2027.pylatam.org` to `DJANGO_ALLOWED_HOSTS` in `fly.toml`.
 - `DJANGO_NOINDEX = "1"` is still set in `fly.toml`; take it off when the
   domain moves.
 - `fly certs add` plus a DNS record for `2027.pylatam.org`.
