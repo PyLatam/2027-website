@@ -1,7 +1,11 @@
 # PyCon Latam 2027 — Website
 
 Landing page for **PyCon Latam 2027**, 26 – 29 August 2027 in Punta Cana,
-Dominican Republic. Live at [2027.pylatam.org](https://2027.pylatam.org).
+Dominican Republic. The Django site runs at
+[pyconlat-2027.fly.dev](https://pyconlat-2027.fly.dev/);
+[2027.pylatam.org](https://2027.pylatam.org) still serves the last React build
+from GitHub Pages until its DNS moves to Fly (see
+[docs/pending.md](./docs/pending.md)).
 
 The site is a single announcement screen, bilingual (Spanish primary, English
 secondary). It deliberately says only what the official key art says, plus the
@@ -18,11 +22,17 @@ uv sync
 uv run python manage.py runserver   # http://127.0.0.1:8000/  (?lang=en for English)
 ```
 
+No database, migrations or environment variables are needed locally. Before
+opening a PR, run the same checks as CI:
+
+```bash
+uv run ruff format --check . && uv run ruff check . && uv run python manage.py check && uv run python manage.py test
+```
+
 Layout, checks and the golden-test setup: [web/README.md](./web/README.md).
 
-The site was ported from React + Vite to Django, keeping it visually
-identical; the React site (`legacy-react/`) was removed at the cut-over on
-2026-12-22 and lives on in git history. Plan, phases and decision log:
+The migration from React + Vite to Django is complete in code. The React site
+(`legacy-react/`) was removed on 2026-12-22 and lives on in git history. Plan, phases and decision log:
 [docs/django-migration.md](./docs/django-migration.md). Frozen snapshots of
 what the React site rendered (`web/golden/*.json`) are still what the tests
 compare against.

@@ -70,13 +70,23 @@ class EditionLink:
 
 def header_groups(page: Page, locale: Locale) -> tuple[NavGroup, ...]:
     """The header menus. The code of conduct lives under "About", as it did on
-    the 2019 site; the sponsor page joins it there, since a third header link
-    does not fit on phones."""
+    the 2019 site; sponsorship has its own menu, by the committee's request."""
 
     def t(key: str) -> str:
         return translate(locale, key)
 
     venue_href = page_href("home", current=page, locale=locale, hash=HOME_SECTION["venue"])
+    sponsor_items = (
+        NavItem(
+            href=page_href("sponsor", current=page, locale=locale),
+            label=t("nav.becomeSponsor"),
+            current=page == "sponsor",
+        ),
+    )
+    if EVENT.sponsor_prospectus_url:
+        sponsor_items += (
+            NavItem(href=EVENT.sponsor_prospectus_url, label=t("nav.sponsorProspectus")),
+        )
     return (
         NavGroup(
             label=t("nav.venue"),
@@ -103,13 +113,9 @@ def header_groups(page: Page, locale: Locale) -> tuple[NavGroup, ...]:
                     label=t("nav.conduct"),
                     current=page == "conduct",
                 ),
-                NavItem(
-                    href=page_href("sponsor", current=page, locale=locale),
-                    label=t("nav.becomeSponsor"),
-                    current=page == "sponsor",
-                ),
             ),
         ),
+        NavGroup(label=t("nav.sponsors"), items=sponsor_items),
     )
 
 

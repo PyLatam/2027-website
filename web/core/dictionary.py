@@ -73,7 +73,9 @@ ES: dict[str, str] = {
     "nav.venue": "Sede",
     "nav.venueOverview": "La sede",
     "nav.hotel": "Hotel",
+    "nav.sponsors": "Sponsors",
     "nav.becomeSponsor": "Conviértete en patrocinador",
+    "nav.sponsorProspectus": "Prospecto de patrocinio",
     "nav.pastEditions": "Ediciones anteriores",
     "nav.pastEdition": "PyCon Latam {year}",
     "editions.label": "Ediciones de PyCon Latam",
@@ -383,6 +385,7 @@ ES: dict[str, str] = {
     "sponsor.tagline": (
         "Conecta con el talento. Impulsa la innovación. Fortalece la comunidad Python."
     ),
+    "sponsor.prospectus": "Ver prospecto de patrocinio",
     "sponsor.intro.1": (
         "Únete a nosotros para apoyar PyCon Latam 2027, un encuentro internacional que "
         "reúne a desarrolladores, profesionales de la tecnología, contribuidores de código "
@@ -636,7 +639,9 @@ EN: dict[str, str] = {
     "nav.venue": "Venue",
     "nav.venueOverview": "The venue",
     "nav.hotel": "Hotel",
+    "nav.sponsors": "Sponsors",
     "nav.becomeSponsor": "Become a Sponsor",
+    "nav.sponsorProspectus": "Sponsorship prospectus",
     "nav.pastEditions": "Past editions",
     "nav.pastEdition": "PyCon Latam {year}",
     "editions.label": "PyCon Latam editions",
@@ -929,6 +934,7 @@ EN: dict[str, str] = {
     "hotel.closing.signoff": "See you in Punta Cana, Dominican Republic!",
     "sponsor.title": "Become a Sponsor",
     "sponsor.tagline": "Connect with talent. Drive innovation. Empower the Python community.",
+    "sponsor.prospectus": "View the sponsorship prospectus",
     "sponsor.intro.1": (
         "Join us in supporting PyCon Latam 2027, an international gathering of developers, "
         "technology professionals, open-source contributors, and community leaders from "

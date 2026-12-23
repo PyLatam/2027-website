@@ -54,10 +54,11 @@ supplied:
   photos it supplied, the address and nearby airports. No rates or booking
   link until they are supplied; the "rates and registration" button is left out
   of `landing/templates/landing/hotel.html` (noted there) until then.
-- **Become a sponsor** (its own page, `patrocinio/`, under the "About" menu):
-  the committee's "Become a Sponsor" document (December 2026). The sponsor
-  list and the sponsorship prospectus are not published yet; add them only when
-  the committee supplies them.
+- **Become a sponsor** (its own page, `patrocinio/`, under the "Sponsors" menu):
+  the committee's "Become a Sponsor" document (December 2026). The same
+  menu links the sponsorship prospectus (`EVENT.sponsor_prospectus_url` in
+  `web/core/content.py`), a Canva view link until the PDF arrives. The sponsor
+  list is not published yet; add it only when the committee supplies it.
 
 **Do not add other sections** (agenda, speakers, tickets, a sponsor list, CFP,
 countdown) until the committee provides the content. Placeholder or invented
@@ -357,8 +358,13 @@ created for the old test app, recreate it with `flyctl tokens create deploy
 (abuse filter), hence `pyconlat`. Previews are shared from a local `runserver`
 through ngrok — there is no staging environment.
 
-Remaining cut-over steps, all operational:
+`2027.pylatam.org` still serves the last React build from GitHub Pages
+(checked 2026-12-23). Remaining cut-over steps (details in
+[docs/pending.md](./docs/pending.md)):
 
+- Serve `/favicon.svg`, `/apple-touch-icon.png` and `/og-image.jpg` from the
+  site root; they return 404 on Fly today.
+- Add `2027.pylatam.org` to `DJANGO_ALLOWED_HOSTS` in `fly.toml`.
 - `DJANGO_NOINDEX = "1"` is still set in `fly.toml`; take it off when the
   domain moves.
 - `fly certs add` plus a DNS record for `2027.pylatam.org`.

@@ -188,6 +188,11 @@
   /* The brand runs down the first column; the link columns pair up beside it. */
   .footer-brand {
     grid-column: auto;
-    grid-row: span 2;
+  }
+
+  /* The contact block, under the lockup. */
+  .footer-inner > :last-child {
+    grid-column: 1;
+    grid-row: 2;
   }
 }

@@ -287,8 +287,10 @@ are what the tests compare against.
     and the tests in the same change (see `web/README.md`).
   - The hero artwork generators moved to `web/scripts/`.
   - `AGENTS.md`, `CLAUDE.md` and the READMEs rewritten for Django.
-  - Remaining cut-over steps, all operational: the production app in the
-    PyLatam organization, `fly certs add` plus the DNS record for
+  - The port is complete, but the domain has not moved: on 2026-12-23
+    `2027.pylatam.org` still served the last React build from GitHub Pages.
+  - Remaining cut-over steps (see [pending.md](./pending.md)): root static
+    files, `DJANGO_ALLOWED_HOSTS`, `fly certs add` plus the DNS record for
     `2027.pylatam.org`, the volume and backups once there is a database, and
     lifting `noindex`.
 
@@ -366,10 +368,11 @@ because the site has no database yet. Every response still carries
 - **First deploy.** On a first deploy Fly creates two Machines; pass
   `--ha=false` (or `flyctl scale count 1` afterwards).
 - **Before the cut-over.** The app in the PyLatam organization with its own
-  token — done (`pyconlat-2027`). Serving `og-image.jpg` (and the favicon and
-  apple-touch-icon) from the site root — done: they live in
-  `web/staticfiles_root/`, which collects to the top of `STATIC_ROOT`. Still
-  to do: take `DJANGO_NOINDEX` off `fly.toml`; `fly certs add` plus a DNS
+  token — done (`pyconlat-2027`). Still to do: serve `og-image.jpg`, the
+  favicon and the apple-touch-icon from the site root (they are in
+  `web/staticfiles_root/` but answer only under `/static/`; checked
+  2026-12-23, see [pending.md](./pending.md)); add `2027.pylatam.org` to
+  `DJANGO_ALLOWED_HOSTS`; take `DJANGO_NOINDEX` off `fly.toml`; `fly certs add` plus a DNS
   record for `2027.pylatam.org`; add the volume and backups once there is a
   database; raise `DJANGO_HSTS_SECONDS`.
 

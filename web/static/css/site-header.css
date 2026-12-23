@@ -9,7 +9,8 @@
 /*
  * Mobile first. The header is exactly `--header-height` tall at every width,
  * because the hero subtracts that same token to fill the rest of the first
- * screen. One row everywhere: on phones the lockup is the mark alone.
+ * screen. Below 48rem the menus take a second row; on phones the lockup is the
+ * mark alone.
  */
 .site-header {
   position: sticky;
@@ -36,8 +37,9 @@
 
 .site-header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
+  column-gap: var(--space-xs);
   height: 100%;
   max-width: var(--content-max);
   margin-inline: auto;
@@ -91,9 +93,15 @@
   color: var(--c-coral-400);
 }
 
+/* The second row. The menu panels hang from it, so they stay on screen
+   whichever button opens them. */
 .site-header-nav {
+  position: relative;
   display: flex;
+  flex: 1 0 100%;
+  order: 1;
   align-items: center;
+  justify-content: space-between;
 }
 
 /* --- wider phones and up: the full horizontal lockup --------------------- */
@@ -104,9 +112,21 @@
   }
 }
 
+@media (min-width: 48rem) {
+  .site-header-inner {
+    flex-wrap: nowrap;
+  }
+
+  .site-header-nav {
+    position: static;
+    flex: none;
+    order: 0;
+  }
+}
+
 @media (min-width: 52rem) {
   .site-header-inner {
-    gap: var(--space-md);
+    column-gap: var(--space-md);
   }
 
   .site-header-mark {

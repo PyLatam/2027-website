@@ -6,23 +6,20 @@
  * `golden/css.json`.
  */
 
-/* Mobile first: the panel opens right-aligned under the button, so on a 320px
-   phone it can never run off the right edge. */
-
-.nav-menu {
-  position: relative;
-}
+/* Mobile first: on small screens the panel spans the header's menu row (the
+   nearest positioned ancestor), so it can never run off either edge. */
 
 .nav-menu-button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
   min-block-size: 2.75rem;
-  padding-inline: var(--space-sm);
+  padding-inline: var(--space-xs);
   font-size: var(--step-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--color-text-on-deep-muted);
   border-radius: var(--radius-pill);
   transition:
@@ -63,9 +60,8 @@
   position: absolute;
   z-index: 1;
   top: calc(100% + var(--space-xs));
-  right: 0;
+  inset-inline: 0;
   display: grid;
-  min-inline-size: min(16rem, calc(100vw - 2 * var(--gutter)));
   padding: var(--space-xs);
   list-style: none;
   background-color: var(--color-bg-deep);
@@ -98,6 +94,22 @@
 
 .nav-menu-link:focus-visible {
   outline-color: var(--color-focus-on-deep);
+}
+
+/* One-row header: the panel hangs from its own button. */
+@media (min-width: 48rem) {
+  .nav-menu {
+    position: relative;
+  }
+
+  .nav-menu-button {
+    padding-inline: var(--space-sm);
+  }
+
+  .nav-menu-panel {
+    inset-inline: auto 0;
+    min-inline-size: 16rem;
+  }
 }
 
 /* Wider screens: the panel can hang from the button's left edge. */

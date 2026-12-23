@@ -16,8 +16,10 @@ plan, decision log and the frozen golden snapshots the tests compare against:
   volume (see "Decided: hosting on Fly.io" in the migration doc). `web/`
   deploys to **`pyconlat-2027`** in the **pylatam** Fly organization, live at
   <https://pyconlat-2027.fly.dev/> (`noindex` for now), through
-  `fly-deploy.yml` on pushes to `main`; the real domain moves to Fly at the
-  cut-over.
+  `fly-deploy.yml` on pushes to `main`.
+- **The domain has not moved yet** (checked 2026-12-23): `2027.pylatam.org`
+  still serves the last React build from GitHub Pages, which can no longer be
+  redeployed. Open cut-over steps: [docs/pending.md](./docs/pending.md).
 - Fly rejects app names containing "latam" (abuse filter), hence `pyconlat`.
 - The repository is public. Secrets live only in `flyctl secrets` and GitHub
   Actions secrets; never in `fly.toml`, the Dockerfile or the code.
