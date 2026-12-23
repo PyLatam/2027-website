@@ -54,6 +54,8 @@ class NavGroup:
     # When set, the header shows the group as one direct link to this address
     # instead of a menu. The footer still lists every item in a column.
     href: str | None = None
+    # Short labels (the edition years): the footer sets them side by side.
+    compact: bool = False
     # True when one of the items is the page being shown (the menu button is
     # then highlighted, `isCurrent` in NavMenu.tsx).
     is_current: bool = field(init=False)
@@ -127,10 +129,11 @@ def footer_groups(page: Page, locale: Locale) -> tuple[NavGroup, ...]:
     """The header menus plus the past editions, one column each."""
     editions = NavGroup(
         label=translate(locale, "nav.pastEditions"),
+        compact=True,
         items=tuple(
             NavItem(
                 href=link.href,
-                label=translate(locale, "nav.pastEdition", {"year": str(link.year)}),
+                label=str(link.year),
             )
             for link in past_editions()
         ),

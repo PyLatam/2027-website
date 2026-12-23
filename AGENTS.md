@@ -55,8 +55,8 @@ supplied:
   link until they are supplied; the "rates and registration" button is left out
   of `landing/templates/landing/hotel.html` (noted there) until then.
 - **Become a sponsor** (its own page, `patrocinio/`, under the "Sponsors" menu):
-  the committee's "Become a Sponsor" document (December 2026). The same
-  menu links the sponsorship prospectus (`EVENT.sponsor_prospectus_url` in
+  the committee's shortened "Become a Sponsor" document (December 2026). The
+  same menu links the sponsorship prospectus (`EVENT.sponsor_prospectus_url` in
   `web/core/content.py`), a Canva view link until the PDF arrives. The sponsor
   list is not published yet; add it only when the committee supplies it.
 

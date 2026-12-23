@@ -70,11 +70,8 @@ RESORT_PHOTOS = (
 # Hotel.tsx `ESSENTIALS`.
 ESSENTIALS = _pairs("hotel.essential", 6)
 
-# Sponsor.tsx `REASONS`.
-REASONS = _pairs("sponsor.why", 6)
-
-# Sponsor.tsx `PRODUCTION`.
-PRODUCTION = tuple(f"sponsor.fund.production.{n}" for n in range(1, 5))
+# The reasons on the sponsor page.
+REASONS = _pairs("sponsor.why", 4)
 
 # CodeOfConduct.tsx `SHORT_RULES` and `LONG_RULES`.
 SHORT_RULES = tuple(f"coc.short.{n}" for n in range(1, 7))
@@ -92,7 +89,6 @@ COPY = {
     "resort_photos": RESORT_PHOTOS,
     "essentials": ESSENTIALS,
     "reasons": REASONS,
-    "production": PRODUCTION,
     "short_rules": SHORT_RULES,
     "long_rules": LONG_RULES,
     "who_paragraphs": WHO,

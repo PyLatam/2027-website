@@ -1,0 +1,92 @@
+/*
+ * The header's menus on small screens: one button that opens every link,
+ * grouped, in a panel under the bar. From 48rem the header shows the menus
+ * themselves (nav-menu.css) and this is gone.
+ */
+
+.mobile-menu-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  color: var(--color-text-on-deep);
+  border-radius: var(--radius-pill);
+}
+
+.mobile-menu-button[aria-expanded='true'] {
+  background-color: var(--color-line-on-deep);
+}
+
+.mobile-menu-button:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+.mobile-menu-icon {
+  width: 1.5rem;
+  height: auto;
+}
+
+/* Three bars while closed, a cross while open. */
+.mobile-menu-button[aria-expanded='true'] .mobile-menu-bars,
+.mobile-menu-button[aria-expanded='false'] .mobile-menu-cross {
+  display: none;
+}
+
+/* Hangs from the sticky header, edge to edge; scrolls on short screens. */
+.mobile-menu-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  display: grid;
+  gap: var(--space-md);
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100svh - var(--header-height));
+  padding: var(--space-md) var(--gutter) var(--space-lg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background-color: var(--color-bg-deepest);
+  border-bottom: var(--rule-width) solid var(--color-rule);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-menu-panel[hidden] {
+  display: none;
+}
+
+.mobile-menu-title {
+  font-size: var(--step-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-title-on-deep);
+}
+
+.mobile-menu-links {
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: var(--step-body);
+  color: var(--color-text-on-deep);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-line-on-deep);
+}
+
+.mobile-menu-link[aria-current='page'] {
+  color: var(--color-title-on-deep);
+}
+
+.mobile-menu-link:focus-visible {
+  outline-color: var(--color-focus-on-deep);
+}
+
+@media (min-width: 48rem) {
+  .mobile-menu {
+    display: none;
+  }
+}

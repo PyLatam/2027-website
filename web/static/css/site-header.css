@@ -9,8 +9,9 @@
 /*
  * Mobile first. The header is exactly `--header-height` tall at every width,
  * because the hero subtracts that same token to fill the rest of the first
- * screen. Below 48rem the menus take a second row; on phones the lockup is the
- * mark alone.
+ * screen. One row everywhere: below 48rem the menus fold into one button
+ * (mobile-menu.css) and the language toggle shows only the other language, so
+ * the whole lockup fits on every phone.
  */
 .site-header {
   position: sticky;
@@ -37,9 +38,8 @@
 
 .site-header-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--space-xs);
+  gap: var(--space-xs);
   height: 100%;
   max-width: var(--content-max);
   margin-inline: auto;
@@ -77,56 +77,73 @@
 }
 
 .site-header-wordmark {
-  display: none;
+  display: grid;
   line-height: 1.05;
   font-family: var(--font-script);
   white-space: nowrap;
 }
 
 .site-header-name {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--c-ocean-400);
 }
 
 .site-header-place {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   color: var(--c-coral-400);
 }
 
-/* The second row. The menu panels hang from it, so they stay on screen
-   whichever button opens them. */
+/* The country, small and yellow after the city. */
+.site-header-country {
+  font-size: 0.65em;
+  color: var(--color-rule);
+}
+
 .site-header-nav {
-  position: relative;
-  display: flex;
-  flex: 1 0 100%;
-  order: 1;
+  display: none;
   align-items: center;
-  justify-content: space-between;
+}
+
+/* --- phones: the toggle is one plain link to the other language ----------- */
+
+@media (max-width: 47.99rem) {
+  .site-header .language-switcher {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .site-header .language-switcher-option[aria-current='true'] {
+    display: none;
+  }
+
+  .site-header .language-switcher-option {
+    font-size: var(--step-xs);
+    color: var(--color-text-on-deep);
+  }
 }
 
 /* --- wider phones and up: the full horizontal lockup --------------------- */
 
 @media (min-width: 30rem) {
-  .site-header-wordmark {
-    display: grid;
+  .site-header-name {
+    font-size: 0.95rem;
+  }
+
+  .site-header-place {
+    font-size: 1.2rem;
   }
 }
 
 @media (min-width: 48rem) {
-  .site-header-inner {
-    flex-wrap: nowrap;
-  }
-
   .site-header-nav {
-    position: static;
-    flex: none;
-    order: 0;
+    display: flex;
   }
 }
 
 @media (min-width: 52rem) {
   .site-header-inner {
-    column-gap: var(--space-md);
+    gap: var(--space-md);
   }
 
   .site-header-mark {

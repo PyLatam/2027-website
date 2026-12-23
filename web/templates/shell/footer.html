@@ -15,7 +15,7 @@
         {% brand_mark title=logo_alt class_name="footer-mark" %}
         <span class="footer-wordmark" aria-hidden="true">
           <span class="footer-name">{% t "brand.name" %}</span>
-          <span class="footer-place">{% t "brand.place" %}</span>
+          <span class="footer-place">{% t "brand.place" %} <span class="footer-country">{% t "brand.country" %}</span></span>
         </span>
       </div>
       <p class="footer-facts">{{ event.venue.city }}, {% t event.venue.country_key %}<br />{% t "hero.dates" %}</p>
@@ -24,7 +24,7 @@
     {% for group in footer_groups %}
     <nav aria-label="{{ group.label }}">
       <h2 class="footer-column-title">{{ group.label }}</h2>
-      <ul class="footer-links">
+      <ul class="footer-links{% if group.compact %} footer-links-compact{% endif %}">
         {% for item in group.items %}
         <li><a class="footer-link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
