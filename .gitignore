@@ -231,3 +231,4 @@ dist/
 
 # ---------------------------------------------------------------- django
 web/staticfiles/
+!web/staticfiles_root/

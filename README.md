@@ -31,10 +31,12 @@ compare against.
 
 Pushing to `main` changes in `web/` runs the Django checks and deploys to
 Fly.io (`.github/workflows/fly-deploy.yml`, which only fires on `web/**`), to
-the `noindex` test app <https://pyconlat-2027-test.fly.dev/>. It needs a
+the app **`pyconlat-2027`** in the **pylatam** organization, live at
+<https://pyconlat-2027.fly.dev/> (`noindex` for now). It needs a
 `FLY_API_TOKEN` Actions secret: a deploy token scoped to that app (`flyctl
-tokens create deploy -a pyconlat-2027-test`). The real domain moves to Fly at
-the cut-over (`fly certs add` plus a DNS record for `2027.pylatam.org`).
+tokens create deploy -a pyconlat-2027 -o pylatam`). The real domain moves to
+Fly at the cut-over (`fly certs add` plus a DNS record for
+`2027.pylatam.org`).
 
 There is no staging environment: previews run on a local `runserver` shared
 through ngrok.

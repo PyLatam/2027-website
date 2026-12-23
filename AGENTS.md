@@ -343,23 +343,29 @@ The site runs on **Fly.io**: one always-on Machine (`shared-cpu-1x`, 512 MB,
 
 `.github/workflows/fly-deploy.yml` runs the Django checks and deploys `web/`
 on every push to `main` that touches `web/**`, to the Fly app named in
-`web/fly.toml` — today the `noindex` test app
-<https://pyconlat-2027-test.fly.dev/>. The workflow never runs on
+`web/fly.toml` — **`pyconlat-2027`** in the **pylatam** organization, live at
+<https://pyconlat-2027.fly.dev/>. The workflow never runs on
 `pull_request`, so fork code never sees the token. `.github/workflows/ci.yml`
 runs the same checks on every PR and push. The GitHub Pages workflow was
 removed at the cut-over: the React site can no longer be deployed.
 
 The repository is public, so secrets live only in `flyctl secrets`
 (`DJANGO_SECRET_KEY`, without which production refuses to start) and in the
-`FLY_API_TOKEN` Actions secret (a deploy token scoped to that app). Fly
-rejects app names containing "latam" (abuse filter), hence `pyconlat`.
-Previews are shared from a local `runserver` through ngrok — there is no
-staging environment.
+`FLY_API_TOKEN` Actions secret (a deploy token scoped to that app; if it was
+created for the old test app, recreate it with `flyctl tokens create deploy
+-a pyconlat-2027 -o pylatam`). Fly rejects app names containing "latam"
+(abuse filter), hence `pyconlat`. Previews are shared from a local `runserver`
+through ngrok — there is no staging environment.
 
-At the cut-over the domain moves to Fly as well (`fly certs add` plus a DNS
-record for `2027.pylatam.org`), the `noindex` flag comes off, and the app moves
-to the PyLatam organization with backups in place. See
-`docs/django-migration.md` ("Before the cut-over").
+Remaining cut-over steps, all operational:
+
+- `DJANGO_NOINDEX = "1"` is still set in `fly.toml`; take it off when the
+  domain moves.
+- `fly certs add` plus a DNS record for `2027.pylatam.org`.
+- The volume and backups once there is a database.
+- Raise `DJANGO_HSTS_SECONDS`.
+
+See `docs/django-migration.md` ("Before the cut-over").
 
 ---
 

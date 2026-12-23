@@ -344,14 +344,15 @@ app, so a server is needed anyway; a static export would only be a detour.
 Until the cut-over, `deploy.yml` kept deploying `legacy-react/` to the real
 domain; both were removed on 2026-12-22.
 
-### Test deploy (2026-11-14)
+### Test deploy (2026-11-14), now the production app
 
-`web/` runs on a test app in the personal Fly organization:
-<https://pyconlat-2027-test.fly.dev/>. It is the production shape (one
-Machine, gunicorn, WhiteNoise, `web/Dockerfile`, `web/fly.toml`) without a
-volume, because the site has no database yet. Every response carries
-`X-Robots-Tag: noindex` (`DJANGO_NOINDEX=1`), so it never competes with the
-real domain.
+`web/` started on a test app in the personal Fly organization
+(<https://pyconlat-2027-test.fly.dev/>). It has since moved to the real app
+**`pyconlat-2027`** in the **pylatam** organization, live at
+<https://pyconlat-2027.fly.dev/> — the production shape (one Machine,
+gunicorn, WhiteNoise, `web/Dockerfile`, `web/fly.toml`) without a volume,
+because the site has no database yet. Every response still carries
+`X-Robots-Tag: noindex` (`DJANGO_NOINDEX=1`) until the domain moves.
 
 - **Name.** Fly's abuse filter rejects app names containing "latam", hence
   `pyconlat`. Custom domains are not affected.
@@ -364,10 +365,13 @@ real domain.
   Actions secret. Third-party actions are pinned to commit SHAs.
 - **First deploy.** On a first deploy Fly creates two Machines; pass
   `--ha=false` (or `flyctl scale count 1` afterwards).
-- **Before the cut-over.** Serve `og-image.jpg` from the site root (the meta
-  tags point at `/og-image.jpg`), create the app in the PyLatam organization
-  with its own token, add the volume and backups once there is a database,
-  and raise `DJANGO_HSTS_SECONDS`.
+- **Before the cut-over.** The app in the PyLatam organization with its own
+  token — done (`pyconlat-2027`). Serving `og-image.jpg` (and the favicon and
+  apple-touch-icon) from the site root — done: they live in
+  `web/staticfiles_root/`, which collects to the top of `STATIC_ROOT`. Still
+  to do: take `DJANGO_NOINDEX` off `fly.toml`; `fly certs add` plus a DNS
+  record for `2027.pylatam.org`; add the volume and backups once there is a
+  database; raise `DJANGO_HSTS_SECONDS`.
 
 ### Decided: full Python port of the scene
 

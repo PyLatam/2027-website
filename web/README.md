@@ -6,9 +6,10 @@ was ported from was removed at the cut-over (2026-12-22); it lives on in git
 history, and the frozen snapshots of what it rendered under `golden/` are still
 what the tests compare against.
 
-**Test deploy only.** Pushes to `main` that touch `web/` deploy it to
-<https://pyconlat-2027-test.fly.dev/> (`noindex`). The real domain moves to
-Fly.io at the cut-over. See "Test deploy" in the migration doc.
+Pushes to `main` that touch `web/` deploy it to the app **`pyconlat-2027`** in
+the **pylatam** Fly organization, live at <https://pyconlat-2027.fly.dev/>
+(`noindex` for now). The real domain moves to Fly at the cut-over. See
+"Test deploy" and "Before the cut-over" in the migration doc.
 
 ## Deploy by hand
 

@@ -79,7 +79,10 @@ TIME_ZONE = "America/Santo_Domingo"
 USE_TZ = True
 
 STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+# `staticfiles_root/` holds the files that must answer at the site root —
+# `og-image.jpg` (the meta tags point at it) — so it collects to the top of
+# STATIC_ROOT instead of under `static/`.
+STATICFILES_DIRS = [BASE_DIR / "static", BASE_DIR / "staticfiles_root"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Hashed, compressed file names need `collectstatic` (run in the Docker build),
