@@ -32,6 +32,9 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 # Test deploys must not compete with the real site in search results.
 NOINDEX = _env_flag("DJANGO_NOINDEX", default=False)
+# The Content-Security-Policy header (core.middleware.CSP_POLICY).
+# On by default; only a test would ever want it off.
+CSP_ENABLED = _env_flag("DJANGO_CSP_ENABLED", default=True)
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
@@ -45,6 +48,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "core.middleware.ContentSecurityPolicyMiddleware",
     "core.middleware.NoIndexMiddleware",
     "core.middleware.LocaleMiddleware",
 ]

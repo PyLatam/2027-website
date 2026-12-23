@@ -1,5 +1,6 @@
-"""Site middleware: the optional `noindex` header for test deploys, and the
-per-request locale (resolved once, an explicit choice remembered)."""
+"""Site middleware: the optional `noindex` header for test deploys, the
+per-request locale (resolved once, an explicit choice remembered), and the
+Content-Security-Policy header."""
 
 from collections.abc import Callable
 
@@ -12,6 +13,42 @@ from core.locales import LOCALE_COOKIE, from_query_string, resolve_locale
 
 # One year: long enough to feel permanent, short enough to expire eventually.
 LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365
+
+# The site's whole asset surface: its own files, plus Google Fonts (the only
+# third-party request the page makes, per AGENTS.md). Styles keep
+# 'unsafe-inline' because hero_scene.html carries one `style="object-position:…"`
+# attribute with a developer-supplied value; refactoring it into a class would
+# drop it (see docs/django-best-practices-plan.md, "Pending"). Everything else
+# is strict: no inline scripts, no frames, no form submissions, no plugins.
+CSP_POLICY = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; "
+    "font-src https://fonts.gstatic.com; "
+    "img-src 'self'; "
+    "frame-ancestors 'none'; "
+    "base-uri 'none'; "
+    "form-action 'none'; "
+    "object-src 'none'"
+)
+
+
+class ContentSecurityPolicyMiddleware:
+    """Sends the `Content-Security-Policy` header on every response.
+
+    The policy is a constant (`CSP_POLICY`): the site renders the same
+    document structure everywhere and loads no per-request third-party
+    content, so there is nothing to vary."""
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        if not settings.CSP_ENABLED:
+            raise MiddlewareNotUsed
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        response = self.get_response(request)
+        response["Content-Security-Policy"] = CSP_POLICY
+        return response
 
 
 class NoIndexMiddleware:

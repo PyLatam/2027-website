@@ -163,8 +163,25 @@ class ProductionSettingsTests(SimpleTestCase):
         self.assertIn("DJANGO_SECRET_KEY must be set", result.stderr)
 
 
+class ContentSecurityPolicyTests(SimpleTestCase):
+    def test_every_response_carries_the_csp_header(self):
+        for path in ("/", "/acerca/", "/hotel/"):
+            with self.subTest(path=path):
+                header = self.client.get(path).headers["Content-Security-Policy"]
+                self.assertIn("default-src 'self'", header)
+                self.assertIn("script-src 'self'", header)
+                # The only third-party origins the site loads.
+                self.assertIn("https://fonts.googleapis.com", header)
+                self.assertIn("https://fonts.gstatic.com", header)
+                # No inline scripts, no framing, no forms, no plugins.
+                self.assertNotIn("'unsafe-inline'", header.split("style-src")[0])
+                self.assertIn("frame-ancestors 'none'", header)
+                self.assertIn("form-action 'none'", header)
+                self.assertIn("object-src 'none'", header)
+
+
 class NoIndexTests(SimpleTestCase):
-    def test_no_robots_header_by_default(self) -> None:
+    def test_no_robots_header_by_default(self):
         self.assertNotIn("X-Robots-Tag", self.client.get("/").headers)
 
     @override_settings(NOINDEX=True)
