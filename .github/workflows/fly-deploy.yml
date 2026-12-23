@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: fly
-      url: https://pyconlat-2027-test.fly.dev/
+      url: https://pyconlat-2027.fly.dev/
     defaults:
       run:
         working-directory: web
