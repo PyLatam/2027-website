@@ -4,9 +4,9 @@
   The "become a sponsor" page, served from patrocinio/. Ported from
   legacy-react/src/app/SponsorApp.tsx and src/features/sponsor/Sponsor.tsx.
 
-  The committee's "Become a Sponsor" document, in its order: why sponsor, the
-  all-inclusive format, what sponsorship pays for, and how to get in touch.
-  Its title is the page's <h1>.
+  The committee's shortened "Become a Sponsor" document (December 2026), in
+  its order: the invitation, why sponsor, and how to get in touch. Its title
+  is the page's <h1>.
 {% endcomment %}
 
 {% block page_styles %}
@@ -15,7 +15,6 @@
 
 {% block main %}
 {% with id="sponsor" %}
-{% t event.venue.country_key as country %}
 {% t "sponsor.prospectus" as prospectus_label %}
 <section class="sponsor" id="{{ id }}" aria-labelledby="{{ id }}-title">
   <div class="sponsor-decor" aria-hidden="true">
@@ -25,7 +24,7 @@
   </div>
 
   <div class="sponsor-inner">
-    <header class="sponsor-split sponsor-split-lead">
+    <header class="sponsor-lead">
       <div class="sponsor-heading">
         <h1 class="sponsor-title" id="{{ id }}-title">{% t "sponsor.title" %}</h1>
         <p class="sponsor-tagline">{% t "sponsor.tagline" %}</p>
@@ -35,8 +34,7 @@
         </div>
         {% endif %}
         <p class="sponsor-text">{% t "sponsor.intro.1" %}</p>
-        <p class="sponsor-text">{% t "sponsor.intro.2" venue=event.venue.name country=country %}</p>
-        <p class="sponsor-text">{% t "sponsor.intro.3" %}</p>
+        <p class="sponsor-text">{% t "sponsor.intro.2" venue=event.venue.name %}</p>
       </div>
       <img class="sponsor-photo" src="{% static 'img/venue/space-ballroom.jpg' %}" alt="{% t "hotel.photo.ballroom" %}" width="1024" height="683" decoding="async" />
     </header>
@@ -53,46 +51,6 @@
       </ul>
     </section>
 
-    <section class="sponsor-split sponsor-split-reverse" aria-labelledby="{{ id }}-unique">
-      <div class="sponsor-prose">
-        <h2 class="sponsor-subtitle" id="{{ id }}-unique">{% t "sponsor.unique.title" %}</h2>
-        <p class="sponsor-text">{% t "sponsor.unique.1" %}</p>
-        <p class="sponsor-text">{% t "sponsor.unique.2" %}</p>
-        <p class="sponsor-text">{% t "sponsor.unique.3" %}</p>
-      </div>
-      <img class="sponsor-photo" src="{% static 'img/venue/space-event-room.jpg' %}" alt="{% t "sponsor.unique.photoAlt" %}" width="1024" height="683" loading="lazy" decoding="async" />
-    </section>
-
-    <section aria-labelledby="{{ id }}-impact">
-      <div class="sponsor-prose sponsor-impact">
-        <h2 class="sponsor-subtitle" id="{{ id }}-impact">{% t "sponsor.impact.title" %}</h2>
-        <p class="sponsor-text">{% t "sponsor.impact.1" %}</p>
-        <p class="sponsor-text">{% t "sponsor.impact.2" %}</p>
-        <p class="sponsor-text sponsor-strong">{% t "sponsor.impact.supports" %}</p>
-      </div>
-
-      <div class="sponsor-funds">
-        <article class="sponsor-fund">
-          <h3 class="sponsor-fund-title">{% t "sponsor.fund.production.title" %}</h3>
-          <ul class="sponsor-fund-list">
-            {% for key in production %}
-            <li>{% t key %}</li>
-            {% endfor %}
-          </ul>
-        </article>
-        <article class="sponsor-fund">
-          <h3 class="sponsor-fund-title">{% t "sponsor.fund.aid.title" %}</h3>
-          <p class="sponsor-fund-text">{% t "sponsor.fund.aid.text" %}</p>
-        </article>
-        <article class="sponsor-fund">
-          <h3 class="sponsor-fund-title">{% t "sponsor.fund.community.title" %}</h3>
-          <p class="sponsor-fund-text">{% t "sponsor.fund.community.lead" %}<a class="sponsor-link" href="{{ event.kids_workshop_partner_url }}" target="_blank" rel="noopener noreferrer">{% t "about.kids.link" %}<span class="visually-hidden"> {% t "link.newTab" %}</span></a>{% t "sponsor.fund.community.rest" %}</p>
-        </article>
-      </div>
-
-      <p class="sponsor-text sponsor-prose">{% t "sponsor.impact.together" %}</p>
-    </section>
-
     <section class="sponsor-contact" aria-labelledby="{{ id }}-contact">
       <h2 class="sponsor-contact-title" id="{{ id }}-contact">{% t "sponsor.contact.title" %}</h2>
       <p class="sponsor-contact-text">{% t "sponsor.contact.1" %}</p>
@@ -103,7 +61,6 @@
         {% include "shell/button_link.html" with href=event.sponsor_prospectus_url label=prospectus_label variant="outline" external=True locale=locale only %}
         {% endif %}
       </div>
-      <p class="sponsor-future">{% t "sponsor.contact.future" %}</p>
       <p class="sponsor-motto">{% t "sponsor.contact.motto" %}</p>
     </section>
   </div>

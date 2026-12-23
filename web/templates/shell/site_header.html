@@ -2,7 +2,8 @@
 {% comment %}
   Ported from legacy-react/src/components/ui/SiteHeader.tsx. Sticky top bar,
   one row at every width: the horizontal lockup, the edition chip beside it,
-  the menus and the language toggle.
+  the menus and the language toggle. On small screens the menus fold into one
+  button (mobile_menu.html).
 {% endcomment %}
 <header class="site-header">
   <div class="site-header-inner">
@@ -12,7 +13,7 @@
         {% brand_mark title=logo_alt class_name="site-header-mark" %}
         <span class="site-header-wordmark" aria-hidden="true">
           <span class="site-header-name">{% t "brand.name" %}</span>
-          <span class="site-header-place">{% t "brand.place" %}</span>
+          <span class="site-header-place">{% t "brand.place" %} <span class="site-header-country">{% t "brand.country" %}</span></span>
         </span>
       </a>
       {% include "shell/edition_switcher.html" %}
@@ -29,5 +30,6 @@
     </nav>
 
     {% include "shell/language_switcher.html" with class_name="language-switcher-dark" %}
+    {% include "shell/mobile_menu.html" %}
   </div>
 </header>

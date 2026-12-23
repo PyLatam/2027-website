@@ -12,7 +12,7 @@
  */
 .footer {
   position: relative;
-  padding: var(--space-xl) var(--gutter) var(--space-md);
+  padding: var(--space-lg) var(--gutter) var(--space-md);
   color: var(--color-text-on-deep);
   background-color: var(--color-bg-deepest);
   font-family: var(--font-ui);
@@ -28,12 +28,19 @@
   background-color: var(--color-rule);
 }
 
+/* Two columns from the narrowest phone, so the footer stays short; the brand
+   and the contact block take a full row each. */
 .footer-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg) var(--space-md);
   max-width: var(--content-max);
   margin-inline: auto;
+}
+
+.footer-brand,
+.footer-inner > :last-child {
+  grid-column: 1 / -1;
 }
 
 /* --- brand column ------------------------------------------------------- */
@@ -65,8 +72,14 @@
   color: var(--c-coral-400);
 }
 
+/* The country, small and yellow after the city. */
+.footer-country {
+  font-size: 0.65em;
+  color: var(--color-rule);
+}
+
 .footer-facts {
-  margin-block-start: var(--space-md);
+  margin-block-start: var(--space-sm);
   font-size: var(--step-sm);
   line-height: 1.6;
   color: var(--color-text-on-deep-muted);
@@ -88,6 +101,13 @@
   gap: var(--space-xs);
   padding: 0;
   list-style: none;
+}
+
+/* The past editions: years side by side instead of one per line. */
+.footer-links-compact {
+  grid-template-columns: repeat(3, max-content);
+  column-gap: var(--space-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .footer-link {
@@ -157,7 +177,7 @@
 
 .footer-bottom {
   max-width: var(--content-max);
-  margin: var(--space-xl) auto 0;
+  margin: var(--space-lg) auto 0;
   padding-block-start: var(--space-md);
   border-top: 1px solid var(--color-line-on-deep);
 }
@@ -170,16 +190,17 @@
 /* --- wider screens: the columns sit side by side ------------------------- */
 
 @media (min-width: 30rem) {
-  .footer-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .footer-brand {
-    grid-column: 1 / -1;
+  .footer-links-compact {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: var(--space-md);
   }
 }
 
 @media (min-width: 52rem) {
+  .footer {
+    padding-block-start: var(--space-xl);
+  }
+
   .footer-inner {
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr);
     gap: var(--space-xl);

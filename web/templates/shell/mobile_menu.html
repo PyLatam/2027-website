@@ -1,0 +1,23 @@
+{% load site_i18n decor %}
+{% comment %}
+  The header's menus on small screens; expects `header_groups`. One button
+  opens a panel with every link under its group's name, so nothing is nested.
+  static/js/disclosure.js opens and closes it; without JavaScript the footer
+  lists the same links.
+{% endcomment %}
+{% uid "menu" as panel_id %}
+<div class="mobile-menu">
+  <button type="button" class="mobile-menu-button" aria-expanded="false" aria-controls="{{ panel_id }}" aria-label="{% t "nav.menu" %}" data-disclosure><svg class="mobile-menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="mobile-menu-bars" d="M4 7h16M4 12h16M4 17h16"></path><path class="mobile-menu-cross" d="M6 6l12 12M18 6 6 18"></path></svg></button>
+  <nav class="mobile-menu-panel" id="{{ panel_id }}" aria-label="{% t "nav.label" %}" hidden>
+    {% for group in header_groups %}
+    <div>
+      <p class="mobile-menu-title">{{ group.label }}</p>
+      <ul class="mobile-menu-links">
+        {% for item in group.items %}
+        <li><a class="mobile-menu-link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </nav>
+</div>
