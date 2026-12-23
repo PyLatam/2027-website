@@ -30,7 +30,7 @@
   width: 100%;
   height: 100%;
   color: var(--c-ocean-300);
-  opacity: 0.22;
+  opacity: 0.12;
 }
 
 .sponsor-shape {
@@ -88,6 +88,13 @@
   box-shadow: var(--shadow-md);
 }
 
+.sponsor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-lg);
+}
+
 /* --- type --------------------------------------------------------------- */
 
 .sponsor-title {
@@ -100,7 +107,7 @@
 }
 
 .sponsor-tagline {
-  margin-block-start: var(--space-sm);
+  margin-block-start: var(--space-md);
   font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
   font-weight: 600;
   line-height: 1.3;
@@ -187,7 +194,7 @@
 
 .sponsor-funds {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-sm);
   margin-block-start: var(--space-lg);
 }
@@ -223,6 +230,10 @@
 /* --- contact card ------------------------------------------------------- */
 
 .sponsor-contact {
+  --button-outline-colour: var(--color-text-on-deep);
+  --button-outline-hover-colour: var(--c-ocean-950);
+  --button-outline-hover-bg: var(--color-text-on-deep);
+
   padding: clamp(var(--space-lg), 4vw, var(--space-xl));
   text-align: center;
   color: var(--color-text-on-deep);
@@ -249,12 +260,19 @@
   color: var(--color-text-on-deep-muted);
 }
 
-.sponsor-mail-link {
+.sponsor-actions + .sponsor-text {
   margin-block-start: var(--space-lg);
+}
+
+.sponsor-contact .sponsor-actions {
+  justify-content: center;
+}
+
+.sponsor-mail-link {
   overflow-wrap: anywhere;
 }
 
-.sponsor-mail-link:focus-visible {
+.sponsor-contact .button-link:focus-visible {
   outline-color: var(--color-focus-on-deep);
 }
 
@@ -279,11 +297,49 @@
   .sponsor-leaf-right {
     display: block;
   }
+
+  .sponsor-funds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 60rem) {
   .sponsor-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(var(--space-lg), 5vw, 5rem);
+  }
+
+  /* The lead photo runs the full height of the copy beside it; the copy alone
+     sets that height. */
+  .sponsor-split-lead .sponsor-photo {
+    height: 0;
+    min-height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .sponsor-split-reverse .sponsor-photo {
+    order: -1;
+  }
+
+  /* Heading on the left, copy on the right; the last line introduces the
+     cards below, so it goes back to the left edge. */
+  .sponsor-impact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(var(--space-lg), 5vw, 5rem);
+    max-width: none;
+  }
+
+  .sponsor-impact .sponsor-subtitle {
+    grid-row: span 2;
+  }
+
+  .sponsor-impact .sponsor-subtitle + .sponsor-text {
+    margin-block-start: 0;
+  }
+
+  .sponsor-impact .sponsor-strong {
+    grid-column: 1 / -1;
+    margin-block-start: var(--space-lg);
   }
 }

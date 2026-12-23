@@ -86,6 +86,8 @@ class EventInfo:
     canonical_url: str
     # General enquiries: the conference, sponsorship, anything else.
     contact_email: str
+    # The sponsorship prospectus. The "Sponsors" menu lists it only when set.
+    sponsor_prospectus_url: str | None
     # Partner of the annual Python workshop for children.
     kids_workshop_partner_url: str
     conduct: EventConduct
@@ -154,6 +156,8 @@ EVENT = EventInfo(
     ),
     canonical_url="https://2027.pylatam.org/",
     contact_email="pyconlatam@gmail.com",
+    # A Canva view link for now; swap it for the PDF once the committee sends it.
+    sponsor_prospectus_url=("https://www.canva.com/design/DAHeHeEcKWg/v0ht0uM66RXMCc2ynAo5eA/view"),
     kids_workshop_partner_url="https://nuevofoundation.org/",
     conduct=EventConduct(
         email="conducta@pylatam.org",

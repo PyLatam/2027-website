@@ -223,6 +223,13 @@
   --content-max: 78rem;
   --prose-max: 42rem;
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  /* The sticky header is one row at every width; the hero subtracts this. */
-  --header-height: 4.25rem;
+  /* The sticky header; the hero subtracts this. Two rows on small screens
+     (the three menus do not fit beside the logo), one from 48rem. */
+  --header-height: 7rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 4.25rem;
+  }
 }

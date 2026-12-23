@@ -54,10 +54,11 @@ supplied:
   photos it supplied, the address and nearby airports. No rates or booking
   link until they are supplied; the "rates and registration" button is left out
   of `landing/templates/landing/hotel.html` (noted there) until then.
-- **Become a sponsor** (its own page, `patrocinio/`, under the "About" menu):
-  the committee's "Become a Sponsor" document (December 2026). The sponsor
-  list and the sponsorship prospectus are not published yet; add them only when
-  the committee supplies them.
+- **Become a sponsor** (its own page, `patrocinio/`, under the "Sponsors" menu):
+  the committee's "Become a Sponsor" document (December 2026). The same
+  menu links the sponsorship prospectus (`EVENT.sponsor_prospectus_url` in
+  `web/core/content.py`), a Canva view link until the PDF arrives. The sponsor
+  list is not published yet; add it only when the committee supplies it.
 
 **Do not add other sections** (agenda, speakers, tickets, a sponsor list, CFP,
 countdown) until the committee provides the content. Placeholder or invented
