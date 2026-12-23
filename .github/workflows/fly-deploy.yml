@@ -1,8 +1,8 @@
 name: Deploy Django to Fly.io
 
-# Deploys web/ to the Fly app named in web/fly.toml. Today that is the test
-# app on fly.dev; 2027.pylatam.org stays on GitHub Pages (deploy.yml) until
-# the Phase 5 cut-over. See docs/django-migration.md.
+# Deploys web/ to the Fly app named in web/fly.toml. This is the only deploy
+# pipeline: the React site and its GitHub Pages workflow were removed at the
+# cut-over (2026-12-22). See docs/django-migration.md.
 #
 # Security (the repository is public):
 # - Runs only on pushes to main and manual dispatch, never on pull_request, so

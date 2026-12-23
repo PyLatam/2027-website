@@ -2,8 +2,9 @@
  * Ported from legacy-react/src/components/ui/LanguageSwitcher.module.css: the
  * root `.switcher` becomes `.language-switcher`, the rest `language-switcher-*`.
  *
- * Generated from the compiled CSS Module by web/golden/generate.mjs, with two
- * changes `core.test_scene` allows for: the options are links rather than
+ * Ported from the compiled CSS Module of the React site, removed at the
+ * cut-over (2026-12-22); `core.test_scene` checks it against the frozen
+ * `golden/css.json`, allowing two changes: the options are links rather than
  * buttons, so they clear the link underline and carry `aria-current` where
  * React uses `aria-pressed`.
  */

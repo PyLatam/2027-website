@@ -3,18 +3,19 @@
 Plan and decision log for porting the landing page from React + Vite to
 Django, keeping the page visually identical.
 
-## Layout during the migration
+## Layout
 
 ```
 2027-website/
-├── legacy-react/   # The current React site. Still what production deploys.
-├── web/            # The Django port (in progress).
-├── assets/         # Untouched designer deliverables, shared by both.
+├── web/            # The Django site. The only site.
+├── assets/         # Untouched designer deliverables.
 └── docs/           # This file.
 ```
 
-`legacy-react/` is the reference the port is compared against. It is deleted
-once the Django site reaches parity and takes over production.
+The React site (`legacy-react/`) was the reference the port was compared
+against. It was removed at the cut-over on 2026-12-22; it lives on in git
+history, and the frozen snapshots of what it rendered (`web/golden/*.json`)
+are what the tests compare against.
 
 ## Phases
 
@@ -275,9 +276,21 @@ once the Django site reaches parity and takes over production.
     before the next frame is drawn. Django against itself shows the same
     noise.
   - The 320 px English overflow above is now 2 px, still on both sites.
-- **Phase 5 — next.** Cut-over and cleanup. Hosting is decided (Fly.io; see
-  the decision log), so the work is a `Dockerfile` and `fly.toml` for `web/`,
-  backups, a test deploy, then the DNS switch and the cleanup.
+- **Phase 5 — cleanup done (2026-12-22).** The codebase is Django only.
+  - `legacy-react/` removed; git history keeps it (through `27c4b2b` and
+    earlier).
+  - `.github/workflows/deploy.yml` (GitHub Pages) removed; `ci.yml` runs only
+    the Django checks; `fly-deploy.yml` is the only deploy pipeline.
+  - `web/golden/` keeps the frozen JSON snapshots; their generator
+    (`generate.mjs`) and the parity script (`compare.py`) were removed with
+    the React site. If the output must change deliberately, update the JSON
+    and the tests in the same change (see `web/README.md`).
+  - The hero artwork generators moved to `web/scripts/`.
+  - `AGENTS.md`, `CLAUDE.md` and the READMEs rewritten for Django.
+  - Remaining cut-over steps, all operational: the production app in the
+    PyLatam organization, `fly certs add` plus the DNS record for
+    `2027.pylatam.org`, the volume and backups once there is a database, and
+    lifting `noindex`.
 
 ## Decision log
 
@@ -292,6 +305,7 @@ once the Django site reaches parity and takes over production.
 | 2026-11-14 | Production runs on Fly.io: one always-on Machine, SQLite on a volume     | Decided     |
 | 2026-11-14 | No staging deploy; previews run locally and are shared through ngrok     | Decided     |
 | 2026-11-14 | Test deploy of `web/` to `pyconlat-2027-test.fly.dev`, auto-deployed from `main` | Decided     |
+| 2026-12-22 | Django and Fly.io only: `legacy-react/` removed, GitHub Pages deploy retired | Done (cut-over cleanup) |
 
 ### Decided: hosting on Fly.io
 
@@ -327,8 +341,8 @@ app, so a server is needed anyway; a static export would only be a detour.
   Hetzner (about US$20/month in the US after the 2026 increases); a VPS
   (viable, but more maintenance than Fly for no gain at this size).
 
-Until the cut-over, `deploy.yml` keeps deploying `legacy-react/` to the real
-domain.
+Until the cut-over, `deploy.yml` kept deploying `legacy-react/` to the real
+domain; both were removed on 2026-12-22.
 
 ### Test deploy (2026-11-14)
 

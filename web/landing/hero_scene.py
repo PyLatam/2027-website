@@ -1,13 +1,15 @@
-"""The hero's painted backdrop: a port of the live scene in `scenes.ts`.
+"""The hero's painted backdrop: the flat, screen-print night scene.
 
-React keeps every backdrop it has built (`svg`, `day`, `night`, `poster`) one
-edit away behind `ACTIVE_SCENE`. Django ports only the live one, `poster`: the
-flat, screen-print night with the designer's fronds in front. If the committee
-flips the switch in React, port that scene here (its numbers and files) and
-regenerate the golden; `landing.test_hero` fails until they agree.
+The React site kept every backdrop it had built (`svg`, `day`, `night`,
+`poster`) one edit away behind an `ACTIVE_SCENE` switch; this module ports
+only the live one, `poster`: the flat, screen-print night with the designer's
+fronds in front. If the committee ever wants a different backdrop, build its
+files with `scripts/hero-night-masks.py`, port the numbers here and update
+the frozen `golden/hero.json` snapshot; `landing.test_hero` fails until they
+agree.
 
-Every number comes from `legacy-react/scripts/hero-night-masks.py`, through
-`scenes.ts`. Files live under `static/img/hero/`, copied verbatim.
+Every number comes from `scripts/hero-night-masks.py`. Files live under
+`static/img/hero/`, copied verbatim.
 """
 
 import json

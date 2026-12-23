@@ -1,8 +1,9 @@
 /*
  * Ported from legacy-react/src/components/ui/NavMenu.module.css: the root `.menu` becomes `.nav-menu`, the rest `nav-menu-*`.
  *
- * Generated from the compiled CSS Module by web/golden/generate.mjs and checked
- * against it by `core.test_scene`: edit both sites, then regenerate.
+ * Ported from the compiled CSS Module of the React site, removed at the
+ * cut-over (2026-12-22); `core.test_scene` checks it against the frozen
+ * `golden/css.json`.
  */
 
 /* Mobile first: the panel opens right-aligned under the button, so on a 320px

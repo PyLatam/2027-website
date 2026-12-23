@@ -1,9 +1,11 @@
 """The scene port against golden output from the React site.
 
-`web/golden/*.json` is produced by `web/golden/generate.mjs` from the real
-TypeScript in `legacy-react/` and committed, so these tests need no Node.
-"Identical" means byte-identical, except for the ids React's `useId`
-generates, which are normalised before comparing.
+`web/golden/*.json` is a frozen snapshot of what the React site rendered: a
+Node script generated it from the real TypeScript before the cut-over, and the
+JSON is committed, so these tests need no Node. The React site and its
+generator were removed at the cut-over (2026-12-22); they live on in git
+history. "Identical" means byte-identical, except for the ids React's
+`useId` generates, which are normalised before comparing.
 """
 
 import hashlib

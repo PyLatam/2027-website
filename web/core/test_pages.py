@@ -1,7 +1,8 @@
 """Every page against the React site's own render of it.
 
 `web/golden/pages.json` holds what React renders into `#root` for each page and
-language (`generate.mjs` renders the real components with `react-dom/server`).
+language (a frozen snapshot; a Node script rendered the real components with
+`react-dom/server` before the cut-over removed the React site).
 Each Django page must give the same DOM: the same elements in the same order,
 the same attributes and the same text, whitespace included. Both sides are
 parsed, so attribute order and quoting do not matter. Only these differ, and
