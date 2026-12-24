@@ -238,12 +238,25 @@ void main() {
 }
 `;
 
-  /** Reads a duration token such as `7s` or `650ms` as seconds. */
+  /**
+   * Reads a duration token such as `7s` or `650ms` as seconds. A missing token
+   * throws, which leaves the still showing: a made-up period would race.
+   */
   function durationToken(el, name) {
     const raw = getComputedStyle(el).getPropertyValue(name).trim();
     const value = parseFloat(raw);
+    if (!(value > 0)) throw new Error(`missing duration token ${name}`);
     return raw.endsWith('ms') ? value / 1000 : value;
   }
+
+  /**
+   * Resolves once the stylesheets are in. Safari runs deferred scripts without
+   * waiting for them, so before `load` the duration tokens may still be empty.
+   */
+  const pageLoaded = new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', () => resolve(), { once: true });
+  });
 
   function loadImage(src) {
     return new Promise((resolve, reject) => {
@@ -293,12 +306,6 @@ void main() {
     const started = performance.now();
     const observers = [];
 
-    const periods = [
-      durationToken(canvas, '--duration-palm-sway'),
-      durationToken(canvas, '--duration-cloud-cross'),
-      durationToken(canvas, '--duration-star-twinkle'),
-    ];
-
     const sources = [
       loadImage(scene.poster),
       loadImage(scene.masks),
@@ -306,9 +313,15 @@ void main() {
       ...(scene.clouds ? [loadImage(scene.clouds)] : []),
     ];
 
-    Promise.all(sources)
-      .then(([base, masks, light, clouds]) => {
+    Promise.all([pageLoaded, ...sources])
+      .then(([, base, masks, light, clouds]) => {
         if (life.disposed || !base || !masks) return;
+
+        const periods = [
+          durationToken(canvas, '--duration-palm-sway'),
+          durationToken(canvas, '--duration-cloud-cross'),
+          durationToken(canvas, '--duration-star-twinkle'),
+        ];
 
         const program = gl.createProgram();
         gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER));
@@ -352,7 +365,7 @@ void main() {
         gl.uniform2f(uniform('uImage'), scene.width, scene.height);
         gl.uniform1f(uniform('uFocusX'), scene.focus_x);
         gl.uniform1f(uniform('uHorizon'), scene.horizon);
-        gl.uniform3f(uniform('uPeriods'), periods[0] || 1, periods[1] || 1, periods[2] || 1);
+        gl.uniform3f(uniform('uPeriods'), periods[0], periods[1], periods[2]);
         const uView = uniform('uView');
         const uTime = uniform('uTime');
 

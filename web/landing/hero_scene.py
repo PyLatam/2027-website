@@ -86,14 +86,15 @@ POSTER = SceneSet(
         poster="poster-portrait/poster.webp",
         masks="poster-portrait/masks.png",
         light="poster-portrait/light.png",
-        # The landscape strip at its own scale, resting just above the horizon.
+        # The landscape strip at its own scale, level with the emblem
+        # as on wide screens; at the horizon it would sit behind the headline.
         clouds="poster/clouds.png",
         width=941,
         height=1672,
         horizon=0.5993,
         focus_x=0.5,
         moon=(0.7634, 0.1264, 0.023),
-        cloud_band=(0.552, 0.0431),
+        cloud_band=(0.41, 0.0431),
         cloud_repeat=0.6126,
         realism=0,
     ),
